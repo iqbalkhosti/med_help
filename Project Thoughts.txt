@@ -1,0 +1,4 @@
+This is where I am going to be writing what I think the project has to be. 
+Initial thoughts are:
+- I save each DPD into a markdown and then decide on what would be the best version to work with an AI whether that is a markdown or JSON
+- I am also going to overiew it with claude so it can check for the accuracy of the parsed file
