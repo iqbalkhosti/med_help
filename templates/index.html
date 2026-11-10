@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Med Help</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>Med Help</h1>
+      <p class="tagline">Answers about your medicine, straight from its Health Canada product monograph.</p>
+    </div>
+    <div class="budget" id="budget" title="API spending against the budget set in .env">Budget: loading...</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Your medicine</h2>
+        <label for="drug-select" class="visually-hidden">Choose a medicine</label>
+        <select id="drug-select" aria-describedby="drug-details"></select>
+        <dl id="drug-details" class="details"></dl>
+        <div class="downloads" id="downloads">
+          <span>Download:</span>
+          <a id="dl-pdf" href="#" download>PDF</a>
+          <a id="dl-json" href="#" download>JSON</a>
+          <a id="dl-md" href="#" download>Markdown</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Add a monograph</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab active" data-tab="search" aria-selected="true">Search Health Canada</button>
+          <button type="button" role="tab" class="tab" data-tab="upload" aria-selected="false">Upload a PDF</button>
+        </div>
+
+        <div class="tab-panel" data-panel="search">
+          <form id="search-form" class="inline-form">
+            <label for="search-input" class="visually-hidden">Brand name or DIN</label>
+            <input id="search-input" type="search" placeholder="Brand name or DIN, e.g. Jardiance" autocomplete="off">
+            <button type="submit">Search</button>
+          </form>
+          <p class="hint" id="search-status"></p>
+          <ul class="results" id="search-results"></ul>
+        </div>
+
+        <div class="tab-panel" data-panel="upload" hidden>
+          <form id="upload-form">
+            <label for="upload-input" class="file-label">
+              <input id="upload-input" type="file" accept="application/pdf,.pdf">
+            </label>
+            <button type="submit">Upload and read</button>
+          </form>
+          <p class="hint">The PDF is read into JSON and Markdown and added to your library.</p>
+        </div>
+
+        <ul class="jobs" id="jobs" aria-live="polite"></ul>
+      </section>
+    </aside>
+
+    <section class="chat" aria-label="Chat">
+      <div class="chat-header">
+        <h2>Ask about <span id="chat-drug">...</span></h2>
+        <div class="chat-controls">
+          <div class="provider-toggle" id="provider-toggle" role="radiogroup" aria-label="AI used to answer"></div>
+          <button type="button" id="new-chat" class="secondary">New chat</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <form id="ask-form" class="ask-form">
+        <label for="question" class="visually-hidden">Your question</label>
+        <textarea id="question" rows="2" maxlength="1000"
+                  placeholder="Ask a question about this medicine..."></textarea>
+        <button type="submit" id="ask-button">Ask</button>
+      </form>
+      <p class="fineprint">
+        Answers use only the selected monograph and link to the text they came from.
+        This is general information, not medical advice: talk to your pharmacist or doctor about your own situation.
+        In an emergency, call 911.
+      </p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

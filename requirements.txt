@@ -1,2 +1,6 @@
 docling
 requests
+anthropic>=1.0
+google-genai>=2.0
+python-dotenv
+flask>=3.0

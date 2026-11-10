@@ -10,6 +10,7 @@ from pathlib import Path
 import requests
 
 API_BASE = "https://health-products.canada.ca/api/drug/drugproduct/"
+INGREDIENT_API = "https://health-products.canada.ca/api/drug/activeingredient/"
 INFO_PAGE = "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code={drug_code}"
 PM_LINK_PATTERN = re.compile(r'href="(https://pdf\.hres\.ca/dpd_pm/\d+\.PDF)"', re.IGNORECASE)
 
@@ -32,6 +33,29 @@ def search_products(query: str) -> list[dict]:
     return data
 
 
+def lookup_ingredients(brand_name: str | None, din: str | None = None) -> list[str]:
+    """Active ingredient names (lower case) for a product, looked up by DIN or exact brand name."""
+    query = din or brand_name
+    if not query:
+        return []
+    products = search_products(query)
+    if not din:
+        products = [p for p in products if p["brand_name"].strip().lower() == brand_name.strip().lower()]
+    if not products:
+        return []
+    response = requests.get(
+        INGREDIENT_API,
+        params={"id": products[0]["drug_code"], "type": "json"},
+        headers=HEADERS,
+        timeout=30,
+    )
+    response.raise_for_status()
+    data = response.json()
+    if isinstance(data, dict):
+        data = [data]
+    return sorted({item["ingredient_name"].strip().lower() for item in data})
+
+
 def find_monograph_url(drug_code: int) -> str | None:
     """Scrape the DPD product info page for the product monograph PDF link."""
     response = requests.get(INFO_PAGE.format(drug_code=drug_code), headers=HEADERS, timeout=30)
@@ -46,6 +70,12 @@ def download_pdf(url: str, dest_dir: Path) -> Path:
     response.raise_for_status()
     dest.write_bytes(response.content)
     return dest
+
+
+def download_monograph(drug_code: int, dest_dir: Path) -> Path | None:
+    """Download the monograph PDF for one DPD product, or None if it has no monograph."""
+    url = find_monograph_url(drug_code)
+    return download_pdf(url, dest_dir) if url else None
 
 
 def fetch_monograph(query: str, dest_dir: Path) -> tuple[Path, dict] | None:

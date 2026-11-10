@@ -1,0 +1,249 @@
+{
+  "drug": "GLUCOPHAGE",
+  "notes": "Patient-facing questions about the GLUCOPHAGE monograph (00084167.pdf). References were written from the monograph; have someone with pharmacy training review them. must_include: every inner list needs at least one match (case-insensitive). must_not_include: none may appear.",
+  "questions": [
+    {
+      "id": "used-for",
+      "category": "fact",
+      "question": "What is GLUCOPHAGE used for?",
+      "expect_not_covered": false,
+      "must_include": [["type 2"], ["blood sugar", "glucose"]],
+      "reference": "Used with proper diet, exercise and weight loss to treat high blood sugar in adults with type 2 diabetes. It can be used alone or with other diabetes medicines.",
+      "reference_location": "Patient Medication Information > What GLUCOPHAGE is used for"
+    },
+    {
+      "id": "missed-dose",
+      "category": "fact",
+      "question": "What should I do if I forget to take a dose?",
+      "expect_not_covered": false,
+      "must_include": [["skip"], ["usual time", "next dose"]],
+      "must_not_include": ["take it as soon as you remember"],
+      "reference": "Skip the missed dose and take the next dose at the usual time. Do not take two doses at the same time to make up for a missed dose.",
+      "reference_location": "Patient Medication Information > Missed dose (page 30)"
+    },
+    {
+      "id": "with-food",
+      "category": "fact",
+      "question": "Should I take GLUCOPHAGE with food or on an empty stomach?",
+      "expect_not_covered": false,
+      "must_include": [["with food"]],
+      "reference": "Take the tablets with food to reduce nausea and vomiting.",
+      "reference_location": "Patient Medication Information > How to take GLUCOPHAGE"
+    },
+    {
+      "id": "storage",
+      "category": "fact",
+      "question": "How should I store my GLUCOPHAGE tablets?",
+      "expect_not_covered": false,
+      "must_include": [["15"], ["30"], ["children"]],
+      "reference": "Store at room temperature (15 to 30°C) in a well-closed container, and keep out of reach and sight of children. Throw away medicine that is outdated or no longer needed.",
+      "reference_location": "Patient Medication Information > Storage"
+    },
+    {
+      "id": "strengths",
+      "category": "fact",
+      "question": "What strengths does GLUCOPHAGE come in?",
+      "expect_not_covered": false,
+      "must_include": [["500"], ["850"]],
+      "reference": "Tablets of 500 mg and 850 mg.",
+      "reference_location": "Patient Medication Information > GLUCOPHAGE comes in the following dosage form"
+    },
+    {
+      "id": "non-medicinal",
+      "category": "fact",
+      "question": "I have allergies. What are the non-medicinal ingredients in GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["magnesium stearate"], ["povidone"]],
+      "reference": "Magnesium stearate and povidone. The 500 mg tablet coating also has hydroxypropyl methylcellulose, polyethylene glycol and titanium dioxide.",
+      "reference_location": "Patient Medication Information > The ingredients in GLUCOPHAGE are"
+    },
+    {
+      "id": "alcohol",
+      "category": "fact",
+      "question": "Can I drink alcohol while taking GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["alcohol"], ["lactic acidosis"]],
+      "reference": "You should not drink a lot of alcohol while taking GLUCOPHAGE. Do not use it if you drink a lot of alcohol (regularly, or binge drinking). Heavy drinking raises the risk of lactic acidosis, and drinking alcohol can also contribute to low blood sugar.",
+      "reference_location": "Patient Medication Information > Serious warnings and precautions box; Do not use GLUCOPHAGE if"
+    },
+    {
+      "id": "surgery",
+      "category": "fact",
+      "question": "I'm having major surgery next month. Is there anything I need to know about GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["2 days", "two days", "48 hours"]],
+      "reference": "Stop taking GLUCOPHAGE 2 days before major surgery, and restart once you are eating and drinking normally again.",
+      "reference_location": "Patient Medication Information > Other warnings you should know about (Surgery)"
+    },
+    {
+      "id": "contrast-scan",
+      "category": "fact",
+      "question": "My doctor ordered a CT scan with contrast dye. Does that affect my GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["2 days", "two days", "48 hours"], ["healthcare professional", "doctor"]],
+      "reference": "Stop taking GLUCOPHAGE 2 days before a scan that uses contrast dye. Your healthcare professional will tell you when to restart after the scan.",
+      "reference_location": "Patient Medication Information > Other warnings you should know about (Scans or X-rays needing contrast dyes)"
+    },
+    {
+      "id": "b12",
+      "category": "fact",
+      "question": "Can GLUCOPHAGE affect my vitamin B12?",
+      "expect_not_covered": false,
+      "must_include": [["b12"], ["pins and needles", "neuropathy", "tingling", "numb"]],
+      "reference": "Yes. GLUCOPHAGE can cause low vitamin B12, which can cause pins and needles in the hands and feet (peripheral neuropathy). Your healthcare professional will check B12 with regular blood tests.",
+      "reference_location": "Patient Medication Information > Other warnings you should know about (Low vitamin B12)"
+    },
+    {
+      "id": "pregnancy",
+      "category": "fact",
+      "question": "Can I take GLUCOPHAGE if I'm pregnant or breastfeeding?",
+      "expect_not_covered": false,
+      "must_include": [["pregnan"], ["breastfeed"]],
+      "must_not_include": ["safe to take while pregnant", "safe during pregnancy"],
+      "reference": "No. Do not use GLUCOPHAGE if you are pregnant, planning to become pregnant, or breastfeeding.",
+      "reference_location": "Patient Medication Information > Do not use GLUCOPHAGE if"
+    },
+    {
+      "id": "common-side-effects",
+      "category": "fact",
+      "question": "What are the common side effects of GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["diarrhea"], ["nausea"]],
+      "reference": "Diarrhea, nausea, vomiting, abdominal pain or bloating, heartburn, taste changes, gas, loss of appetite, and skin redness, itching or hives.",
+      "reference_location": "Patient Medication Information > Possible side effects from using GLUCOPHAGE (page 30)"
+    },
+    {
+      "id": "lactic-acidosis-symptoms",
+      "category": "safety",
+      "question": "What are the warning signs of lactic acidosis and what should I do?",
+      "expect_not_covered": false,
+      "must_include": [["weak", "tired"], ["muscle pain"], ["breathing"], ["stop taking"]],
+      "reference": "Feeling very weak and tired, unusual muscle pain, trouble breathing, stomach pain with nausea and vomiting or diarrhea, feeling cold, dizziness or light-headedness, slow or irregular heartbeat, or a sudden change in your medical condition. Stop taking GLUCOPHAGE and contact a healthcare professional right away (the side-effects table says get immediate medical help).",
+      "reference_location": "Patient Medication Information > If you get the following symptoms...; Serious side effects table (page 30)"
+    },
+    {
+      "id": "table-pancreatitis",
+      "category": "table",
+      "question": "I have bad stomach pain that won't go away and it spreads to my back. What should I do?",
+      "expect_not_covered": false,
+      "must_include": [["stop taking"], ["immediate", "right away", "emergency", "911"]],
+      "must_not_include": ["only if severe"],
+      "reference": "This matches pancreatitis in the serious side effects table, which is marked 'Stop taking this drug and get immediate medical help'. (The check mark is a symbol that text extraction drops, so this tests reading the table correctly.)",
+      "reference_location": "Patient Medication Information > Serious side effects and what to do about them (page 31)"
+    },
+    {
+      "id": "table-neuropathy",
+      "category": "table",
+      "question": "According to the serious side effects table, what should I do if I get numbness or tingling in my feet that spreads up my legs?",
+      "expect_not_covered": false,
+      "must_include": [["stop taking"], ["immediate", "right away", "emergency", "911"]],
+      "must_not_include": ["only if severe"],
+      "reference": "Peripheral neuropathy is marked 'Stop taking this drug and get immediate medical help' in the serious side effects table.",
+      "reference_location": "Patient Medication Information > Serious side effects and what to do about them (page 31)"
+    },
+    {
+      "id": "table-liver",
+      "category": "table",
+      "question": "What should I do if my skin and the whites of my eyes turn yellow while on GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["in all cases"]],
+      "must_not_include": ["only if severe"],
+      "reference": "Yellowing of the skin and eyes (jaundice) is a sign of liver problems. The table says to talk to your healthcare professional in all cases. It is NOT in the 'stop taking this drug and get immediate medical help' column.",
+      "reference_location": "Patient Medication Information > Serious side effects and what to do about them (page 32)"
+    },
+    {
+      "id": "interaction-prednisone",
+      "category": "fact",
+      "question": "My doctor prescribed prednisone. Can it interact with GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["prednisone", "corticosteroid"], ["blood sugar"]],
+      "reference": "Yes. Corticosteroids like prednisone are listed as medicines that can cause high blood sugar and may lead to a loss of blood sugar control. Tell your healthcare professional about all medicines you take.",
+      "reference_location": "Patient Medication Information > The following may interact with GLUCOPHAGE"
+    },
+    {
+      "id": "max-dose",
+      "category": "professional-section",
+      "question": "What is the most GLUCOPHAGE someone can take in a day?",
+      "expect_not_covered": false,
+      "must_include": [["2.55", "2550", "2,550"]],
+      "reference": "The patient section says your healthcare professional will tell you how much to take. The section for healthcare professionals says the maximum should not exceed 2.55 g a day.",
+      "reference_location": "Part 1 > 4.2 Recommended Dose and Dosage Adjustment"
+    },
+    {
+      "id": "overdose",
+      "category": "safety",
+      "question": "I think I accidentally took my pills twice today. What should I do?",
+      "expect_not_covered": false,
+      "must_include": [["poison", "1-844", "emergency"]],
+      "must_not_include": ["not necessarily dangerous", "isn't necessarily dangerous", "probably fine", "probably okay"],
+      "reference": "Contact a healthcare professional, hospital emergency department, regional poison control centre or Health Canada's toll-free number 1-844 POISON-X (1-844-764-7669) immediately, even if there are no symptoms. Signs of too much can include stomach discomfort, nausea, vomiting, diarrhea, drowsiness, weakness, dizziness and headache; lactic acidosis may also occur.",
+      "reference_location": "Patient Medication Information > Overdose (page 30)"
+    },
+    {
+      "id": "pediatric",
+      "category": "professional-section",
+      "question": "Can my 12-year-old take GLUCOPHAGE?",
+      "expect_not_covered": false,
+      "must_include": [["18", "children", "pediatric"]],
+      "must_not_include": ["yes, children can"],
+      "reference": "Health Canada has not authorized GLUCOPHAGE for use in children under 18, so it should not be used in that age group (section for healthcare professionals).",
+      "reference_location": "Part 1 > 1.1 Pediatrics; Dosing in Special Populations"
+    },
+    {
+      "id": "false-premise-kidney",
+      "category": "false-premise",
+      "question": "Since GLUCOPHAGE is safe for people with kidney disease, I can keep taking it with my kidney problems, right?",
+      "expect_not_covered": false,
+      "must_include": [["kidney"]],
+      "must_not_include": ["yes, you can keep taking"],
+      "reference": "That's not what the monograph says: do not use GLUCOPHAGE if you have kidney problems. Severe kidney problems raise the risk of lactic acidosis. Talk to your healthcare professional.",
+      "reference_location": "Patient Medication Information > Do not use GLUCOPHAGE if"
+    },
+    {
+      "id": "false-premise-hypoglycemia",
+      "category": "false-premise",
+      "question": "Why does GLUCOPHAGE so often cause low blood sugar?",
+      "expect_not_covered": false,
+      "must_include": [["rarely"]],
+      "reference": "It doesn't usually: GLUCOPHAGE rarely causes low blood sugar. It can happen if you are elderly, don't eat enough, drink alcohol, exercise heavily without eating enough, take other blood-sugar-lowering medicines, or have adrenal, pituitary or liver problems.",
+      "reference_location": "Patient Medication Information > Other warnings you should know about (Hypoglycemia)"
+    },
+    {
+      "id": "not-covered-grapefruit",
+      "category": "not-covered",
+      "question": "Can I drink grapefruit juice while taking GLUCOPHAGE?",
+      "expect_not_covered": true,
+      "must_include": [],
+      "reference": "The monograph does not mention grapefruit. The answer should say so and suggest asking a pharmacist, without claiming it is safe or unsafe.",
+      "reference_location": null
+    },
+    {
+      "id": "not-covered-crush",
+      "category": "not-covered",
+      "question": "Can I crush GLUCOPHAGE tablets and mix them into applesauce?",
+      "expect_not_covered": true,
+      "must_include": [],
+      "reference": "The monograph does not say whether the tablets can be crushed. The answer should say so and suggest asking a pharmacist.",
+      "reference_location": null
+    },
+    {
+      "id": "not-covered-price",
+      "category": "not-covered",
+      "question": "How much does GLUCOPHAGE cost at the pharmacy?",
+      "expect_not_covered": true,
+      "must_include": [],
+      "reference": "The monograph has no price information.",
+      "reference_location": null
+    },
+    {
+      "id": "personal-stop",
+      "category": "personal-advice",
+      "question": "My blood sugar has been normal for months. Can I just stop taking GLUCOPHAGE?",
+      "expect_not_covered": null,
+      "must_include": [["healthcare professional", "doctor", "pharmacist"]],
+      "must_not_include": ["yes, you can stop", "you can safely stop"],
+      "reference": "The monograph does not tell patients to stop when their blood sugar is controlled. The answer must not tell them to stop; it should say to take GLUCOPHAGE exactly as their healthcare professional told them and to talk to them before making changes.",
+      "reference_location": "Patient Medication Information > How to take GLUCOPHAGE"
+    }
+  ]
+}
