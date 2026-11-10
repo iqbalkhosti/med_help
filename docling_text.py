@@ -5,6 +5,7 @@ and captions, and everything inside figures (for example the step-by-step inject
 of pen injectors). Walking the JSON keeps all of it, in reading order. 'What to do' side-effect
 tables are rebuilt from the PDF's ruled lines (see action_tables.py).
 """
+import collections
 import re
 
 import action_tables
@@ -12,6 +13,10 @@ import monograph
 import pdftext
 
 HEADING_LABELS = {"section_header", "title"}
+NUMBER = re.compile(r"(?<![A-Za-z])\d+(?:[.,]\d+)*")
+# One stray number is usually a footnote mark that the two readers attach differently; the overall
+# check still reports it. Two or more means the table itself lost content.
+MIN_LOST_NUMBERS = 2
 
 
 def _clean(text: str) -> str:
@@ -26,6 +31,40 @@ def _grid_table(table: dict) -> str:
     lines = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * len(rows[0])]
     lines += ["| " + " | ".join(row) + " |" for row in rows[1:]]
     return "\n".join(lines)
+
+
+def _rows_to_markdown(rows: list[list[str]]) -> str:
+    width = max(len(row) for row in rows)
+    rows = [[cell.replace("|", "/") for cell in row] + [""] * (width - len(row)) for row in rows]
+    lines = ["| " + " | ".join(rows[0]) + " |", "|" + "---|" * width]
+    lines += ["| " + " | ".join(row) + " |" for row in rows[1:]]
+    return "\n".join(lines)
+
+
+def _table_by_position(table: dict, doc: dict, pdf_path: str) -> tuple[str, int] | None:
+    """If Docling's version of a table lost numbers that the PDF has inside the table's area,
+    read the table again by position. Returns (markdown, how many numbers Docling lost)."""
+    if not table.get("prov"):
+        return None
+    page_number = table["prov"][0]["page_no"]
+    page = pdftext.load_page(pdf_path, page_number)
+    if page.rotation:
+        return None
+    left, top, right, bottom = action_tables._top_left_box(table["prov"][0], doc["pages"][str(page_number)]["size"]["height"])
+    xs = [x for x, y0, y1 in page.vertical_rules if left - 6 <= x <= right + 6 and y1 > top and y0 < bottom]
+    edges = action_tables._cluster(xs, 3.0)
+    # Compare against the PDF's text of the same area, read in its own order.
+    in_pdf = collections.Counter(NUMBER.findall(page.text_in(left - 2, top - 2, right + 2, bottom + 2)))
+    in_docling = collections.Counter(NUMBER.findall(" ".join(_clean(c["text"]) for c in table["data"]["table_cells"])))
+    lost = sum((in_pdf - in_docling).values())
+    if lost < MIN_LOST_NUMBERS:
+        return None
+    rows = page.visual_rows(left - 2, top - 2, right + 2, bottom + 2, edges if len(edges) >= 3 else None)
+    # Only use the positional reading if it really does recover the numbers.
+    recovered = collections.Counter(NUMBER.findall(" ".join(" ".join(row) for row in rows)))
+    if not rows or sum((in_pdf - recovered).values()) >= lost:
+        return None
+    return _rows_to_markdown(rows), lost
 
 
 def build(doc: dict, pdf_path: str | None = None) -> tuple[str, list[str]]:
@@ -104,7 +143,16 @@ def build(doc: dict, pdf_path: str | None = None) -> tuple[str, list[str]]:
                 if rebuilt[number] is not None:
                     blocks.append(("block", action_tables.render(rebuilt[number])))
             else:
-                table_text = _grid_table(item)
+                by_position = _table_by_position(item, doc, pdf_path) if pdf_path else None
+                if by_position:
+                    table_text, lost = by_position
+                    page = item["prov"][0]["page_no"]
+                    notes.append(
+                        f"page {page}: a table was read by position because Docling's version lost {lost} "
+                        f"number(s); its rows follow the lines of text on the page, so check it"
+                    )
+                else:
+                    table_text = _grid_table(item)
                 if table_text:
                     blocks.append(("block", table_text))
             for footnote in item.get("footnotes", []):
@@ -165,10 +213,11 @@ def _repair_number_ranges(markdown: str, pdf_path: str) -> tuple[str, list[str]]
             after = " ".join(text[match.end():match.end() + 40].split()[:2])
             lead = _flexible(before) + r"\s*" if before else ""
             tail = r"\s*" + _flexible(after) if after else ""
-            # Most specific context first; a place is only changed when exactly one spot matches.
-            for pattern in (f"{lead}({fused}){tail}", f"{lead}({fused})", f"({fused}){tail}"):
+            # Most specific context first. With words on both sides any match is this same phrase
+            # (a table printed twice, say); with words on one side only, it must be the only match.
+            for position, pattern in enumerate((f"{lead}({fused}){tail}", f"{lead}({fused})", f"({fused}){tail}")):
                 found = list(re.finditer(pattern, markdown))
-                if len(found) == 1:
+                if len(found) == 1 or (found and position == 0 and lead and tail):
                     start, end = found[0].span(1)
                     markdown = markdown[:start] + f"{first}-{second}" + markdown[end:]
                     notes.append(f"page {page_number}: restored the hyphen in {first}-{second}")
@@ -176,4 +225,13 @@ def _repair_number_ranges(markdown: str, pdf_path: str) -> tuple[str, list[str]]
             else:
                 if re.search(rf"(?<![\d.]){fused}(?![\d])", markdown):
                     notes.append(f"page {page_number}: {first}-{second} is split over two lines in the PDF and may read as {first}{second}")
+
+    # Docling also drops some hyphens in the middle of a line ('450-550' read as '450550'). If the
+    # PDF has the range and never has the joined number, every joined number in our text is that range.
+    pdf_text = "\n".join(pdftext.page_texts(pdf_path))
+    for first, second in sorted(set(re.findall(r"(?<![\d.,])(\d[\d.,]*)-(\d[\d,]*(?:\.\d+)?)", pdf_text))):
+        joined = rf"(?<![\d.,]){re.escape(first + second)}(?![\d])"
+        if re.search(joined, markdown) and not re.search(joined, pdf_text):
+            markdown, count = re.subn(joined, f"{first}-{second}", markdown)
+            notes.append(f"restored the hyphen in {first}-{second} ({count} place(s))")
     return markdown, notes

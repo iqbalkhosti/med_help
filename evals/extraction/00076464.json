@@ -1,0 +1,112 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 19: a table was read by position because Docling's version lost 28 number(s); its rows follow the lines of text on the page, so check it",
+  "page 26: a table was read by position because Docling's version lost 2 number(s); its rows follow the lines of text on the page, so check it",
+  "60 piece(s) of text that only OCR saw inside images were left out (pages 31, 33, 45, 46); check those figures for information that exists only as a picture",
+  "numbers in the PDF text but missing from the monograph text: {'8.4': 1, '3': 1, '0': 1, '0.0375': 1}",
+  "numbers in the monograph text that the PDF text does not contain: ['0375']",
+  "symbol counts differ: {'%': [62, 60]}"
+ ],
+ "pages": 52,
+ "numbers_in_pdf": 877,
+ "number_agreement_pct": 99.54,
+ "numbers_missing": {
+  "8.4": 1,
+  "3": 1,
+  "0": 1,
+  "0.0375": 1
+ },
+ "numbers_not_in_pdf": [
+  "0375"
+ ],
+ "numbers_repeated_more": 22,
+ "decimals_missing": {
+  "8.4": 1,
+  "0.0375": 1
+ },
+ "line_coverage_pct": 99.1,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 35,
+   "line": "Rats i.p. > 5.0 g/kg 0.97 g/kg approx. 2 g/kg"
+  },
+  {
+   "page": 35,
+   "line": "Rats s.c. > 4.0 g/kg"
+  },
+  {
+   "page": 37,
+   "line": "RAT I Norgestrel"
+  },
+  {
+   "page": 39,
+   "line": "III 0.1 + 0.025"
+  },
+  {
+   "page": 39,
+   "line": "I 0.02, 0.1, 0.5"
+  },
+  {
+   "page": 39,
+   "line": "II 0.002, 0.02, 0.05"
+  },
+  {
+   "page": 39,
+   "line": "III 0.02 + 0.002"
+  },
+  {
+   "page": 43,
+   "line": "➢ A strong family history of breast cancer."
+  },
+  {
+   "page": 43,
+   "line": "➢ Breast disorders including pain, discharge from the nipples, thickenings, or lumps."
+  },
+  {
+   "page": 50,
+   "line": "Talk to your healthcare professional Stop taking drug and"
+  },
+  {
+   "page": 50,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 51,
+   "line": "Talk to your healthcare professional Stop taking drug and"
+  },
+  {
+   "page": 51,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {
+  "%": [
+   62,
+   60
+  ]
+ },
+ "check_marks": {
+  "pdf": 11,
+  "text": 11,
+  "placed": 11
+ },
+ "sections_by_part": {
+  "front": 5,
+  "professional": 102,
+  "scientific": 16,
+  "patient": 47
+ },
+ "document": "00076464.pdf",
+ "brand_name": "ALESSE 21 and ALESSE 28"
+}

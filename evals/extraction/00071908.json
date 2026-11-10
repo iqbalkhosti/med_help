@@ -1,0 +1,60 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 35: the first row ('headedness, clammy skin, sweating, indigestion, an') was joined to the row that starts on page 34",
+  "10 piece(s) of text that only OCR saw inside images were left out (pages 21); check those figures for information that exists only as a picture",
+  "numbers in the PDF text but missing from the monograph text: {'10': 1}"
+ ],
+ "pages": 36,
+ "numbers_in_pdf": 611,
+ "number_agreement_pct": 99.84,
+ "numbers_missing": {
+  "10": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 3,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.5,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 34,
+   "line": "Talk to your healthcare professional Stop taking drug"
+  },
+  {
+   "page": 34,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 35,
+   "line": "Talk to your healthcare professional Stop taking drug"
+  },
+  {
+   "page": 35,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 10,
+  "text": 10,
+  "placed": 10
+ },
+ "sections_by_part": {
+  "front": 4,
+  "professional": 51,
+  "scientific": 13,
+  "patient": 21
+ },
+ "document": "00071908.pdf",
+ "brand_name": "NORVASC"
+}

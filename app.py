@@ -91,7 +91,7 @@ def index():
 
 @app.get("/api/drugs")
 def list_drugs():
-    return jsonify([dict(row) for row in database.library_summary()])
+    return jsonify([dict(row) for row in library.offered()])
 
 
 @app.get("/api/providers")
@@ -151,7 +151,7 @@ def search():
         products = fetcher.search_products(query)
     except requests.RequestException:
         return _error("Couldn't reach Health Canada's Drug Product Database. Try again in a moment.", 502)
-    known_dins = {row["din"] for row in database.library_summary() if row["din"]}
+    known_dins = {row["din"] for row in library.offered() if row["din"]}
     results = [{
         "drug_code": p["drug_code"],
         "brand_name": p["brand_name"],

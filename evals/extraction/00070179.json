@@ -1,0 +1,87 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 50: the first row ('such as extreme thirst, less frequent urination, d') was joined to the row that starts on page 49",
+  "59 piece(s) of text that only OCR saw inside images were left out (pages 20, 28, 35); check those figures for information that exists only as a picture",
+  "page 34: restored the hyphen in 1-303",
+  "numbers in the PDF text but missing from the monograph text: {'2023': 1, '03': 1, '8.4': 1}",
+  "symbol counts differ: {'μ': [4, 2], '%': [146, 135]}"
+ ],
+ "pages": 51,
+ "numbers_in_pdf": 1219,
+ "number_agreement_pct": 99.75,
+ "numbers_missing": {
+  "2023": 1,
+  "03": 1,
+  "8.4": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 63,
+ "decimals_missing": {
+  "8.4": 1
+ },
+ "line_coverage_pct": 99.4,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "7.0 Warnings and Precautions, Immune 03/2023"
+  },
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 30,
+   "line": "205/2000 Randomized,"
+  },
+  {
+   "page": 37,
+   "line": "Study Month Relapse rates (%) Diff. Between"
+  },
+  {
+   "page": 49,
+   "line": "professional Stop taking drug"
+  },
+  {
+   "page": 49,
+   "line": "medical help Only if"
+  },
+  {
+   "page": 50,
+   "line": "professional Stop taking drug"
+  },
+  {
+   "page": 50,
+   "line": "medical help Only if"
+  }
+ ],
+ "symbol_differences": {
+  "μ": [
+   4,
+   2
+  ],
+  "%": [
+   146,
+   135
+  ]
+ },
+ "check_marks": {
+  "pdf": 6,
+  "text": 6,
+  "placed": 6
+ },
+ "sections_by_part": {
+  "front": 5,
+  "professional": 77,
+  "scientific": 22,
+  "patient": 21
+ },
+ "document": "00070179.pdf",
+ "brand_name": "PANTOLOC"
+}

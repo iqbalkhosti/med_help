@@ -96,8 +96,12 @@ def check(text: str, pdf_path: str, sections: list | None = None, notes: list[st
     marks_pdf = sum(pdf_text.count(m) for m in MARKS)
     marks_text = sum(text.count(m) for m in MARKS)
     marks_placed = len(re.findall(rf"\|\s*[{MARKS}] \w", text))
-    if marks_pdf != marks_placed:
+    if marks_pdf > marks_placed:
         fail.append(f"{marks_pdf} check marks in the PDF but {marks_placed} placed in rebuilt side-effect tables")
+    # A 'what to do' table whose rows carry no marks at all means the marks were not recognised.
+    has_action_table = re.search(r"only if severe", pdf_text, re.I) and re.search(r"in all cases", pdf_text, re.I)
+    if has_action_table and not marks_placed:
+        fail.append("the PDF has a 'what to do' side-effect table but no action marks were placed in it")
     leftover = sum(1 for c in text if 0xE000 <= ord(c) <= 0xF8FF)
     if leftover:
         review.append(f"{leftover} symbol-font characters could not be decoded")
@@ -155,6 +159,13 @@ def check_document(doc) -> dict:
     return report
 
 
+def save_report(doc, report: dict) -> None:
+    """Record the result on the document and write the full report to evals/extraction/."""
+    database.update_document_metadata(doc["id"], gate_status=report["status"])
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    (REPORT_DIR / f"{Path(doc['filename']).stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--drug", help="brand, ingredient, filename or id; default is every monograph")
@@ -162,14 +173,12 @@ def main() -> None:
     args = parser.parse_args()
 
     docs = library.resolve_drug(args.drug) if args.drug else database.all_documents(include_duplicates=False)
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
     for doc in docs:
         if not Path(doc["pdf_path"]).exists():
             print(f"{doc['brand_name']:<20} PDF missing at {doc['pdf_path']}")
             continue
         report = check_document(doc)
-        database.update_document_metadata(doc["id"], gate_status=report["status"])
-        (REPORT_DIR / f"{Path(doc['filename']).stem}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+        save_report(doc, report)
         marks = report["check_marks"]
         print(f"{report['status']:<6} {doc['brand_name'][:20]:<20} numbers {report['number_agreement_pct']:>6}%  "
               f"lines {report['line_coverage_pct']:>5}%  low pages {len(report['low_pages']):>2}  "

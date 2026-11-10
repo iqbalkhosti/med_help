@@ -1,0 +1,94 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "5 piece(s) of text that only OCR saw inside images were left out (pages 32); check those figures for information that exists only as a picture",
+  "page 7: 2-3 is split over two lines in the PDF and may read as 23",
+  "numbers in the PDF text but missing from the monograph text: {'08': 1, '2023': 1, '71': 1}"
+ ],
+ "pages": 44,
+ "numbers_in_pdf": 565,
+ "number_agreement_pct": 99.47,
+ "numbers_missing": {
+  "08": 1,
+  "2023": 1,
+  "71": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 68,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.0,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "7 WARNINGS AND PRECAUTIONS 08/2023"
+  },
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 7,
+   "line": "mU/L) Adults >50"
+  },
+  {
+   "page": 23,
+   "line": "higher than usual SYNTHROID® dose may be required."
+  },
+  {
+   "page": 24,
+   "line": "5-Fluorouracil"
+  },
+  {
+   "page": 24,
+   "line": "Slow-Release Nicotinic Acid"
+  },
+  {
+   "page": 24,
+   "line": "Drugs that may increase hepatic metabolism, which may result in hypothyroidism"
+  },
+  {
+   "page": 25,
+   "line": "dose should be adjusted as needed."
+  },
+  {
+   "page": 27,
+   "line": "Para-aminosalicylate sodium"
+  },
+  {
+   "page": 42,
+   "line": "Talk to your healthcare professional Stop taking drug"
+  },
+  {
+   "page": 42,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 43,
+   "line": "Talk to your healthcare professional Stop taking drug"
+  },
+  {
+   "page": 43,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 7,
+  "text": 7,
+  "placed": 7
+ },
+ "sections_by_part": {
+  "front": 5,
+  "professional": 71,
+  "scientific": 8,
+  "patient": 23
+ },
+ "document": "00077309.pdf",
+ "brand_name": "SYNTHROID"
+}

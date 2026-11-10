@@ -1,0 +1,58 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "17 piece(s) of text that only OCR saw inside images were left out (pages 10); check those figures for information that exists only as a picture",
+  "page 15: restored the hyphen in 453-460",
+  "page 15: restored the hyphen in 240-248",
+  "numbers in the PDF text but missing from the monograph text: {'237005': 1}",
+  "symbol counts differ: {'%': [20, 16]}"
+ ],
+ "pages": 21,
+ "numbers_in_pdf": 451,
+ "number_agreement_pct": 99.78,
+ "numbers_missing": {
+  "237005": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 27,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.3,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 1,
+   "line": "Submission Control No: 237005"
+  },
+  {
+   "page": 10,
+   "line": "2,4-Imidazolidinedione,1- 2,4-Imidazolidinedione,1-"
+  },
+  {
+   "page": 10,
+   "line": "[[(5-Nitrofuran-2-yl) methylene] amino] [[(5-Nitrofuran-2-yl) methylene] amino]-"
+  },
+  {
+   "page": 21,
+   "line": "Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {
+  "%": [
+   20,
+   16
+  ]
+ },
+ "check_marks": {
+  "pdf": 3,
+  "text": 3,
+  "placed": 3
+ },
+ "sections_by_part": {
+  "front": 3,
+  "professional": 47,
+  "patient": 20
+ },
+ "document": "00057835.pdf",
+ "brand_name": "pms-NITROFURANTOIN BID"
+}

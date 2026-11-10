@@ -11,6 +11,8 @@ import monograph
 import pdftext
 
 MARKS = "✓√✔"
+# Some monographs mark the action with a letter X instead. An action cell holds nothing but its mark.
+MARK_TOKENS = {"✓", "√", "✔", "X", "x"}
 SUB_HEADERS = {"severe": re.compile(r"only if severe", re.I), "all": re.compile(r"in all cases", re.I)}
 PARENT_HEADER = re.compile(r"^talk (to|with) your", re.I)
 STOP_HEADER = re.compile(r"^stop taking|^seek ", re.I)
@@ -133,10 +135,10 @@ def _extract_table(page: pdftext.Page, facts: dict, edges: list[float], data_top
     for band_top, band_bottom in zip(rules, rules[1:]):
         lines = page.lines_in(symptom_left + 1, band_top + 0.5, symptom_right - 1, band_bottom - 0.5)
         marks = []
-        for char in page.chars:
-            if char.text in MARKS and band_top <= char.y <= band_bottom and edges[1] < char.x < edges[4]:
-                column = next(i for i in (1, 2, 3) if char.x < edges[i + 1])
-                marks.append({"page": facts["page"], "y": char.y, "column": column})
+        for column in (1, 2, 3):
+            for y, text in page.lines_in(edges[column] + 1, band_top + 0.5, edges[column + 1] - 1, band_bottom - 0.5):
+                if text.strip() in MARK_TOKENS:
+                    marks.append({"page": facts["page"], "y": y + 4, "column": column})
         if lines or marks:
             rows.append({
                 "lines": [{"page": facts["page"], "y": y, "text": text} for y, text in lines],
@@ -194,6 +196,28 @@ def _split_by_bullets(row: dict) -> list[dict] | None:
             merged.append(segment)
         else:
             merged[-1]["lines"].extend(segment["lines"])
+    return merged
+
+
+def _split_by_lines(row: dict) -> list[dict] | None:
+    """Older monographs rule off one row per frequency group and print one symptom per line in it,
+    each with its own mark. Every line becomes an item; a mark belongs to the line beside it."""
+    segments = [{"lines": [line], "marks": [], "page": line["page"]} for line in row["lines"]]
+    for level in _levels(row["marks"]):
+        same_page = [s for s in segments if s["page"] == level[0]["page"]]
+        if not same_page:
+            return None
+        nearest = min(same_page, key=lambda s: abs(s["lines"][0]["y"] + 4 - level[0]["y"]))
+        if abs(nearest["lines"][0]["y"] + 4 - level[0]["y"]) > 7:
+            return None
+        nearest["marks"].extend(level)
+    merged: list[dict] = []
+    for segment in segments:
+        text = segment["lines"][0]["text"]
+        if segment["marks"] or not merged or FREQUENCY_LABEL.match(text) or FREQUENCY_LABEL.match(merged[-1]["lines"][0]["text"]):
+            merged.append(segment)
+        else:
+            merged[-1]["lines"].extend(segment["lines"])  # an unmarked line continues the item above
     return merged
 
 
@@ -272,7 +296,9 @@ def rebuild(doc: dict, pdf_path: str) -> list[dict]:
             if rows and table_rows:
                 first = table_rows[0]
                 first_text = _join_lines(first["lines"])
-                if not first["lines"] or CONTINUES.match(first_text):
+                # A row broken by the page: its text carries on mid-sentence, or it has no mark of
+                # its own because the mark was printed with the first half.
+                if not first["lines"] or not first["marks"] or CONTINUES.match(first_text):
                     rows[-1]["lines"].extend(first["lines"])
                     rows[-1]["marks"].extend(first["marks"])
                     notes.append(
@@ -299,13 +325,19 @@ def rebuild(doc: dict, pdf_path: str) -> list[dict]:
                 continue
             parts = [row]
             if len(_levels(row["marks"])) > 1:
-                split = _split_by_bullets(row)
+                split, how = _split_by_bullets(row), "at its bullets"
+                if split is None:
+                    split, how = _split_by_lines(row), "line by line"
                 if split is None:
                     notes.append(f"page {row['page']}: {text[:50]!r} has marks on several lines that could not be told apart")
                 else:
                     parts = split
-                    notes.append(f"page {row['page']}: {text[:50]!r} was split into {len(split)} items at its bullets")
+                    notes.append(f"page {row['page']}: {text[:50]!r} was split into {len(split)} items {how}")
             for part in parts:
+                part_text = _join_lines(part["lines"])
+                if not part["marks"] and FREQUENCY_LABEL.match(part_text):
+                    final.append({"kind": "label", "text": part_text, "actions": [], "page": part["page"]})
+                    continue
                 columns = sorted({mark["column"] for mark in part["marks"]})
                 final.append({
                     "kind": "row",
@@ -323,11 +355,14 @@ def rebuild(doc: dict, pdf_path: str) -> list[dict]:
             page = pdftext.load_page(pdf_path, facts["page"])
             left, top, right, bottom = facts["box"]
             on_pages += sum(1 for c in page.chars if c.text in MARKS and top - 8 <= c.y <= bottom + 8)
-        if placed != on_pages:
+        if on_pages > placed:
             notes.append(f"pages {pages}: {on_pages} check marks on the page but {placed} placed in rows")
+        for row in final:
+            if row["kind"] == "row" and not row["columns"]:
+                notes.append(f"page {row['page']}: {row['text'][:50]!r} has no action mark; check the page")
 
         result.update(
-            ok=placed == on_pages and bool(final),
+            ok=placed >= on_pages and placed > 0,
             title=head["headers"].get("title", ("", None))[0],
             symptom_label=symptom_label,
             column_labels=[labels[severe], labels[all_cases], labels[stop]],

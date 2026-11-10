@@ -5,6 +5,7 @@
   "page 59: the first row ('- Rhabdomyolysis (breakdown of damaged muscle): mu') was joined to the row that starts on page 58",
   "page 60: the first row ('tenderness near the tumour, bone pain, unexplained') was joined to the row that starts on page 59",
   "page 58: 'Muscle Disorders: - Myalgia (muscle pain): aching ' was split into 4 items at its bullets",
+  "page 58: 'Muscle Disorders:' has no action mark; check the page",
   "85 piece(s) of text that only OCR saw inside images were left out (pages 34, 46, 47, 48); check those figures for information that exists only as a picture",
   "page 44: restored the hyphen in 138.5-385.0",
   "page 44: restored the hyphen in 70.0-242.0",

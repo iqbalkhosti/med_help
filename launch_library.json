@@ -1,0 +1,16 @@
+{
+  "note": "The fixed set of monographs the app offers. Each product is identified by its DIN; brand, company, status, monograph link and date are looked up from Health Canada when the library is built. 'expect_brand' guards against a mistyped DIN.",
+  "products": [
+    {"group": "Commonly taken by older adults", "din": "02230711", "expect_brand": "LIPITOR"},
+    {"group": "Commonly taken by older adults", "din": "00878928", "expect_brand": "NORVASC"},
+    {"group": "Commonly taken by older adults", "din": "02171228", "expect_brand": "SYNTHROID"},
+    {"group": "Commonly taken by women 20+", "din": "02236974", "expect_brand": "ALESSE 21"},
+    {"group": "Commonly taken by women 20+", "din": "02263238", "expect_brand": "CIPRALEX"},
+    {"group": "Commonly taken by women 20+", "din": "02455676", "expect_brand": "PMS-NITROFURANTOIN BID",
+     "comment": "Stands in for MACROBID, which Health Canada lists as cancelled post market."},
+    {"group": "Commonly taken by men 20+", "din": "02248088", "expect_brand": "CIALIS"},
+    {"group": "Commonly taken by men 20+", "din": "02238213", "expect_brand": "PROPECIA"},
+    {"group": "Commonly taken by men 20+", "din": "02229453", "expect_brand": "PANTOLOC"},
+    {"group": "Also included", "din": "02099233", "expect_brand": "GLUCOPHAGE"}
+  ]
+}

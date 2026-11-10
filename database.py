@@ -54,6 +54,8 @@ DOCUMENT_COLUMNS = {
     "source_sha256": "TEXT",          # hash of the PDF file, to detect a changed monograph
     "version_date": "TEXT",           # monograph date as listed by Health Canada (YYYY-MM-DD)
     "checked_at": "TEXT",             # when the source was last compared with Health Canada
+    "company": "TEXT",                # manufacturer as listed by Health Canada
+    "hc_status": "TEXT",              # Health Canada product status, e.g. 'Marketed'
 }
 
 
@@ -115,7 +117,7 @@ def save_document(
 
 
 def update_document_metadata(doc_id: int, **fields) -> None:
-    allowed = {"brand_name", "din", "markdown", *DOCUMENT_COLUMNS}
+    allowed = {"brand_name", "din", "source", "markdown", *DOCUMENT_COLUMNS}
     unknown = set(fields) - allowed
     if unknown:
         raise ValueError(f"Unknown document fields: {unknown}")
@@ -151,15 +153,21 @@ def get_document_by_filename(filename: str) -> sqlite3.Row | None:
         return conn.execute("SELECT * FROM documents WHERE filename = ?", (filename,)).fetchone()
 
 
-def library_summary() -> list[sqlite3.Row]:
-    """Monographs available for questions (duplicates hidden), without the large JSON/Markdown columns."""
+def library_summary(dins: set[str] | None = None) -> list[sqlite3.Row]:
+    """Monographs offered for questions, without the large JSON/Markdown columns. Duplicates are
+    hidden. With `dins`, only those products are returned, and only if they did not fail the
+    extraction check."""
     with get_connection() as conn:
-        return conn.execute(
+        rows = conn.execute(
             """
-            SELECT id, filename, source, din, brand_name, proper_name, ingredients, created_at
+            SELECT id, filename, source, din, brand_name, proper_name, ingredients, created_at,
+                   company, hc_status, version_date, source_url, checked_at, gate_status
             FROM documents WHERE duplicate_of IS NULL ORDER BY brand_name COLLATE NOCASE
             """
         ).fetchall()
+    if dins is None:
+        return rows
+    return [row for row in rows if row["din"] in dins and row["gate_status"] in ("PASS", "REVIEW")]
 
 
 def get_sections(doc_id: int) -> list[sqlite3.Row]:

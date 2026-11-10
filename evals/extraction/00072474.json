@@ -1,0 +1,121 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 57: the first row ('Hyperglycemia (high blood sugar): increased thirst') was joined to the row that starts on page 56",
+  "page 47: a table was read by position because Docling's version lost 6 number(s); its rows follow the lines of text on the page, so check it",
+  "page 39: restored the hyphen in 27-32",
+  "page 42: restored the hyphen in 10-20",
+  "numbers in the PDF text but missing from the monograph text: {'1201': 4, '8.4': 1}"
+ ],
+ "pages": 59,
+ "numbers_in_pdf": 1524,
+ "number_agreement_pct": 99.67,
+ "numbers_missing": {
+  "1201": 4,
+  "8.4": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 41,
+ "decimals_missing": {
+  "8.4": 1
+ },
+ "line_coverage_pct": 99.1,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 25,
+   "line": "Hot flush 1 1.5 0.0"
+  },
+  {
+   "page": 41,
+   "line": "Melting Point: 147o"
+  },
+  {
+   "page": 41,
+   "line": "pKa: 9.5 (microtitration)"
+  },
+  {
+   "page": 41,
+   "line": "Solubility: Water (sparingly soluble)"
+  },
+  {
+   "page": 41,
+   "line": "Partition Coefficient: Log P (octanol/phosphate buffer pH 7.4) - 1.34"
+  },
+  {
+   "page": 42,
+   "line": "there were improvements in the HAMA anxiety item, the CGI-I total score, the HAMA1 and CGI￾1 For the HAMA, response in the GAD studies was defined as ≥50% impro"
+  },
+  {
+   "page": 45,
+   "line": "40 mg/day dose of citalopram"
+  },
+  {
+   "page": 47,
+   "line": "1201 2066 19609 33x 18x 16x 8.7x"
+  },
+  {
+   "page": 47,
+   "line": "20 mg/day3 131 2250"
+  },
+  {
+   "page": 47,
+   "line": "1201 1585 28668 66x 59x 36x 32x"
+  },
+  {
+   "page": 47,
+   "line": "20 mg/day3 44 883"
+  },
+  {
+   "page": 47,
+   "line": "1201 395 8535 132x 142x 107x 115x"
+  },
+  {
+   "page": 47,
+   "line": "20 mg/day3 3.7 74"
+  },
+  {
+   "page": 56,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 57,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 57,
+   "line": "Inability to urinate X"
+  },
+  {
+   "page": 57,
+   "line": "the body or face X"
+  },
+  {
+   "page": 58,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 0,
+  "text": 19,
+  "placed": 19
+ },
+ "sections_by_part": {
+  "front": 4,
+  "professional": 153,
+  "scientific": 29,
+  "patient": 25
+ },
+ "document": "00072474.pdf",
+ "brand_name": "CIPRALEX"
+}

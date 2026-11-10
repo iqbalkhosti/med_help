@@ -4,6 +4,7 @@
  "review": [
   "page 31: the first row ('suddenly developing a slow or irregular heartbeat') was joined to the row that starts on page 30",
   "page 32: the first row ('weakness, pain, numbness, migraine, deafness') was joined to the row that starts on page 31",
+  "page 3: a table was read by position because Docling's version lost 3 number(s); its rows follow the lines of text on the page, so check it",
   "page 8: restored the hyphen in 764-7669",
   "page 33: restored the hyphen in 1-800",
   "numbers in the PDF text but missing from the monograph text: {'2': 1}"

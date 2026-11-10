@@ -1,0 +1,73 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "restored the hyphen in 450-550 (2 place(s))",
+  "numbers in the PDF text but missing from the monograph text: {'0': 2, '2023': 1, '11': 1}"
+ ],
+ "pages": 24,
+ "numbers_in_pdf": 480,
+ "number_agreement_pct": 99.17,
+ "numbers_missing": {
+  "0": 2,
+  "2023": 1,
+  "11": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 5,
+ "decimals_missing": {},
+ "line_coverage_pct": 98.7,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 1,
+   "line": "Date of Revision:"
+  },
+  {
+   "page": 2,
+   "line": "7 WARNINGS & PRECAUTIONS, Psychiatric 11/2023"
+  },
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 17,
+   "line": "- Leydig cell hyperplasia Rat 20"
+  },
+  {
+   "page": 17,
+   "line": "- Leydig cell adenoma Mouse 25"
+  },
+  {
+   "page": 17,
+   "line": "- increased weight Mouse 2.5"
+  },
+  {
+   "page": 23,
+   "line": "Only if severe In all cases medical help"
+  },
+  {
+   "page": 24,
+   "line": "Only if severe In all cases medical help"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 4,
+  "text": 4,
+  "placed": 4
+ },
+ "sections_by_part": {
+  "front": 6,
+  "professional": 48,
+  "scientific": 16,
+  "patient": 24
+ },
+ "document": "00073610.pdf",
+ "brand_name": "PROPECIA"
+}

@@ -39,6 +39,7 @@ class Char:
 class Page:
     def __init__(self, page):
         self.width, self.height = page.get_size()
+        self.rotation = page.get_rotation()
         textpage = page.get_textpage()
         self.text = textpage.get_text_range()
         self.chars: list[Char] = []
@@ -99,6 +100,44 @@ class Page:
 
     def text_in(self, left: float, top: float, right: float, bottom: float) -> str:
         return " ".join(text for _, text in self.lines_in(left, top, right, bottom))
+
+    def visual_rows(self, left: float, top: float, right: float, bottom: float,
+                    edges: list[float] | None = None) -> list[list[str]]:
+        """A table read purely by position: characters at the same height form a row, and the
+        column edges (or, without them, wide horizontal gaps) split the row into cells."""
+        # Group by baseline, not by centre: a full stop or comma sits low and would otherwise be
+        # split from the digits around it ('6.39' read as '6 39').
+        inside = sorted((c for c in self.chars if left <= c.x <= right and top <= c.y <= bottom), key=lambda c: c.bottom)
+        if not inside:
+            return []
+        heights = sorted(c.bottom - c.top for c in inside)
+        tolerance = max(2.5, 0.4 * heights[len(heights) // 2])
+        groups: list[list[Char]] = [[inside[0]]]
+        for char in inside[1:]:
+            group = groups[-1]
+            if char.bottom - sum(c.bottom for c in group) / len(group) > tolerance:
+                groups.append([char])
+            else:
+                group.append(char)
+
+        rows = []
+        for group in groups:
+            group.sort(key=lambda c: c.left)
+            if edges:
+                cells: list[list[Char]] = [[] for _ in range(len(edges) - 1)]
+                for char in group:
+                    column = next((i for i in range(len(edges) - 1) if char.x < edges[i + 1]), len(edges) - 2)
+                    cells[column].append(char)
+            else:
+                cells = [[group[0]]]
+                for previous, char in zip(group, group[1:]):
+                    if char.left - previous.right > 14:
+                        cells.append([])
+                    cells[-1].append(char)
+            rows.append([
+                _join(sorted(cell, key=lambda c: c.index), self.line_end_hyphens) if cell else "" for cell in cells
+            ])
+        return rows
 
 
 def _join(chars: list[Char], line_end_hyphens: set[int]) -> str:

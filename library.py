@@ -1,6 +1,8 @@
 """Index stored monographs (sections, names, duplicates) and match questions to them."""
+import hashlib
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 import requests
@@ -30,6 +32,69 @@ def ingest_pdf(pdf_path: Path, source: str = "local",
     index_document(doc_id)
     mark_duplicates()
     return database.get_document(doc_id)["duplicate_of"] or doc_id
+
+
+LAUNCH_FILE = Path(__file__).parent / "launch_library.json"
+
+
+def launch_products() -> list[dict]:
+    return json.loads(LAUNCH_FILE.read_text())["products"]
+
+
+def launch_dins() -> set[str]:
+    return {product["din"] for product in launch_products()}
+
+
+def offered() -> list:
+    """The monographs the web app offers: the launch list, minus any that failed the extraction check."""
+    return database.library_summary(launch_dins())
+
+
+def import_from_health_canada(din: str, dest_dir: Path, progress=lambda message: None) -> tuple[int, dict]:
+    """Look a product up by DIN on Health Canada's database, download its monograph, parse it if
+    it is new or has changed, and record where it came from. Brand, company, status and date all
+    come from Health Canada, never from the caller. Returns (document id, product details)."""
+    progress("Looking up the product on Health Canada...")
+    product = fetcher.resolve_din(din)
+    if product is None:
+        raise LookupError(f"Health Canada's database has no human product with DIN {din}.")
+    if not product["monograph_url"]:
+        raise LookupError(f"{product['brand_name']} (DIN {din}) has no product monograph PDF on Health Canada's site.")
+
+    pdf_path = fetcher.download_pdf(product["monograph_url"], dest_dir)
+    sha256 = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+    existing = database.get_document_by_filename(pdf_path.name)
+    unchanged = existing is not None and existing["source_sha256"] in (None, sha256)
+    if unchanged:
+        doc_id = existing["id"]
+    else:
+        progress("Reading the monograph (this can take a minute or two)...")
+        import pdf_parser  # slow to import
+
+        json_text, markdown = pdf_parser.parse_pdf(pdf_path)
+        doc_id = database.save_document(pdf_path.name, str(pdf_path), json_text, markdown, source="health_canada")
+    database.update_document_metadata(
+        doc_id,
+        din=product["din"],
+        brand_name=product["brand_name"],
+        company=product["company"],
+        hc_status=product["status"],
+        source="health_canada",
+        source_url=product["monograph_url"],
+        source_sha256=sha256,
+        version_date=product["version_date"],
+        checked_at=datetime.now().isoformat(timespec="seconds"),
+    )
+    index_document(doc_id)
+    # Health Canada lists each strength as its own product ('CIPRALEX   -10MG'); the monograph
+    # covers them all, so show the name on its title page when the two agree.
+    listed = " ".join(product["brand_name"].split())
+    title = monograph.extract_title(database.get_document(doc_id)["markdown"])["brand_name"]
+    agree = title and (listed.upper().startswith(title.upper()) or title.upper().startswith(listed.upper()))
+    shown = title if agree else listed
+    database.update_document_metadata(doc_id, brand_name=shown)
+    mark_duplicates()
+    return database.get_document(doc_id)["duplicate_of"] or doc_id, product
 
 
 def index_document(doc_id: int, lookup_online: bool = True) -> None:

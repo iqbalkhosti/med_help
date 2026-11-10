@@ -5,6 +5,7 @@ Usage:
     python main.py scan                            Parse all PDFs in this folder not yet stored
     python main.py fetch <drug name or DIN>        Download a monograph from Health Canada, parse, store
     python main.py index                           (Re)build sections, names and duplicate flags
+    python main.py build-library                   Import the fixed launch list from Health Canada and check it
     python main.py list                            Show what is in the database
     python main.py ask "<question>" [--drug NAME]  Answer a question from a monograph, with citations
     python main.py usage                           Show API spending against your budget
@@ -64,6 +65,38 @@ def cmd_fetch(args) -> None:
         din=product["drug_identification_number"],
         brand_name=product["brand_name"],
     )
+
+
+def cmd_build_library(args) -> None:
+    """Import every product in launch_library.json by DIN, then run the extraction check on it."""
+    import check_extraction
+
+    problems = []
+    for entry in library.launch_products():
+        din = entry["din"]
+        try:
+            doc_id, product = library.import_from_health_canada(din, PROJECT_DIR, progress=lambda m: print(f"  {m}"))
+        except (LookupError, OSError) as error:
+            problems.append(f"DIN {din}: {error}")
+            print(f"FAILED DIN {din}: {error}")
+            continue
+        if entry["expect_brand"].upper() not in " ".join(product["brand_name"].upper().split()):
+            problems.append(f"DIN {din} is {product['brand_name']}, but the list expects {entry['expect_brand']}")
+        if product["status"] != "Marketed":
+            problems.append(f"{product['brand_name']} (DIN {din}) has Health Canada status {product['status']!r}")
+        doc = database.get_document(doc_id)
+        report = check_extraction.check_document(doc)
+        check_extraction.save_report(doc, report)
+        print(f"{report['status']:<6} {product['brand_name']:<24} DIN {din}  {doc['filename']}  dated {product['version_date']}  "
+              f"numbers {report['number_agreement_pct']}%  marks {report['check_marks']['placed']}/{report['check_marks']['pdf']}  "
+              f"to review {len(report['review'])}")
+        for reason in report["fail"]:
+            print(f"         FAIL: {reason}")
+    offered = library.offered()
+    print(f"\n{len(offered)} of {len(library.launch_products())} monographs are offered in the app: "
+          + ", ".join(row["brand_name"] for row in offered))
+    for problem in problems:
+        print(f"PROBLEM: {problem}")
 
 
 def cmd_index(args) -> None:
@@ -150,6 +183,9 @@ def main() -> None:
     p_fetch = subparsers.add_parser("fetch", help="download a monograph from Health Canada")
     p_fetch.add_argument("query", help="drug brand name or DIN")
     p_fetch.set_defaults(func=cmd_fetch)
+
+    p_build = subparsers.add_parser("build-library", help="import the fixed launch list from Health Canada")
+    p_build.set_defaults(func=cmd_build_library)
 
     p_index = subparsers.add_parser("index", help="rebuild sections, names and duplicate flags")
     p_index.add_argument("--offline", action="store_true", help="skip the Health Canada ingredient lookup")

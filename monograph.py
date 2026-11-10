@@ -13,6 +13,10 @@ PART_PATTERNS = [
     ("scientific", re.compile(r"^part\s+(ii|2)\b", re.I)),
     ("professional", re.compile(r"^part\s+(i|1)\b", re.I)),
 ]
+LEGACY_FIRST_SECTION = re.compile(
+    r"^(therapeutic classification|pharmacologic(al)? classification|actions?\b|action and clinical pharmacology"
+    r"|clinical pharmacology|indications)", re.I)
+LEGACY_PART_LABEL = "Prescribing information"
 NUMBERED_HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+\S")
 BRAND_HEADING = re.compile(r"^Pr\s+(.+)$", re.I)
 TRADEMARKS = re.compile(r"[®™©]")
@@ -38,6 +42,12 @@ SYMBOL_FONT_CHARS = str.maketrans({
     "": "δ",
     "": "°",
     "": " ",
+    "\uf02d": "-",   # Symbol hyphen used as a list dash
+    "\uf061": "α",
+    "\uf062": "β",
+    "\uf0a5": "∞",
+    "\uf0d2": "®",
+    "\uf0e4": "™",
 })
 
 
@@ -80,7 +90,9 @@ def extract_title(markdown: str) -> dict:
         match = BRAND_HEADING.match(line.lstrip("# "))
         if not match:
             continue
-        brand = TRADEMARKS.sub("", match.group(1)).strip()
+        # 'ALESSE® 21 and Pr ALESSE® 28' -> 'ALESSE 21 and ALESSE 28'
+        brand = re.sub(r"\bPr\s+", "", TRADEMARKS.sub("", match.group(1)))
+        brand = re.sub(r"\s+", " ", brand).strip()
         proper_name = None
         if i + 1 < len(lines):
             proper_name = lines[i + 1].lstrip("# ")[:120]
@@ -152,6 +164,17 @@ def split_sections(markdown: str) -> list[dict]:
         else:
             body.append(raw_line)
     flush()
+
+    # Older monographs have no 'Part I' heading: prescribing information runs from the first
+    # standard section straight to the patient leaflet. Label that stretch as the professional part.
+    parts = {section["part"] for section in sections}
+    if "patient" in parts and "professional" not in parts:
+        start = next((i for i, section in enumerate(sections) if LEGACY_FIRST_SECTION.match(section["heading"])), None)
+        if start is not None:
+            for section in sections[start:]:
+                if section["part"] == "front":
+                    section["part"] = "professional"
+                    section["breadcrumb"] = section["breadcrumb"].replace("Front matter", LEGACY_PART_LABEL, 1)
     return sections
 
 

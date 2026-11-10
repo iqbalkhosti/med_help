@@ -11,6 +11,7 @@ import requests
 
 API_BASE = "https://health-products.canada.ca/api/drug/drugproduct/"
 INGREDIENT_API = "https://health-products.canada.ca/api/drug/activeingredient/"
+STATUS_API = "https://health-products.canada.ca/api/drug/status/"
 INFO_PAGE = "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code={drug_code}"
 PM_LINK_PATTERN = re.compile(r'href="(https://pdf\.hres\.ca/dpd_pm/\d+\.PDF)"', re.IGNORECASE)
 
@@ -56,12 +57,51 @@ def lookup_ingredients(brand_name: str | None, din: str | None = None) -> list[s
     return sorted({item["ingredient_name"].strip().lower() for item in data})
 
 
-def find_monograph_url(drug_code: int) -> str | None:
-    """Scrape the DPD product info page for the product monograph PDF link."""
+def find_monograph(drug_code: int) -> tuple[str, str | None] | None:
+    """(PDF link, monograph date as YYYY-MM-DD) from the DPD product info page, or None."""
     response = requests.get(INFO_PAGE.format(drug_code=drug_code), headers=HEADERS, timeout=30)
     response.raise_for_status()
     match = PM_LINK_PATTERN.search(response.text)
-    return match.group(1) if match else None
+    if not match:
+        return None
+    # The page prints "Date: 2026-04-07" just before the monograph link.
+    before = re.sub(r"<[^>]+>", " ", response.text[max(0, match.start() - 400):match.start()])
+    dates = re.findall(r"Date:\s*(\d{4}-\d{2}-\d{2})", before)
+    return match.group(1), (dates[-1] if dates else None)
+
+
+def find_monograph_url(drug_code: int) -> str | None:
+    found = find_monograph(drug_code)
+    return found[0] if found else None
+
+
+def product_status(drug_code: int) -> str | None:
+    """Health Canada's status for a product, e.g. 'Marketed' or 'Cancelled Post Market'."""
+    response = requests.get(STATUS_API, params={"id": drug_code, "type": "json"}, headers=HEADERS, timeout=30)
+    response.raise_for_status()
+    data = response.json()
+    if isinstance(data, list):
+        data = data[0] if data else {}
+    return data.get("status")
+
+
+def resolve_din(din: str) -> dict | None:
+    """Everything needed to identify one product, looked up from its DIN on Health Canada's side:
+    brand, company, status, monograph link and date. Nothing here comes from the browser."""
+    products = [p for p in search_products(din) if p.get("class_name") == "Human"]
+    if not products:
+        return None
+    product = products[0]
+    monograph_link = find_monograph(product["drug_code"])
+    return {
+        "din": product["drug_identification_number"],
+        "drug_code": product["drug_code"],
+        "brand_name": product["brand_name"].strip(),
+        "company": product["company_name"].strip(),
+        "status": product_status(product["drug_code"]),
+        "monograph_url": monograph_link[0] if monograph_link else None,
+        "version_date": monograph_link[1] if monograph_link else None,
+    }
 
 
 def download_pdf(url: str, dest_dir: Path) -> Path:

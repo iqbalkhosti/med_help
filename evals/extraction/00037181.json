@@ -1,0 +1,98 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 49: 'Common headache indigestion back pain muscle aches' was split into 7 items line by line",
+  "page 49: 'Uncommon Swelling of eyelids eye pain red eyes diz' was split into 6 items line by line",
+  "page 49: 'Rare prolonged erection chest pain vision loss hea' was split into 6 items line by line",
+  "40 piece(s) of text that only OCR saw inside images were left out (pages 23, 25, 32, 33, 35, 47); check those figures for information that exists only as a picture",
+  "numbers in the PDF text but missing from the monograph text: {'15': 2, '0.001': 2, '24': 1, '36': 1, '336': 1}",
+  "numbers in the monograph text that the PDF text does not contain: ['1336', '2436']",
+  "symbol counts differ: {'%': [180, 178]}"
+ ],
+ "pages": 49,
+ "numbers_in_pdf": 1905,
+ "number_agreement_pct": 99.63,
+ "numbers_missing": {
+  "15": 2,
+  "0.001": 2,
+  "24": 1,
+  "36": 1,
+  "336": 1
+ },
+ "numbers_not_in_pdf": [
+  "1336",
+  "2436"
+ ],
+ "numbers_repeated_more": 33,
+ "decimals_missing": {
+  "0.001": 2
+ },
+ "line_coverage_pct": 99.4,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 25,
+   "line": "† IIEF Erectile Function domains scores (sum of IIEF Questions 1 -5 and 15)"
+  },
+  {
+   "page": 25,
+   "line": "† IIEF Erectile Function domains scores (sum of IIEF Questions 1 -5 and 15)"
+  },
+  {
+   "page": 26,
+   "line": "Without ED* Mean Value"
+  },
+  {
+   "page": 26,
+   "line": "Sexual Desire Intercourse"
+  },
+  {
+   "page": 26,
+   "line": "ED patients pre-treatment ED patients treated with CIALIS"
+  },
+  {
+   "page": 48,
+   "line": "• If you don't get the results you expect ― talk to your"
+  },
+  {
+   "page": 49,
+   "line": "SIDE EFFECTS, HOW OFTEN THEY HAPPEN"
+  },
+  {
+   "page": 49,
+   "line": "pharmacist Only if"
+  },
+  {
+   "page": 49,
+   "line": "― Fax toll-free to 1-866-678-6789, or"
+  },
+  {
+   "page": 49,
+   "line": "― Mail to: Canada Vigilance Program"
+  }
+ ],
+ "symbol_differences": {
+  "%": [
+   180,
+   178
+  ]
+ },
+ "check_marks": {
+  "pdf": 16,
+  "text": 16,
+  "placed": 16
+ },
+ "sections_by_part": {
+  "front": 4,
+  "professional": 63,
+  "scientific": 29,
+  "patient": 26
+ },
+ "document": "00037181.pdf",
+ "brand_name": "CIALIS"
+}
