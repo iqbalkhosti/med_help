@@ -1,0 +1,41 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 55: marks printed on the frequency line above were given to 'Non-arteritic anterior ischemic optic neuropathy ('",
+  "139 piece(s) of text that only OCR saw inside images were left out (pages 25, 29, 40, 42, 43, 44, 57, 58, 60, 63, 65, 66, 70, 71, 72, 75, 77, 78, 81, 83, 84, 85, 87, 89, 90); check those figures for information that exists only as a picture"
+ ],
+ "pages": 92,
+ "numbers_in_pdf": 2273,
+ "number_agreement_pct": 100.0,
+ "numbers_missing": {},
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 83,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.9,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 3,
+   "line": "Table of Contents"
+  },
+  {
+   "page": 54,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 9,
+  "text": 9,
+  "placed": 9
+ },
+ "sections_by_part": {
+  "front": 4,
+  "professional": 97,
+  "scientific": 38,
+  "patient": 109
+ },
+ "document": "00085314.pdf",
+ "brand_name": "OZEMPIC"
+}

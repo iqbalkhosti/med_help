@@ -1,0 +1,69 @@
+{
+ "status": "FAIL",
+ "fail": [
+  "8 check marks in the PDF but 0 placed in rebuilt side-effect tables"
+ ],
+ "review": [
+  "17 piece(s) of text that only OCR saw inside images were left out (pages 17); check those figures for information that exists only as a picture",
+  "page 26: restored the hyphen in 1185-1191",
+  "page 28: restored the hyphen in 49-57",
+  "numbers in the PDF text but missing from the monograph text: {'4': 2}",
+  "symbol counts differ: {'%': [32, 28]}"
+ ],
+ "pages": 32,
+ "numbers_in_pdf": 514,
+ "number_agreement_pct": 99.61,
+ "numbers_missing": {
+  "4": 2
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 10,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.4,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 1,
+   "line": "Marcan Pharmaceuticals Inc., Date of Preparation:"
+  },
+  {
+   "page": 1,
+   "line": "77, Auriga Drive, Unit # 4 January 23 , 2012"
+  },
+  {
+   "page": 2,
+   "line": "Table of Contents"
+  },
+  {
+   "page": 15,
+   "line": "500 mg: White to off-white, round, biconvex film coated tablets, scored on one side and"
+  },
+  {
+   "page": 18,
+   "line": "€ (h) 2.99 (8.44) 2.98 (10.19) * METFORMIN tablets, 500mg, by Marcan Pharmaceuticals Inc."
+  },
+  {
+   "page": 19,
+   "line": "€ (h) 3.03 (0.38) 3.08 (0.39) * METFORMIN tablets, 500mg, by Marcan Pharmaceuticals Inc."
+  }
+ ],
+ "symbol_differences": {
+  "%": [
+   32,
+   28
+  ]
+ },
+ "check_marks": {
+  "pdf": 8,
+  "text": 8,
+  "placed": 0
+ },
+ "sections_by_part": {
+  "front": 5,
+  "professional": 49,
+  "scientific": 16,
+  "patient": 24
+ },
+ "document": "00015502.pdf",
+ "brand_name": "METFORMIN"
+}

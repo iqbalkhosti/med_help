@@ -1,0 +1,74 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 31: the first row ('suddenly developing a slow or irregular heartbeat') was joined to the row that starts on page 30",
+  "page 32: the first row ('weakness, pain, numbness, migraine, deafness') was joined to the row that starts on page 31",
+  "page 8: restored the hyphen in 764-7669",
+  "page 33: restored the hyphen in 1-800",
+  "numbers in the PDF text but missing from the monograph text: {'2': 1}"
+ ],
+ "pages": 33,
+ "numbers_in_pdf": 367,
+ "number_agreement_pct": 99.73,
+ "numbers_missing": {
+  "2": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 0,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.1,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "Table of Contents"
+  },
+  {
+   "page": 2,
+   "line": "Certain sections or subsections that are not applicable at the time of the preparation of the most recent"
+  },
+  {
+   "page": 2,
+   "line": "authorized product monograph are not listed."
+  },
+  {
+   "page": 30,
+   "line": "Talk to your healthcare professional Stop taking this drug"
+  },
+  {
+   "page": 30,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 31,
+   "line": "Talk to your healthcare professional Stop taking this drug"
+  },
+  {
+   "page": 31,
+   "line": "medical help Only if severe In all cases"
+  },
+  {
+   "page": 32,
+   "line": "Talk to your healthcare professional Stop taking this drug"
+  },
+  {
+   "page": 32,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 9,
+  "text": 9,
+  "placed": 9
+ },
+ "sections_by_part": {
+  "front": 4,
+  "professional": 61,
+  "scientific": 12,
+  "patient": 22
+ },
+ "document": "00084167.pdf",
+ "brand_name": "GLUCOPHAGE"
+}

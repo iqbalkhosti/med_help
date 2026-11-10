@@ -1,0 +1,59 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 6: restored the hyphen in 764-7669",
+  "page 30: restored the hyphen in 265-7382",
+  "numbers in the monograph text that the PDF text does not contain: ['19', '27']",
+  "symbol counts differ: {'≥': [17, 16], '%': [145, 136]}"
+ ],
+ "pages": 31,
+ "numbers_in_pdf": 914,
+ "number_agreement_pct": 100.0,
+ "numbers_missing": {},
+ "numbers_not_in_pdf": [
+  "19",
+  "27"
+ ],
+ "numbers_repeated_more": 166,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.6,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 24,
+   "line": "Key secondary endpoints: PROMIS SD SF 8b total T-score and MENQOL total score"
+  },
+  {
+   "page": 30,
+   "line": "Talk to your healthcare professional Stop taking this"
+  },
+  {
+   "page": 30,
+   "line": "Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {
+  "≥": [
+   17,
+   16
+  ],
+  "%": [
+   145,
+   136
+  ]
+ },
+ "check_marks": {
+  "pdf": 1,
+  "text": 1,
+  "placed": 1
+ },
+ "sections_by_part": {
+  "front": 3,
+  "professional": 59,
+  "scientific": 15,
+  "patient": 21
+ },
+ "document": "00085770.pdf",
+ "brand_name": "LYNKUET"
+}

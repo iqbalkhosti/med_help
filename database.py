@@ -48,6 +48,12 @@ DOCUMENT_COLUMNS = {
     "duplicate_of": "INTEGER",        # id of the document this one duplicates, else NULL
     "proper_name": "TEXT",            # e.g. 'Metformin Hydrochloride Tablets'
     "ingredients": "TEXT",            # lower-case, comma-separated active ingredients
+    "review_notes": "TEXT",           # JSON list: what a person should check against the PDF
+    "gate_status": "TEXT",            # PASS, REVIEW or FAIL from check_extraction.py
+    "source_url": "TEXT",             # where the PDF was downloaded from
+    "source_sha256": "TEXT",          # hash of the PDF file, to detect a changed monograph
+    "version_date": "TEXT",           # monograph date as listed by Health Canada (YYYY-MM-DD)
+    "checked_at": "TEXT",             # when the source was last compared with Health Canada
 }
 
 
@@ -109,7 +115,7 @@ def save_document(
 
 
 def update_document_metadata(doc_id: int, **fields) -> None:
-    allowed = {"brand_name", "din", "content_hash", "duplicate_of", "proper_name", "ingredients"}
+    allowed = {"brand_name", "din", "markdown", *DOCUMENT_COLUMNS}
     unknown = set(fields) - allowed
     if unknown:
         raise ValueError(f"Unknown document fields: {unknown}")

@@ -1,10 +1,12 @@
 """Index stored monographs (sections, names, duplicates) and match questions to them."""
+import json
 import re
 from pathlib import Path
 
 import requests
 
 import database
+import docling_text
 import fetcher
 import monograph
 
@@ -31,7 +33,14 @@ def ingest_pdf(pdf_path: Path, source: str = "local",
 
 
 def index_document(doc_id: int, lookup_online: bool = True) -> None:
-    """Split a stored monograph into sections and fill in brand, proper name and ingredients."""
+    """Build the monograph text from Docling's JSON, split it into sections, and fill in brand,
+    proper name and ingredients."""
+    doc = database.get_document(doc_id)
+    pdf_path = doc["pdf_path"] if Path(doc["pdf_path"]).exists() else None
+    markdown, notes = docling_text.build(json.loads(doc["json"]), pdf_path)
+    if pdf_path is None:
+        notes.append("PDF file not found, so side-effect tables and number ranges were not checked against it")
+    database.update_document_metadata(doc_id, markdown=markdown, review_notes=json.dumps(notes, ensure_ascii=False))
     doc = database.get_document(doc_id)
     title = monograph.extract_title(doc["markdown"])
     brand_name = doc["brand_name"] or title["brand_name"] or Path(doc["filename"]).stem

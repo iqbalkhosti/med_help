@@ -1,0 +1,106 @@
+{
+ "status": "FAIL",
+ "fail": [
+  "only 98.77% of the PDF's numbers are in the monograph text",
+  "36 check marks in the PDF but 25 placed in rebuilt side-effect tables"
+ ],
+ "review": [
+  "page 50: the first row ('• purpura (blood or purple spots on skin) • allerg') was joined to the row that starts on page 49",
+  "page 51: the first row ('intestinal perforation (hole in wall of stomach), ') was joined to the row that starts on page 50",
+  "page 55: could not find the table's four ruled columns; table left as Docling read it",
+  "pages [55, 56]: side-effect table could not be rebuilt and needs checking by hand",
+  "25 piece(s) of text that only OCR saw inside images were left out (pages 29, 33); check those figures for information that exists only as a picture",
+  "numbers in the PDF text but missing from the monograph text: {'100': 2, '8.4': 1, '24': 1, '29212': 1, '25922': 1, '49247': 1, '27853': 1, '29213': 1, '25923': 1, '49226': 1, '33560': 1}",
+  "numbers in the monograph text that the PDF text does not contain: ['3560', '5922', '5923', '7853', '9212', '9213', '9226', '9247']",
+  "symbol counts differ: {'±': [88, 78], 'μ': [8, 6], '%': [68, 56]}"
+ ],
+ "pages": 57,
+ "numbers_in_pdf": 975,
+ "number_agreement_pct": 98.77,
+ "numbers_missing": {
+  "100": 2,
+  "8.4": 1,
+  "24": 1,
+  "29212": 1,
+  "25922": 1,
+  "49247": 1,
+  "27853": 1,
+  "29213": 1,
+  "25923": 1,
+  "49226": 1,
+  "33560": 1
+ },
+ "numbers_not_in_pdf": [
+  "3560",
+  "5922",
+  "5923",
+  "7853",
+  "9212",
+  "9213",
+  "9226",
+  "9247"
+ ],
+ "numbers_repeated_more": 63,
+ "decimals_missing": {
+  "8.4": 1
+ },
+ "line_coverage_pct": 99.6,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS………………………………………………………………………..2"
+  },
+  {
+   "page": 12,
+   "line": "HDPE bottles of 100’s."
+  },
+  {
+   "page": 12,
+   "line": "HDPE bottles of 100’s."
+  },
+  {
+   "page": 36,
+   "line": "Legionella pneumophila Yersinia enterocolitica"
+  },
+  {
+   "page": 36,
+   "line": "Pasteurella multocida"
+  }
+ ],
+ "symbol_differences": {
+  "±": [
+   88,
+   78
+  ],
+  "μ": [
+   8,
+   6
+  ],
+  "%": [
+   68,
+   56
+  ]
+ },
+ "check_marks": {
+  "pdf": 36,
+  "text": 61,
+  "placed": 25
+ },
+ "sections_by_part": {
+  "front": 3,
+  "professional": 95,
+  "scientific": 37,
+  "patient": 33
+ },
+ "document": "first_dpd.pdf",
+ "brand_name": "ACT CIPROFLOXACIN"
+}

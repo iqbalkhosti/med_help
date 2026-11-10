@@ -14,7 +14,7 @@ PART_PATTERNS = [
     ("professional", re.compile(r"^part\s+(i|1)\b", re.I)),
 ]
 NUMBERED_HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+\S")
-BRAND_HEADING = re.compile(r"^Pr\s+(.+)$")
+BRAND_HEADING = re.compile(r"^Pr\s+(.+)$", re.I)
 TRADEMARKS = re.compile(r"[®™©]")
 DOSAGE_FORM_WORDS = re.compile(
     r"\s(tablets?|capsules?|injection|oral|suspension|solution|cream|for\b)|,|\d", re.I

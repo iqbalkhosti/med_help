@@ -1,0 +1,96 @@
+{
+ "status": "REVIEW",
+ "fail": [],
+ "review": [
+  "page 59: the first row ('- Rhabdomyolysis (breakdown of damaged muscle): mu') was joined to the row that starts on page 58",
+  "page 60: the first row ('tenderness near the tumour, bone pain, unexplained') was joined to the row that starts on page 59",
+  "page 58: 'Muscle Disorders: - Myalgia (muscle pain): aching ' was split into 4 items at its bullets",
+  "85 piece(s) of text that only OCR saw inside images were left out (pages 34, 46, 47, 48); check those figures for information that exists only as a picture",
+  "page 44: restored the hyphen in 138.5-385.0",
+  "page 44: restored the hyphen in 70.0-242.0",
+  "page 61: restored the hyphen in 844-596",
+  "numbers in the PDF text but missing from the monograph text: {'2025': 1, '07': 1, '8.4': 1, '450': 1}",
+  "symbol counts differ: {'%': [130, 128]}"
+ ],
+ "pages": 61,
+ "numbers_in_pdf": 1585,
+ "number_agreement_pct": 99.75,
+ "numbers_missing": {
+  "2025": 1,
+  "07": 1,
+  "8.4": 1,
+  "450": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 14,
+ "decimals_missing": {
+  "8.4": 1
+ },
+ "line_coverage_pct": 99.4,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "7 Warnings and Precautions, Musculoskeletal 07/2025"
+  },
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 39,
+   "line": "LIPITOR LIPITOR 40 mg/day"
+  },
+  {
+   "page": 42,
+   "line": "LIPITOR Estradiol LIPITOR 10 mg/day"
+  },
+  {
+   "page": 42,
+   "line": "Lipid Parameter 10"
+  },
+  {
+   "page": 42,
+   "line": "(N=38) (N=16) (N=21)"
+  },
+  {
+   "page": 49,
+   "line": "Stomach (non-glandular) Gallbladder"
+  },
+  {
+   "page": 49,
+   "line": "Skeletal Muscle Skeletal Muscle"
+  },
+  {
+   "page": 58,
+   "line": "Talk to your healthcare professional Stop taking drug"
+  },
+  {
+   "page": 58,
+   "line": "medical help Only if severe In all cases"
+  }
+ ],
+ "symbol_differences": {
+  "%": [
+   130,
+   128
+  ]
+ },
+ "check_marks": {
+  "pdf": 15,
+  "text": 15,
+  "placed": 15
+ },
+ "sections_by_part": {
+  "front": 4,
+  "professional": 66,
+  "scientific": 18,
+  "patient": 31
+ },
+ "document": "00081136.pdf",
+ "brand_name": "LIPITOR"
+}

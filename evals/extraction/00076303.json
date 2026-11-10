@@ -1,0 +1,69 @@
+{
+ "status": "FAIL",
+ "fail": [
+  "70 check marks in the PDF but 56 placed in rebuilt side-effect tables",
+  "2 separate patient leaflets in one file (several products in one monograph)"
+ ],
+ "review": [
+  "numbers in the PDF text but missing from the monograph text: {'4': 1}"
+ ],
+ "pages": 59,
+ "numbers_in_pdf": 782,
+ "number_agreement_pct": 99.87,
+ "numbers_missing": {
+  "4": 1
+ },
+ "numbers_not_in_pdf": [],
+ "numbers_repeated_more": 0,
+ "decimals_missing": {},
+ "line_coverage_pct": 99.6,
+ "low_pages": [],
+ "missing_lines": [
+  {
+   "page": 2,
+   "line": "TABLE OF CONTENTS"
+  },
+  {
+   "page": 2,
+   "line": "Sections or subsections that are not applicable at the time of authorization are not listed."
+  },
+  {
+   "page": 35,
+   "line": "medical help Only if"
+  },
+  {
+   "page": 40,
+   "line": "Only if severe In all cases medical help"
+  },
+  {
+   "page": 41,
+   "line": "Only if severe In all cases medical help"
+  },
+  {
+   "page": 47,
+   "line": "Only if severe In all cases help"
+  },
+  {
+   "page": 53,
+   "line": "Only if severe In all cases medical help"
+  },
+  {
+   "page": 58,
+   "line": "Only if severe In all cases help"
+  }
+ ],
+ "symbol_differences": {},
+ "check_marks": {
+  "pdf": 70,
+  "text": 70,
+  "placed": 56
+ },
+ "sections_by_part": {
+  "front": 6,
+  "professional": 69,
+  "scientific": 35,
+  "patient": 82
+ },
+ "document": "00076303.pdf",
+ "brand_name": "ASPIRIN 81MG"
+}
