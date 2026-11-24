@@ -66,11 +66,12 @@
         <h2>Ask about <span id="chat-drug">...</span></h2>
         <div class="chat-controls">
           <div class="provider-toggle" id="provider-toggle" role="radiogroup" aria-label="AI used to answer"></div>
-          <button type="button" id="new-chat" class="secondary">New chat</button>
+          <button type="button" id="new-chat" class="secondary">+ New chat</button>
         </div>
       </div>
 
-      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="chat-tabs" id="chat-tabs" role="tablist" aria-label="Your chats"></div>
+      <div class="chat-panels" id="chat-panels"></div>
 
       <form id="ask-form" class="ask-form">
         <label for="question" class="visually-hidden">Your question</label>

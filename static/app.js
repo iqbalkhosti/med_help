@@ -4,11 +4,14 @@ const state = {
   drugs: [],
   providers: [],
   provider: null,
-  docId: null,
-  history: [],      // [{question, answer}] for the current chat
-  busy: false,
+  docId: null,      // medicine of the open chat
+  chats: [],        // [{id, docId, history: [{question, answer}], log: [{question, result|error}], busy, el}]
+  activeId: null,
+  nextChatId: 1,
   messageCount: 0,
 };
+
+const MAX_CHATS = 12;
 
 const SUGGESTIONS = [
   "What is this medicine used for?",
@@ -110,18 +113,32 @@ async function loadDrugs(selectId) {
     option.textContent = drug.ingredients ? `${drug.brand_name} (${drug.ingredients})` : drug.brand_name;
     select.append(option);
   }
-  const wanted = [selectId, state.docId, Number(recall("medhelp.docId"))]
-    .find((id) => id && state.drugs.some((d) => d.id === id));
-  const id = wanted ?? state.drugs[0].id;
-  select.value = id;
-  if (id !== state.docId) selectDrug(id);
+  if (!state.chats.length) restoreChats();
+  if (selectId && state.drugs.some((d) => d.id === selectId)) {
+    selectDrug(selectId);
+  } else {
+    activateChat(state.activeId);
+  }
 }
 
+// Picking a medicine changes the open chat if it is still empty; otherwise it opens a new tab,
+// so an earlier conversation is never wiped.
 function selectDrug(id) {
+  const chat = activeChat();
+  if (chat && !chat.log.length && !chat.busy) {
+    chat.docId = id;
+    renderEmptyChat(chat);
+    activateChat(chat.id);
+  } else {
+    openChat(id);
+  }
+}
+
+function showDrug(id) {
   state.docId = id;
-  state.history = [];
   const drug = state.drugs.find((d) => d.id === id);
   if (id) remember("medhelp.docId", id);
+  if (drug) $("#drug-select").value = id;
 
   $("#chat-drug").textContent = drug ? drug.brand_name : "a medicine";
   $("#question").disabled = !drug;
@@ -145,14 +162,153 @@ function selectDrug(id) {
     }
     for (const kind of ["pdf", "json", "md"]) $(`#dl-${kind}`).href = `/download/${drug.id}/${kind}`;
   }
-  renderEmptyChat();
+}
+
+// ---------- chat tabs ----------
+
+function activeChat() {
+  return state.chats.find((c) => c.id === state.activeId) ?? null;
+}
+
+function makeChat(docId, id = state.nextChatId++) {
+  const el = document.createElement("div");
+  el.className = "messages";
+  el.setAttribute("role", "tabpanel");
+  el.setAttribute("aria-live", "polite");
+  el.id = `chat-panel-${id}`;
+  $("#chat-panels").append(el);
+  return { id, docId, history: [], log: [], busy: false, el };
+}
+
+function openChat(docId) {
+  if (state.chats.length >= MAX_CHATS) {
+    // Drop the oldest idle chat so the tab strip stays usable.
+    const oldest = state.chats.find((c) => !c.busy);
+    if (oldest) closeChat(oldest.id, false);
+  }
+  const chat = makeChat(docId ?? state.docId ?? state.drugs[0]?.id ?? null);
+  state.chats.push(chat);
+  renderEmptyChat(chat);
+  activateChat(chat.id);
+  $("#question").focus();
+  return chat;
+}
+
+function closeChat(id, activateNeighbour = true) {
+  const index = state.chats.findIndex((c) => c.id === id);
+  if (index < 0) return;
+  const [chat] = state.chats.splice(index, 1);
+  chat.el.remove();
+  if (!state.chats.length) {
+    openChat(chat.docId);
+    return;
+  }
+  if (activateNeighbour && state.activeId === id) {
+    activateChat(state.chats[Math.min(index, state.chats.length - 1)].id);
+  } else {
+    renderTabs();
+    saveChats();
+  }
+}
+
+function activateChat(id) {
+  if (!state.chats.length) {
+    openChat(null);
+    return;
+  }
+  const chat = state.chats.find((c) => c.id === id) ?? state.chats[state.chats.length - 1];
+  state.activeId = chat.id;
+  for (const other of state.chats) other.el.hidden = other !== chat;
+  showDrug(chat.docId);
+  const drug = state.drugs.find((d) => d.id === chat.docId);
+  $("#chat-drug").textContent = drug ? drug.brand_name : "a medicine";
+  $("#question").disabled = !drug;
+  $("#ask-button").disabled = !drug || chat.busy;
+  $("#downloads").hidden = !drug;
+  renderTabs();
+  saveChats();
+}
+
+function chatTitle(chat) {
+  const drug = state.drugs.find((d) => d.id === chat.docId);
+  const name = drug ? drug.brand_name : "New chat";
+  const first = chat.log[0]?.question;
+  return first ? `${name}: ${first}` : name;
+}
+
+function renderTabs() {
+  const strip = $("#chat-tabs");
+  strip.innerHTML = "";
+  for (const chat of state.chats) {
+    const tab = document.createElement("div");
+    tab.className = "chat-tab";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("tabindex", chat.id === state.activeId ? "0" : "-1");
+    tab.setAttribute("aria-selected", String(chat.id === state.activeId));
+    tab.setAttribute("aria-controls", chat.el.id);
+    tab.title = chatTitle(chat);
+    tab.innerHTML = `${chat.busy ? '<span class="busy-dot" aria-label="Waiting for an answer"></span>' : ""}
+      <span class="label">${escapeHtml(chatTitle(chat))}</span>
+      <button type="button" class="close" aria-label="Close this chat">×</button>`;
+    tab.addEventListener("click", (event) => {
+      if (event.target.closest(".close")) closeChat(chat.id);
+      else activateChat(chat.id);
+    });
+    tab.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activateChat(chat.id); }
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const index = state.chats.indexOf(chat);
+        const next = state.chats[(index + step + state.chats.length) % state.chats.length];
+        activateChat(next.id);
+        strip.querySelector('[aria-selected="true"]')?.focus();
+      }
+    });
+    strip.append(tab);
+  }
+  strip.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+// Chats are kept in this browser only, so a reload keeps the tabs.
+function saveChats() {
+  const saved = state.chats.map((c) => ({
+    id: c.id, docId: c.docId, history: c.history,
+    log: c.log.filter((entry) => entry.result || entry.error),
+  }));
+  remember("medhelp.chats", JSON.stringify({ activeId: state.activeId, chats: saved }));
+}
+
+function restoreChats() {
+  let saved = null;
+  try { saved = JSON.parse(recall("medhelp.chats") || "null"); } catch { saved = null; }
+  const offered = new Set(state.drugs.map((d) => d.id));
+  for (const item of saved?.chats ?? []) {
+    if (!offered.has(item.docId)) continue;
+    const chat = makeChat(item.docId, item.id);
+    chat.history = item.history ?? [];
+    chat.log = item.log ?? [];
+    state.chats.push(chat);
+    state.nextChatId = Math.max(state.nextChatId, item.id + 1);
+    if (!chat.log.length) { renderEmptyChat(chat); continue; }
+    for (const entry of chat.log) {
+      addMessage(chat, "user", escapeHtml(entry.question));
+      if (entry.result) addMessage(chat, "assistant", renderAnswer(entry.result));
+      else addMessage(chat, "assistant error", escapeHtml(entry.error));
+    }
+  }
+  if (!state.chats.length) {
+    const remembered = Number(recall("medhelp.docId"));
+    openChat(offered.has(remembered) ? remembered : state.drugs[0]?.id ?? null);
+    return;
+  }
+  state.activeId = saved?.activeId ?? state.chats[state.chats.length - 1].id;
 }
 
 // ---------- chat ----------
 
-function renderEmptyChat() {
-  const drug = state.drugs.find((d) => d.id === state.docId);
-  const messages = $("#messages");
+function renderEmptyChat(chat) {
+  const drug = state.drugs.find((d) => d.id === chat.docId);
+  const messages = chat.el;
   if (!drug) {
     messages.innerHTML = '<div class="empty"><p>Add a monograph to start asking questions.</p></div>';
     return;
@@ -168,8 +324,8 @@ function renderEmptyChat() {
   });
 }
 
-function addMessage(className, html) {
-  const messages = $("#messages");
+function addMessage(chat, className, html) {
+  const messages = chat.el;
   messages.querySelector(".empty")?.remove();
   const element = document.createElement("div");
   element.className = `message ${className}`;
@@ -278,37 +434,43 @@ function renderAnswer(result) {
 
 async function ask(question) {
   question = question.trim();
-  if (!question || state.busy || !state.docId) return;
+  const chat = activeChat();
+  if (!question || !chat || chat.busy || !chat.docId) return;
   if (!state.provider) {
-    addMessage("assistant error", "No AI is set up yet. Add GEMINI_API_KEY or ANTHROPIC_API_KEY to the .env file and restart the app.");
+    addMessage(chat, "assistant error", "No AI is set up yet. Add GEMINI_API_KEY or ANTHROPIC_API_KEY to the .env file and restart the app.");
     return;
   }
-  state.busy = true;
+  chat.busy = true;
   $("#ask-button").disabled = true;
   $("#question").value = "";
 
-  addMessage("user", escapeHtml(question));
-  const pending = addMessage("assistant pending", "Reading the monograph...");
-  const docId = state.docId;
+  addMessage(chat, "user", escapeHtml(question));
+  const pending = addMessage(chat, "assistant pending", "Reading the monograph...");
+  const entry = { question };
+  chat.log.push(entry);
+  renderTabs();
 
   try {
     const result = await api("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ doc_id: docId, question, history: state.history, provider: state.provider }),
+      body: JSON.stringify({ doc_id: chat.docId, question, history: chat.history, provider: state.provider }),
     });
-    if (docId !== state.docId) return;  // the person switched medicine while waiting
     pending.className = "message assistant";
     pending.innerHTML = renderAnswer(result);
-    state.history.push({ question, answer: result.answer });
+    chat.history.push({ question, answer: result.answer });
+    entry.result = result;
     showBudget(result.total_spent_usd, result.budget_usd);
   } catch (error) {
     pending.className = "message assistant error";
     pending.textContent = error.message;
+    entry.error = error.message;
   } finally {
-    state.busy = false;
-    $("#ask-button").disabled = !state.docId;
-    $("#messages").scrollTop = $("#messages").scrollHeight;
+    chat.busy = false;
+    if (state.activeId === chat.id) $("#ask-button").disabled = !chat.docId;
+    chat.el.scrollTop = chat.el.scrollHeight;
+    renderTabs();
+    saveChats();
   }
 }
 
@@ -445,7 +607,7 @@ document.querySelectorAll(".tab").forEach((tab) => {
 });
 
 $("#drug-select").addEventListener("change", (event) => selectDrug(Number(event.target.value)));
-$("#new-chat").addEventListener("click", () => selectDrug(state.docId));
+$("#new-chat").addEventListener("click", () => openChat(state.docId));
 $("#ask-form").addEventListener("submit", (event) => { event.preventDefault(); ask($("#question").value); });
 $("#question").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) {
@@ -458,4 +620,4 @@ $("#upload-form").addEventListener("submit", upload);
 
 loadBudget();
 loadProviders();
-loadDrugs().catch((error) => { $("#messages").textContent = error.message; });
+loadDrugs().catch((error) => { $("#chat-panels").textContent = error.message; });
