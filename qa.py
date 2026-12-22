@@ -131,6 +131,8 @@ _client: anthropic.Anthropic | None = None
 
 def _get_client() -> anthropic.Anthropic:
     global _client
+    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+        raise ProviderError("The AI service isn't set up yet, because no Anthropic API key was found.")
     if _client is None:
         # Anaconda ships brotlipy 0.7, whose Brotli decoder is incompatible with the SDK's HTTP client.
         _client = anthropic.Anthropic(

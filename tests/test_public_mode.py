@@ -192,3 +192,10 @@ def test_spending_log_can_live_outside_the_library(tmp_path):
     database.record_usage("ask", "claude-sonnet-5", USAGE, 0.5)
     assert database.total_spent() == 0.5 and database.spent_today() == 0.5
     assert (tmp_path / "usage.db").exists()
+
+
+def test_a_missing_key_gives_a_message_not_a_crash(monkeypatch, offered_id):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
+    reply = web.app.test_client().post("/api/ask", json={"doc_id": offered_id, "question": "hi"})
+    assert reply.status_code == 502 and "isn't set up yet" in reply.get_json()["error"]
