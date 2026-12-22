@@ -1,6 +1,6 @@
 # Fly.io settings for the live site. See DEPLOY.md.
 app = "med-help"                # the site's address is https://<app>.fly.dev
-primary_region = "yyz"          # Toronto
+primary_region = "iad"          # Ashburn, Virginia (Toronto is not offered)
 
 [env]
   MEDHELP_PUBLIC = "1"

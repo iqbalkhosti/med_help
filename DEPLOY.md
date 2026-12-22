@@ -13,7 +13,7 @@ and commit `site_data/` whenever the monographs change.
 4. Give it the Anthropic key without showing it:
    `grep '^ANTHROPIC_API_KEY=' .env | fly secrets import --app med-help`
 5. Create the permanent disk for the spending log:
-   `fly volumes create drugnav_data --region yyz --size 1 --app med-help`
+   `fly volumes create drugnav_data --region iad --size 1 --app med-help`
 
 ## Every time
 
