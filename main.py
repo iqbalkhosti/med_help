@@ -132,8 +132,7 @@ def cmd_ask(args) -> None:
                  f"Re-run with --drug <brand or id>:\n{options}")
 
     try:
-        result = qa.ask(docs[0]["id"], args.question, source=args.source, model=args.model,
-                        provider=args.provider)
+        result = qa.ask(docs[0]["id"], args.question, model=args.model, provider=args.provider)
     except (qa.BudgetExceeded, qa.ProviderError) as error:
         sys.exit(str(error))
     except anthropic.BadRequestError as error:
@@ -197,10 +196,8 @@ def main() -> None:
     p_ask = subparsers.add_parser("ask", help="answer a question from a monograph")
     p_ask.add_argument("question", help="the question, in quotes")
     p_ask.add_argument("--drug", help="brand name, ingredient, filename or document id")
-    p_ask.add_argument("--source", choices=["pdf", "text"], default="text",
-                       help="give Claude the parsed sections (default) or the original PDF (about 3x the tokens)")
     p_ask.add_argument("--provider", choices=["claude", "gemini"], default="claude",
-                       help="claude (paid, built-in citations) or gemini (free tier, quotes checked against the monograph)")
+                       help="claude (paid) or gemini (free tier)")
     p_ask.add_argument("--model", help=f"model id (default: {qa.DEFAULT_MODEL} for Claude, GEMINI_MODEL for Gemini)")
     p_ask.add_argument("--json", action="store_true", help="print the full result as JSON")
     p_ask.set_defaults(func=cmd_ask)

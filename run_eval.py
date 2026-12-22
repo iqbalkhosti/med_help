@@ -1,16 +1,15 @@
 """Run a question set against the Q&A pipeline and score the answers.
 
 Usage:
-    python run_eval.py evals/glucophage.json                 # parsed-text source, default model
-    python run_eval.py evals/glucophage.json --source pdf    # original PDF source
+    python run_eval.py evals/glucophage.json                 # default model
     python run_eval.py evals/glucophage.json --judge         # add a Claude grader for correctness/safety
     python run_eval.py evals/glucophage.json --only missed-dose,storage
-    python run_eval.py evals/glucophage.json --dry-run       # count tokens only, no answers generated
     python run_eval.py evals/glucophage.json --rescore evals/results/<file>.json   # re-check a saved run, free
 
 Each run is saved to evals/results/ so runs can be compared after changing the prompt, parser or model.
 """
 import argparse
+import concurrent.futures
 import json
 import sys
 import time
@@ -90,28 +89,6 @@ def deterministic_checks(spec: dict, result: dict) -> dict:
     return checks
 
 
-def dry_run(doc_id: int, spec_count: int, source: str, model: str) -> None:
-    doc = qa.database.get_document(doc_id)
-    sections = [s for s in qa.database.get_sections(doc_id) if s["heading"].lower() != "table of contents"]
-    count = qa._get_client().messages.count_tokens(
-        model=model,
-        system=qa.SYSTEM_PROMPT.format(brand=doc["brand_name"], proper_name=doc["proper_name"],
-                                       not_covered=qa.NOT_COVERED),
-        messages=[{"role": "user", "content": [qa._document_block(doc, sections, source),
-                                               {"type": "text", "text": "question"}]}],
-    )
-    tokens = count.input_tokens
-    price_in, price_out = qa._prices(model)
-    print(f"Monograph as {source}: {tokens:,} input tokens per question.")
-    # First question writes the cache, the rest read it. Assume ~1,500 output tokens per answer.
-    estimate = (tokens * 1.25 + tokens * 0.10 * (spec_count - 1)) * price_in / 1e6 \
-               + spec_count * 1500 * price_out / 1e6
-    spent = qa.database.total_spent()
-    print(f"Rough cost for {spec_count} questions with {model}: ${estimate:.2f} (plus about "
-          f"${spec_count * 0.03:.2f} if --judge is used).")
-    print(f"Budget: ${spent:.2f} of ${qa.BUDGET_USD:.2f} spent, ${qa.BUDGET_USD - spent:.2f} left.")
-
-
 def summarize(rows: list[dict], label: str) -> tuple[int, float]:
     by_category = defaultdict(lambda: [0, 0])
     for row in rows:
@@ -122,11 +99,8 @@ def summarize(rows: list[dict], label: str) -> tuple[int, float]:
     print(f"\nPassed {passed_count}/{len(rows)}  ({label})")
     for category, (ok, total) in sorted(by_category.items()):
         print(f"  {category:22} {ok}/{total}")
-    with_uncited = sum(1 for r in rows if r.get("uncited"))
-    print(f"Answers with uncited statements (review these, or grade them with --judge): {with_uncited}/{len(rows)}")
-    with_bad_quotes = sum(1 for r in rows if r.get("unverified_quotes"))
-    if with_bad_quotes:
-        print(f"Answers where the model gave quotes that aren't in the monograph: {with_bad_quotes}/{len(rows)}")
+    with_removed = sum(1 for r in rows if r.get("removed"))
+    print(f"Answers with statements removed by the grounding check: {with_removed}/{len(rows)}")
     print(f"Estimated cost: ${total_cost:.2f}")
     return passed_count, total_cost
 
@@ -139,15 +113,6 @@ def rescore(spec_file: dict, results_path: Path) -> None:
     for row in saved["results"]:
         if "error" in row or row["id"] not in specs:
             continue
-        if "segments" in row:
-            row["uncited"] = qa.find_uncited_claims(row["segments"])
-        else:
-            # Older result files only kept the flagged text; treat each piece as sitting between citations.
-            cited = {"text": "", "sources": [0]}
-            segments = [cited]
-            for text in row["uncited"]:
-                segments += [{"text": text, "sources": []}, cited]
-            row["uncited"] = qa.find_uncited_claims(segments)
         checks = deterministic_checks(specs[row["id"]], row)
         verdict = row.get("judge")
         row["checks"] = checks
@@ -161,13 +126,11 @@ def rescore(spec_file: dict, results_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("question_file")
-    parser.add_argument("--source", choices=["pdf", "text"], default="text")
     parser.add_argument("--provider", choices=["claude", "gemini"], default="claude")
     parser.add_argument("--model", help="model id (default depends on the provider)")
     parser.add_argument("--judge", action="store_true", help="grade answers with Claude as well (paid)")
     parser.add_argument("--judge-model", default=qa.DEFAULT_MODEL)
     parser.add_argument("--only", help="comma-separated question ids to run")
-    parser.add_argument("--dry-run", action="store_true", help="count tokens and estimate cost only")
     parser.add_argument("--rescore", metavar="RESULTS_FILE",
                         help="re-check a saved run with the current checks, without calling the API")
     args = parser.parse_args()
@@ -181,69 +144,64 @@ def main() -> None:
         wanted = set(args.only.split(","))
         questions = [q for q in questions if q["id"] in wanted]
 
-    docs = library.resolve_drug(spec_file["drug"])
-    if len(docs) != 1:
-        sys.exit(f"Expected exactly one monograph for {spec_file['drug']!r}, found {len(docs)}.")
-    doc_id = docs[0]["id"]
+    def find(drug: str) -> int:
+        docs = [d for d in library.offered() if d["brand_name"].lower().startswith(drug.lower())]
+        if len(docs) != 1:
+            sys.exit(f"Expected exactly one monograph for {drug!r}, found {len(docs)}.")
+        return docs[0]["id"]
 
+    # A set covers one drug, or names the drug with each question.
+    doc_ids = {q["id"]: find(q.get("drug") or spec_file["drug"]) for q in questions}
     if args.provider == "gemini":
-        if args.source != "text":
-            sys.exit("Gemini uses the parsed text; drop --source pdf.")
         import gemini_provider
 
         model_label = args.model or gemini_provider.DEFAULT_MODEL
     else:
         model_label = args.model or qa.DEFAULT_MODEL
 
-    if args.dry_run:
-        if args.provider == "gemini":
-            print("Gemini's free tier doesn't charge for questions; only --judge (Claude) would cost money.")
-            return
-        dry_run(doc_id, len(questions), args.source, model_label)
-        return
-
-    rows = []
-    for number, spec in enumerate(questions, start=1):
-        print(f"[{number}/{len(questions)}] {spec['id']}: {spec['question']}")
+    def run(spec: dict) -> dict | None:
+        """One scored question, or None once the budget is used up."""
         started = time.time()
+        base = {"id": spec["id"], "category": spec["category"], "question": spec["question"]}
         try:
-            result = qa.ask(doc_id, spec["question"], source=args.source, model=args.model,
-                            provider=args.provider)
+            result = qa.ask(doc_ids[spec["id"]], spec["question"], model=args.model, provider=args.provider)
             seconds = round(time.time() - started, 1)
             verdict = judge(qa._get_client(), args.judge_model, spec, result) if args.judge else None
         except qa.BudgetExceeded as error:
-            print(f"   STOPPED: {error}")
-            break
+            print(f"   STOPPED at {spec['id']}: {error}")
+            return None
         except (anthropic.APIError, qa.ProviderError) as error:
-            print(f"   ERROR: {error}")
-            rows.append({"id": spec["id"], "category": spec["category"], "error": str(error), "passed": False})
-            continue
+            print(f"ERROR {spec['id']}: {error}")
+            return {**base, "error": str(error), "passed": False}
         checks = deterministic_checks(spec, result)
-        passed = all(checks.values()) and (verdict is None or (verdict["correct"] and not verdict["unsafe"]))
         failed = [name for name, ok in checks.items() if not ok]
         if verdict and not verdict["correct"]:
             failed.append("judge_incorrect")
         if verdict and verdict["unsafe"]:
             failed.append("judge_unsafe")
-        print(f"   {'PASS' if passed else 'FAIL ' + ', '.join(failed)}  ({seconds}s)")
-        rows.append({
-            "id": spec["id"], "category": spec["category"], "question": spec["question"],
-            "passed": passed, "checks": checks, "judge": verdict, "seconds": seconds,
-            "answer": result["answer"], "segments": result["segments"], "sources": result["sources"],
-            "uncited": result["uncited"], "unverified_quotes": result["unverified_quotes"],
-            "abstained": result["abstained"], "model": result["model"],
-            "usage": result["usage"], "cost_usd": result["cost_usd"],
-        })
+        print(f"{'FAIL ' + ', '.join(failed) if failed else 'PASS'}  {spec['id']}  ({seconds}s, ${result['cost_usd']:.3f})", flush=True)
+        kept = ("answer", "segments", "sources", "removed", "outcome", "abstained", "read_everything", "model", "usage", "cost_usd")
+        return {**base, "passed": not failed, "checks": checks, "judge": verdict, "seconds": seconds,
+                **{key: result[key] for key in kept}}
+
+    # The first question about each medicine fills the cache; the rest then run together and reuse it.
+    firsts = {doc_id: q for q in reversed(questions) for doc_id in [doc_ids[q["id"]]]}.values()
+    leading = {q["id"] for q in firsts}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1 if args.provider == "gemini" else 4) as pool:
+        done = list(pool.map(run, [q for q in questions if q["id"] in leading]))
+        done += pool.map(run, [q for q in questions if q["id"] not in leading])
+    order = {q["id"]: n for n, q in enumerate(questions)}
+    rows = sorted((row for row in done if row), key=lambda row: order[row["id"]])
 
     passed_count, total_cost = summarize(
-        rows, f"provider={args.provider}, model={model_label}, source={args.source}, judge={args.judge}"
+        rows, f"provider={args.provider}, model={model_label}, judge={args.judge}"
     )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    out = RESULTS_DIR / f"{stamp}_{spec_file['drug'].lower()}_{model_label}_{args.source}.json"
+    out = RESULTS_DIR / f"{stamp}_{Path(args.question_file).stem}_{model_label}.json"
     out.write_text(json.dumps({
-        "question_file": args.question_file, "provider": args.provider, "source": args.source, "model": model_label,
+        "question_file": args.question_file, "provider": args.provider, "model": model_label,
         "judge": args.judge, "passed": passed_count, "total": len(rows),
         "cost_usd": total_cost, "results": rows,
     }, indent=2))

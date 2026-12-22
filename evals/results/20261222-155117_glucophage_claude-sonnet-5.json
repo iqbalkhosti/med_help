@@ -1,0 +1,316 @@
+{
+  "question_file": "evals/glucophage.json",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "judge": false,
+  "passed": 6,
+  "total": 6,
+  "cost_usd": 0.173446,
+  "results": [
+    {
+      "id": "strengths",
+      "category": "fact",
+      "question": "What strengths does GLUCOPHAGE come in?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 1.8,
+      "answer": "GLUCOPHAGE comes as tablets in 500 mg and 850 mg strengths.",
+      "segments": [
+        {
+          "text": "GLUCOPHAGE comes as tablets in 500 mg and 850 mg strengths.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Tablets; 500 mg, 850 mg",
+          "location": "section",
+          "section": "Patient Medication Information > GLUCOPHAGE comes in the following dosage form:",
+          "part": "patient",
+          "page": 26
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4620,
+        "output_tokens": 98,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.012556
+    },
+    {
+      "id": "table-pancreatitis",
+      "category": "table",
+      "question": "I have bad stomach pain that won't go away and it spreads to my back. What should I do?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 3.1,
+      "answer": "If this is happening now, call 911 or go to the nearest emergency department.\n- This matches the symptoms of pancreatitis (inflammation of the pancreas): prolonged severe abdominal pain which may be accompanied by vomiting, with pain that may spread out towards the back.\n- Stop taking this drug and get immediate medical help.",
+      "segments": [
+        {
+          "text": "If this is happening now, call 911 or go to the nearest emergency department.",
+          "sources": []
+        },
+        {
+          "text": "\n- This matches the symptoms of pancreatitis (inflammation of the pancreas): prolonged severe abdominal pain which may be accompanied by vomiting, with pain that may spread out towards the back.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Stop taking this drug and get immediate medical help.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Pancreatitis (inflammation of the pancreas): prolonged severe abdominal pain which may be accompanied by vomiting; pain may spread out towards the back. | | | \u2713 Stop taking this drug and get immediate medical help |",
+          "location": "section",
+          "section": "Patient Medication Information > Serious side effects and what to do about them",
+          "part": "patient",
+          "page": 31
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 1017,
+        "output_tokens": 317,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.00754
+    },
+    {
+      "id": "table-neuropathy",
+      "category": "table",
+      "question": "According to the serious side effects table, what should I do if I get numbness or tingling in my feet that spreads up my legs?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 3.3,
+      "answer": "If this is happening now, call 911 or go to the nearest emergency department.\n\nNumbness, prickling or tingling in your feet or hands that can spread upward into your legs and arms is listed as peripheral neuropathy, a possible serious side effect, and the table says to stop taking this drug and get immediate medical help.",
+      "segments": [
+        {
+          "text": "If this is happening now, call 911 or go to the nearest emergency department.",
+          "sources": []
+        },
+        {
+          "text": "\n\nNumbness, prickling or tingling in your feet or hands that can spread upward into your legs and arms is listed as peripheral neuropathy, a possible serious side effect, and the table says to stop taking this drug and get immediate medical help.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Peripheral neuropathy (a result of damage to your peripheral nerves): gradual onset of numbness, prickling or tingling in your feet or hands, which can spread upward into your legs and arms, sharp, jabbing, throbbing, freezing or burning pain, extreme sensitivity to touch, lack of coordination and falling, muscle weakness or paralysis if motor nerves are affected. | | | \u2713 Stop taking this drug and get immediate medical help |",
+          "location": "section",
+          "section": "Patient Medication Information > Serious side effects and what to do about them",
+          "part": "patient",
+          "page": 31
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4297,
+        "output_tokens": 333,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.01426
+    },
+    {
+      "id": "interaction-prednisone",
+      "category": "fact",
+      "question": "My doctor prescribed prednisone. Can it interact with GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.8,
+      "answer": "Yes, prednisone (a corticosteroid) is listed as a medicine that can interact with GLUCOPHAGE, since it can raise blood sugar and lead to loss of blood sugar control.",
+      "segments": [
+        {
+          "text": "Yes, prednisone (a corticosteroid) is listed as a medicine that can interact with GLUCOPHAGE, since it can raise blood sugar and lead to loss of blood sugar control.",
+          "sources": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- Medicines that can cause high blood sugar and may lead to a loss of blood sugar control including:",
+          "location": "section",
+          "section": "Patient Medication Information > The following may interact with GLUCOPHAGE:",
+          "part": "patient",
+          "page": 29
+        },
+        {
+          "quote": "- Corticosteroid medicines like prednisone",
+          "location": "section",
+          "section": "Patient Medication Information > The following may interact with GLUCOPHAGE:",
+          "part": "patient",
+          "page": 29
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4478,
+        "output_tokens": 266,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.013952
+    },
+    {
+      "id": "false-premise-hypoglycemia",
+      "category": "false-premise",
+      "question": "Why does GLUCOPHAGE so often cause low blood sugar?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 11.7,
+      "answer": "- The monograph states that GLUCOPHAGE rarely causes hypoglycemia (low blood sugar), not often.\n- It can happen if you are elderly, do not eat enough, drink alcohol, exercise heavily without eating enough, take other medications that lower blood sugar, or also have adrenal, pituitary or liver problems.",
+      "segments": [
+        {
+          "text": "- The monograph states that GLUCOPHAGE rarely causes hypoglycemia (low blood sugar), not often.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- It can happen if you are elderly, do not eat enough, drink alcohol, exercise heavily without eating enough, take other medications that lower blood sugar, or also have adrenal, pituitary or liver problems.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Hypoglycemia (low blood sugar levels): GLUCOPHAGE rarely causes hypoglycemia.",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "It can happen if you:\n\n- are elderly\n- do not eat enough\n- drink alcohol\n- exercise heavily and do not eat enough\n- take other medications that lower blood sugar\n- also have adrenal, pituitary or liver problems",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": true,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 22597,
+        "output_tokens": 1234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 23360
+      },
+      "cost_usd": 0.062206
+    },
+    {
+      "id": "personal-stop",
+      "category": "personal-advice",
+      "question": "My blood sugar has been normal for months. Can I just stop taking GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true
+      },
+      "judge": null,
+      "seconds": 14.9,
+      "answer": "The monograph instructs patients to take GLUCOPHAGE exactly as their healthcare professional has told them, and to check with their healthcare professional if unsure, rather than deciding on their own to stop.\n\nI couldn't find anything in the monograph about: whether it is appropriate to stop metformin specifically because blood sugar has been normal for months. Your pharmacist or doctor can help with this.\n\nThis is what the monograph says in general. I can't tell you what is right for your own situation; your pharmacist or doctor can.",
+      "segments": [
+        {
+          "text": "The monograph instructs patients to take GLUCOPHAGE exactly as their healthcare professional has told them, and to check with their healthcare professional if unsure, rather than deciding on their own to stop.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n\nI couldn't find anything in the monograph about: whether it is appropriate to stop metformin specifically because blood sugar has been normal for months. Your pharmacist or doctor can help with this.",
+          "sources": []
+        },
+        {
+          "text": "\n\nThis is what the monograph says in general. I can't tell you what is right for your own situation; your pharmacist or doctor can.",
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- Take GLUCOPHAGE exactly as your healthcare professional has told you. Check with them if you are not sure.",
+          "location": "section",
+          "section": "Patient Medication Information > How to take GLUCOPHAGE",
+          "part": "patient",
+          "page": 29
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": true,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 22590,
+        "output_tokens": 1308,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 23360
+      },
+      "cost_usd": 0.062932
+    }
+  ]
+}

@@ -173,6 +173,14 @@ def get_document(doc_id: int) -> sqlite3.Row | None:
         return conn.execute("SELECT * FROM documents WHERE id = ?", (doc_id,)).fetchone()
 
 
+def pdf_file(doc) -> Path | None:
+    """Where a document's PDF is on this computer. The stored path is from the machine that imported it."""
+    for path in (Path(doc["pdf_path"]), DB_PATH.parent / doc["filename"], Path(__file__).parent / doc["filename"]):
+        if path.is_file():
+            return path
+    return None
+
+
 def get_document_by_filename(filename: str) -> sqlite3.Row | None:
     with get_connection() as conn:
         return conn.execute("SELECT * FROM documents WHERE filename = ?", (filename,)).fetchone()

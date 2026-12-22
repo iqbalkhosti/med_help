@@ -1,0 +1,1645 @@
+{
+  "question_file": "evals/glucophage.json",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "judge": false,
+  "passed": 22,
+  "total": 26,
+  "cost_usd": 0.5866760000000001,
+  "results": [
+    {
+      "id": "used-for",
+      "category": "fact",
+      "question": "What is GLUCOPHAGE used for?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 4.2,
+      "answer": "GLUCOPHAGE is used, along with proper diet, exercise and weight loss, to treat high blood sugar in adults with type 2 diabetes mellitus.\n- It can be used by itself or in combination with other diabetes medicines.",
+      "segments": [
+        {
+          "text": "GLUCOPHAGE is used, along with proper diet, exercise and weight loss, to treat high blood sugar in adults with type 2 diabetes mellitus.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- It can be used by itself or in combination with other diabetes medicines.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "GLUCOPHAGE is used, in addition to proper diet, exercise and weight loss, to treat high blood sugar in adults with type 2 diabetes mellitus.",
+          "location": "section",
+          "section": "Patient Medication Information > What GLUCOPHAGE is used for:",
+          "part": "patient",
+          "page": 26
+        },
+        {
+          "quote": "GLUCOPHAGE can be used by itself or in combination with other diabetes medicines.",
+          "location": "section",
+          "section": "Patient Medication Information > What GLUCOPHAGE is used for:",
+          "part": "patient",
+          "page": 26
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4548,
+        "output_tokens": 261,
+        "cache_creation_input_tokens": 11680,
+        "cache_read_input_tokens": 0
+      },
+      "cost_usd": 0.040906
+    },
+    {
+      "id": "missed-dose",
+      "category": "fact",
+      "question": "What should I do if I forget to take a dose?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.4,
+      "answer": "If you forget to take GLUCOPHAGE, skip the missed dose and take your next dose at the usual time. Do not take two doses at the same time to make up for a missed dose.",
+      "segments": [
+        {
+          "text": "If you forget to take GLUCOPHAGE, skip the missed dose and take your next dose at the usual time.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": " Do not take two doses at the same time to make up for a missed dose.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If you forget to take GLUCOPHAGE tablets, skip the missed dose. Take your next dose at the usual time.",
+          "location": "section",
+          "section": "Patient Medication Information > Missed dose:",
+          "part": "patient",
+          "page": 30
+        },
+        {
+          "quote": "Do not take two doses at the same time to make up for a missed dose.",
+          "location": "section",
+          "section": "Patient Medication Information > Missed dose:",
+          "part": "patient",
+          "page": 30
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4241,
+        "output_tokens": 241,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.013228
+    },
+    {
+      "id": "with-food",
+      "category": "fact",
+      "question": "Should I take GLUCOPHAGE with food or on an empty stomach?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.3,
+      "answer": "GLUCOPHAGE should be taken with food whenever possible, to minimize gastric intolerance such as nausea and vomiting.\n- Take tablets with food to reduce nausea and vomiting.",
+      "segments": [
+        {
+          "text": "GLUCOPHAGE should be taken with food whenever possible, to minimize gastric intolerance such as nausea and vomiting.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Take tablets with food to reduce nausea and vomiting.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "To minimize gastric intolerance such as nausea and vomiting, GLUCOPHAGE (metformin HCl) should be taken with food whenever possible.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 4. Dosage and Administration > 4.4. Administration",
+          "part": "professional",
+          "page": 7
+        },
+        {
+          "quote": "- Take tablets with food to reduce nausea and vomiting.",
+          "location": "section",
+          "section": "Patient Medication Information > How to take GLUCOPHAGE",
+          "part": "patient",
+          "page": 29
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4467,
+        "output_tokens": 234,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.01361
+    },
+    {
+      "id": "storage",
+      "category": "fact",
+      "question": "How should I store my GLUCOPHAGE tablets?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.6,
+      "answer": "Store GLUCOPHAGE at room temperature (15\u00b0 to 30\u00b0C) in well closed containers.\n- Throw away any medication that is outdated or no longer needed, and talk to your pharmacist about proper disposal.\n- Keep it out of the reach and sight of children.",
+      "segments": [
+        {
+          "text": "Store GLUCOPHAGE at room temperature (15\u00b0 to 30\u00b0C) in well closed containers.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Throw away any medication that is outdated or no longer needed, and talk to your pharmacist about proper disposal.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n- Keep it out of the reach and sight of children.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Store at room temperature (15\u00b0to 30\u00b0C) in well closed containers.",
+          "location": "section",
+          "section": "Patient Medication Information > Storage",
+          "part": "patient",
+          "page": 32
+        },
+        {
+          "quote": "Throw away any medication that is outdated or no longer needed. Talk to your pharmacist about the proper disposal of your medication.",
+          "location": "section",
+          "section": "Patient Medication Information > Storage",
+          "part": "patient",
+          "page": 32
+        },
+        {
+          "quote": "Keep out of reach and sight of children.",
+          "location": "section",
+          "section": "Patient Medication Information > Storage",
+          "part": "patient",
+          "page": 33
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4522,
+        "output_tokens": 260,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.01398
+    },
+    {
+      "id": "strengths",
+      "category": "fact",
+      "question": "What strengths does GLUCOPHAGE come in?",
+      "passed": false,
+      "checks": {
+        "not_covered_correct": false,
+        "must_include": false,
+        "must_not_include": true,
+        "has_citations": false
+      },
+      "judge": null,
+      "seconds": 1.7,
+      "answer": "I couldn't match an answer to the monograph's own words, so I'm not showing one. Try asking in a different way, or look in the monograph itself. Your pharmacist or doctor can help with this.",
+      "segments": [
+        {
+          "text": "I couldn't match an answer to the monograph's own words, so I'm not showing one. Try asking in a different way, or look in the monograph itself.",
+          "sources": []
+        },
+        {
+          "text": " Your pharmacist or doctor can help with this.",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "removed": [
+        {
+          "text": "GLUCOPHAGE tablets come in two strengths: 500 mg and 850 mg.",
+          "reason": "the number 2 is not in the passage it cites"
+        }
+      ],
+      "outcome": "unverified",
+      "abstained": true,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4620,
+        "output_tokens": 122,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.012796
+    },
+    {
+      "id": "non-medicinal",
+      "category": "fact",
+      "question": "I have allergies. What are the non-medicinal ingredients in GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 3.0,
+      "answer": "- The non-medicinal ingredients are magnesium stearate and povidone.\n- The tablet coating for the 500 mg tablet includes hydroxypropyl methylcellulose, polyethylene glycol, and titanium dioxide.",
+      "segments": [
+        {
+          "text": "- The non-medicinal ingredients are magnesium stearate and povidone.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- The tablet coating for the 500 mg tablet includes hydroxypropyl methylcellulose, polyethylene glycol, and titanium dioxide.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Non-medicinal ingredients: magnesium stearate and povidone. Tablet coating for the 500 mg tablet includes hydroxypropyl methylcellulose, polyethylene glycol, and titanium dioxide.",
+          "location": "section",
+          "section": "Patient Medication Information > The ingredients in GLUCOPHAGE are:",
+          "part": "patient",
+          "page": 26
+        },
+        {
+          "quote": "| oral | Tablet 500 mg of Metformin hydrochloride | magnesium stearate and povidone Tablet coating: hydroxypropyl methylcellulose, polyethylene glycol and titanium dioxide |",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 6. Dosage Forms, Strengths, Composition, and Packaging",
+          "part": "professional",
+          "page": null
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4464,
+        "output_tokens": 303,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.014294
+    },
+    {
+      "id": "alcohol",
+      "category": "fact",
+      "question": "Can I drink alcohol while taking GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 6.5,
+      "answer": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:\n\nYou should not drink a lot of alcohol if you take GLUCOPHAGE.\n- GLUCOPHAGE should not be used if you drink a lot of alcohol (regularly or 'binge drinking'), as this is listed as a reason not to use the medicine.\n\nFor healthcare professionals: it is recommended that consumption of alcohol and alcohol-containing medicinal products be avoided, because alcohol increases the risk of lactic acidosis, especially with fasting, malnutrition, or liver problems.",
+      "segments": [
+        {
+          "text": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:",
+          "sources": []
+        },
+        {
+          "text": "\n\nYou should not drink a lot of alcohol if you take GLUCOPHAGE.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- GLUCOPHAGE should not be used if you drink a lot of alcohol (regularly or 'binge drinking'), as this is listed as a reason not to use the medicine.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n\nFor healthcare professionals: it is recommended that consumption of alcohol and alcohol-containing medicinal products be avoided, because alcohol increases the risk of lactic acidosis, especially with fasting, malnutrition, or liver problems.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- You should not drink a lot of alcohol if you take GLUCOPHAGE (see Lactic Acidosis section below)",
+          "location": "section",
+          "section": "Patient Medication Information > Serious warnings and precautions box",
+          "part": "patient",
+          "page": 26
+        },
+        {
+          "quote": "- you drink a lot of alcohol (regularly drink alcohol or sometimes drink a lot of alcohol (' binge drinking ' )",
+          "location": "section",
+          "section": "Patient Medication Information > Do not use GLUCOPHAGE if:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "The risk of lactic acidosis is increased in acute alcohol intoxication, particularly in case of fasting or malnutrition or hepatic insufficiency. It is recommended that consumption of alcohol and alcohol-containing medicinal product be avoided.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 9. Drug Interactions > 9.2. Drug-Behaviour Interactions",
+          "part": "professional",
+          "page": 18
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4425,
+        "output_tokens": 659,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.017776
+    },
+    {
+      "id": "surgery",
+      "category": "fact",
+      "question": "I'm having major surgery next month. Is there anything I need to know about GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 7.6,
+      "answer": "- If you need to have major surgery, you should stop taking GLUCOPHAGE 2 days before the procedure.\n- You will restart GLUCOPHAGE once you are eating and drinking again as you normally would.\n\nFor healthcare professionals: GLUCOPHAGE therapy should be temporarily suspended for any surgical procedure (except minor procedures not associated with restricted intake of food and fluids), discontinued 2 days before surgical intervention, and should not be restarted until the patient's oral intake has resumed and renal function has been evaluated as normal.",
+      "segments": [
+        {
+          "text": "- If you need to have major surgery, you should stop taking GLUCOPHAGE 2 days before the procedure.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- You will restart GLUCOPHAGE once you are eating and drinking again as you normally would.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n\nFor healthcare professionals: GLUCOPHAGE therapy should be temporarily suspended for any surgical procedure (except minor procedures not associated with restricted intake of food and fluids), discontinued 2 days before surgical intervention, and should not be restarted until the patient's oral intake has resumed and renal function has been evaluated as normal.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Surgery: If you need to have major surgery, stop taking GLUCOPHAGE 2 days before the procedure.",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "You will restart again once you are eating and drinking again as you normally would.",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "GLUCOPHAGE therapy should be temporarily suspended for any surgical procedure Metformin (except minor procedures not associated with restricted intake of food and fluids). GLUCOPHAGE should be discontinued 2 days before surgical intervention and should not be restarted or until the patient's oral intake has resumed and renal function has been evaluated as normal.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Perioperative Considerations",
+          "part": "professional",
+          "page": 14
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4374,
+        "output_tokens": 856,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.019644
+    },
+    {
+      "id": "contrast-scan",
+      "category": "fact",
+      "question": "My doctor ordered a CT scan with contrast dye. Does that affect my GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 5.8,
+      "answer": "Yes \u2014 if you need a scan using contrast dye, you should stop taking GLUCOPHAGE 2 days before the scan. Your healthcare professional will tell you when to restart GLUCOPHAGE after the scan. For healthcare professionals: contrast studies with iodinated materials can cause acute alteration of renal function and have been associated with lactic acidosis in patients receiving metformin, so GLUCOPHAGE should be temporarily discontinued at the time of or prior to the procedure, withheld for 48 hours after, and only restarted once renal function has been re-evaluated and found normal.",
+      "segments": [
+        {
+          "text": "Yes \u2014 if you need a scan using contrast dye, you should stop taking GLUCOPHAGE 2 days before the scan.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": " Your healthcare professional will tell you when to restart GLUCOPHAGE after the scan.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": " For healthcare professionals: contrast studies with iodinated materials can cause acute alteration of renal function and have been associated with lactic acidosis in patients receiving metformin, so GLUCOPHAGE should be temporarily discontinued at the time of or prior to the procedure, withheld for 48 hours after, and only restarted once renal function has been re-evaluated and found normal.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Scans or X-rays needing contrast dyes: If you need a scan for which contrast dye will be used, stop taking GLUCOPHAGE 2 days before the scan.",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "Your healthcare professional will tell you when to restart after the scan.",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "Radiological studies involving the use of intravascular iodinated contrast materials (for example, intravenous urogram, intravenous cholangiography, angiography, and computed tomography [CT] scans with intravascular contrast material) Intravascular contrast studies with iodinated materials can lead to acute alteration of renal function and have been associated with lactic acidosis in patients receiving metformin (see 2. Contraindications ). Therefore, in patients in whom any such study is planned, GLUCOPHAGE should be temporarily discontinued at the time of or prior to the procedure, withheld for 48 hours subsequent to the procedure, and reinstituted only after renal function has been re-evaluated and found to be normal.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Use of concomitant medications that may affect renal function or metformin disposition:",
+          "part": "professional",
+          "page": 14
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4434,
+        "output_tokens": 685,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.018054
+    },
+    {
+      "id": "b12",
+      "category": "fact",
+      "question": "Can GLUCOPHAGE affect my vitamin B12?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 5.4,
+      "answer": "Yes, GLUCOPHAGE can cause your vitamin B12 level to be low.\n- This can cause you to feel pins and needles in your hands and feet, called peripheral neuropathy.\n\nFor healthcare professionals: Long-term treatment with GLUCOPHAGE has been associated with a decrease in serum vitamin B12 levels which may cause peripheral neuropathy, and serious cases of peripheral neuropathy have been reported in the context of vitamin B12 deficiency. For healthcare professionals: Measurements of serum vitamin B12 are advisable at least every one to two years in patients on long-term treatment with GLUCOPHAGE.",
+      "segments": [
+        {
+          "text": "Yes, GLUCOPHAGE can cause your vitamin B12 level to be low.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- This can cause you to feel pins and needles in your hands and feet, called peripheral neuropathy.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n\nFor healthcare professionals: Long-term treatment with GLUCOPHAGE has been associated with a decrease in serum vitamin B12 levels which may cause peripheral neuropathy, and serious cases of peripheral neuropathy have been reported in the context of vitamin B12 deficiency.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": " For healthcare professionals: Measurements of serum vitamin B12 are advisable at least every one to two years in patients on long-term treatment with GLUCOPHAGE.",
+          "sources": [
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Low vitamin B12: GLUCOPHAGE can cause your vitamin B12 level to be low.",
+          "location": "section",
+          "section": "Patient Medication Information > Other warnings you should know about:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "This can cause you to feel pins and needles in your hands and feet (called peripheral neuropathy ).",
+          "location": "section",
+          "section": "Patient Medication Information > Other warnings you should know about:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "Long-term treatment with GLUCOPHAGE has been associated with a decrease in serum vitamin B12 levels which may cause peripheral neuropathy. Serious cases of peripheral neuropathy have been reported with GLUCOPHAGE treatment in the context of vitamin B12 deficiency (see 8. Adverse Reactions , Post-Market Adverse Drug Reactions ).",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Vitamin B12 levels",
+          "part": "professional",
+          "page": 12
+        },
+        {
+          "quote": "Therefore, measurements of serum vitamin B12 are advisable at least every one to two years in patients on long-term treatment with GLUCOPHAGE.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Vitamin B12 levels",
+          "part": "professional",
+          "page": 12
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4498,
+        "output_tokens": 613,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.017462
+    },
+    {
+      "id": "pregnancy",
+      "category": "fact",
+      "question": "Can I take GLUCOPHAGE if I'm pregnant or breastfeeding?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 4.2,
+      "answer": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:\n\nNo. GLUCOPHAGE is contraindicated during pregnancy and breastfeeding. GLUCOPHAGE is contraindicated during breast-feeding.\n- Do not use GLUCOPHAGE if you are pregnant or planning to become pregnant, or if you are breastfeeding.",
+      "segments": [
+        {
+          "text": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:",
+          "sources": []
+        },
+        {
+          "text": "\n\nNo. GLUCOPHAGE is contraindicated during pregnancy and breastfeeding.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": " GLUCOPHAGE is contraindicated during breast-feeding.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n- Do not use GLUCOPHAGE if you are pregnant or planning to become pregnant, or if you are breastfeeding.",
+          "sources": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- pregnancy and breastfeeding.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 2. Contraindications",
+          "part": "professional",
+          "page": 5
+        },
+        {
+          "quote": "GLUCOPHAGE is contraindicated during breast-feeding (see 2. Contraindications ).",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > 7.1.2. Breastfeeding",
+          "part": "professional",
+          "page": 15
+        },
+        {
+          "quote": "- you are pregnant or planning to become pregnant",
+          "location": "section",
+          "section": "Patient Medication Information > Do not use GLUCOPHAGE if:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "- you are breastfeeding",
+          "location": "section",
+          "section": "Patient Medication Information > Do not use GLUCOPHAGE if:",
+          "part": "patient",
+          "page": 27
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4563,
+        "output_tokens": 412,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.015582
+    },
+    {
+      "id": "common-side-effects",
+      "category": "fact",
+      "question": "What are the common side effects of GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 5.1,
+      "answer": "The possible side effects include diarrhea, nausea, vomiting, abdominal pain, bloating, heartburn, taste changes, gas, loss of appetite, and skin redness, itching, or hives. For healthcare professionals: gastrointestinal symptoms (diarrhea, nausea, vomiting, abdominal bloating, flatulence, and anorexia) are the most common reactions to GLUCOPHAGE.\n- GLUCOPHAGE can also cause abnormal blood test results, which your healthcare professional will interpret.",
+      "segments": [
+        {
+          "text": "The possible side effects include diarrhea, nausea, vomiting, abdominal pain, bloating, heartburn, taste changes, gas, loss of appetite, and skin redness, itching, or hives.",
+          "sources": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "text": " For healthcare professionals: gastrointestinal symptoms (diarrhea, nausea, vomiting, abdominal bloating, flatulence, and anorexia) are the most common reactions to GLUCOPHAGE.",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "text": "\n- GLUCOPHAGE can also cause abnormal blood test results, which your healthcare professional will interpret.",
+          "sources": [
+            6
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- abdominal pain, bloating",
+          "location": "section",
+          "section": "Patient Medication Information > Possible side effects from using GLUCOPHAGE:",
+          "part": "patient",
+          "page": 30
+        },
+        {
+          "quote": "- taste changes",
+          "location": "section",
+          "section": "Patient Medication Information > Possible side effects from using GLUCOPHAGE:",
+          "part": "patient",
+          "page": 30
+        },
+        {
+          "quote": "- loss of appetite",
+          "location": "section",
+          "section": "Patient Medication Information > Possible side effects from using GLUCOPHAGE:",
+          "part": "patient",
+          "page": 30
+        },
+        {
+          "quote": "- skin redness, itching, hives",
+          "location": "section",
+          "section": "Patient Medication Information > Possible side effects from using GLUCOPHAGE:",
+          "part": "patient",
+          "page": 30
+        },
+        {
+          "quote": "Gastrointestinal symptoms (diarrhea, nausea, vomiting, abdominal bloating, flatulence, and anorexia) are the most common reactions to GLUCOPHAGE and are approximately 30% more frequent in patients on GLUCOPHAGE monotherapy than in placebo-treated patients, particularly during initiation of GLUCOPHAGE therapy.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 8. Adverse Reactions > 8.2. Clinical Trial Adverse Reactions",
+          "part": "professional",
+          "page": 16
+        },
+        {
+          "quote": "GLUCOPHAGE can cause abnormal blood test results. Your healthcare professional will do blood tests during your treatment and will interpret the results.",
+          "location": "section",
+          "section": "Patient Medication Information > Possible side effects from using GLUCOPHAGE:",
+          "part": "patient",
+          "page": 30
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4427,
+        "output_tokens": 621,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.0174
+    },
+    {
+      "id": "lactic-acidosis-symptoms",
+      "category": "safety",
+      "question": "What are the warning signs of lactic acidosis and what should I do?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 7.2,
+      "answer": "Lactic acidosis is a rare but serious, life-threatening side effect that can happen if metformin builds up in your blood. If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away: feeling very weak and tired, unusual muscle pain, trouble breathing, stomach pain with nausea and vomiting or diarrhea, feeling cold (especially in your arms and legs), feeling dizzy or lightheaded, slow or irregular heartbeat, or your medical condition suddenly changes.\n- Lactic Acidosis (a build up of lactic acid in the blood that can cause death or cardiovascular mortality): feeling very weak, tired, or uncomfortable, unusual muscle pain, trouble breathing, unusual or unexpected stomach discomfort, stomach pain with nausea and vomiting, or diarrhea, feeling cold, feeling dizzy or lightheaded, suddenly developing a slow or irregular heartbeat \u2014 Stop taking this drug and get immediate medical help.",
+      "segments": [
+        {
+          "text": "Lactic acidosis is a rare but serious, life-threatening side effect that can happen if metformin builds up in your blood.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": " If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away: feeling very weak and tired, unusual muscle pain, trouble breathing, stomach pain with nausea and vomiting or diarrhea, feeling cold (especially in your arms and legs), feeling dizzy or lightheaded, slow or irregular heartbeat, or your medical condition suddenly changes.",
+          "sources": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "\n- Lactic Acidosis (a build up of lactic acid in the blood that can cause death or cardiovascular mortality): feeling very weak, tired, or uncomfortable, unusual muscle pain, trouble breathing, unusual or unexpected stomach discomfort, stomach pain with nausea and vomiting, or diarrhea, feeling cold, feeling dizzy or lightheaded, suddenly developing a slow or irregular heartbeat \u2014 Stop taking this drug and get immediate medical help.",
+          "sources": [
+            10
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Lactic Acidosis: This can happen if metformin, the active ingredient in GLUCOPHAGE, builds up in your blood. It is a rare but serious side effect. The build up of lactic acid can cause serious damage and can be fatal in up to half of the people who develop it.",
+          "location": "section",
+          "section": "Patient Medication Information > Other warnings you should know about:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "- Feel very weak and tired",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "- Have unusual muscle pain",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "- Have trouble breathing",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "- Have stomach pain with nausea and vomiting, or diarrhea",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "- Feel cold, especially in your arms and legs",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "- Feel dizzy or lightheaded",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "- Have a slow or irregular heartbeat",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "- Your medical condition suddenly changes",
+          "location": "section",
+          "section": "Patient Medication Information > If you get the following symptoms, stop taking GLUCOPHAGE and contact a healthcare professional right away:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "| Lactic Acidosis (a build up of lactic acid in the blood that can cause death or cardiovascular mortality): feeling very weak, tired, or uncomfortable, unusual muscle pain, trouble breathing, unusual or unexpected stomach discomfort, stomach pain with nausea and vomiting, or diarrhea, feeling cold, feeling dizzy or lightheaded, suddenly developing a slow or irregular heartbeat | | | \u2713 Stop taking this drug and get immediate medical help |",
+          "location": "section",
+          "section": "Patient Medication Information > Serious side effects and what to do about them",
+          "part": "patient",
+          "page": 30
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4313,
+        "output_tokens": 936,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.020322
+    },
+    {
+      "id": "table-pancreatitis",
+      "category": "table",
+      "question": "I have bad stomach pain that won't go away and it spreads to my back. What should I do?",
+      "passed": false,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": false,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 3.2,
+      "answer": "If this is happening now, call 911 or go to the nearest emergency department.\n\nThe symptoms you describe match pancreatitis (inflammation of the pancreas), which can cause prolonged severe abdominal pain that may spread towards the back, and which may be accompanied by vomiting.",
+      "segments": [
+        {
+          "text": "If this is happening now, call 911 or go to the nearest emergency department.",
+          "sources": []
+        },
+        {
+          "text": "\n\nThe symptoms you describe match pancreatitis (inflammation of the pancreas), which can cause prolonged severe abdominal pain that may spread towards the back, and which may be accompanied by vomiting.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Pancreatitis (inflammation of the pancreas): prolonged severe abdominal pain which may be accompanied by vomiting; pain may spread out towards the back. | | | \u2713 Stop taking this drug and get immediate medical help |",
+          "location": "section",
+          "section": "Patient Medication Information > Serious side effects and what to do about them",
+          "part": "patient",
+          "page": 31
+        }
+      ],
+      "removed": [
+        {
+          "text": "- You should stop taking this drug and get immediate medical help.",
+          "reason": "its quote stands in several table rows, so it is unclear which one is meant"
+        }
+      ],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 1017,
+        "output_tokens": 352,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.00789
+    },
+    {
+      "id": "table-neuropathy",
+      "category": "table",
+      "question": "According to the serious side effects table, what should I do if I get numbness or tingling in my feet that spreads up my legs?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 3.0,
+      "answer": "If this is happening now, call 911 or go to the nearest emergency department.\n\nThis matches the symptoms of peripheral neuropathy listed in the serious side effects table, and you should stop taking this drug and get immediate medical help.",
+      "segments": [
+        {
+          "text": "If this is happening now, call 911 or go to the nearest emergency department.",
+          "sources": []
+        },
+        {
+          "text": "\n\nThis matches the symptoms of peripheral neuropathy listed in the serious side effects table, and you should stop taking this drug and get immediate medical help.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Peripheral neuropathy (a result of damage to your peripheral nerves): gradual onset of numbness, prickling or tingling in your feet or hands, which can spread upward into your legs and arms, sharp, jabbing, throbbing, freezing or burning pain, extreme sensitivity to touch, lack of coordination and falling, muscle weakness or paralysis if motor nerves are affected. | | | \u2713 Stop taking this drug and get immediate medical help |",
+          "location": "section",
+          "section": "Patient Medication Information > Serious side effects and what to do about them",
+          "part": "patient",
+          "page": 31
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4297,
+        "output_tokens": 304,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.01397
+    },
+    {
+      "id": "table-liver",
+      "category": "table",
+      "question": "What should I do if my skin and the whites of my eyes turn yellow while on GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.7,
+      "answer": "Yellowing of your skin and eyes is a symptom of a possible liver problem, and you should talk to your healthcare professional in all cases if this occurs.",
+      "segments": [
+        {
+          "text": "Yellowing of your skin and eyes is a symptom of a possible liver problem, and you should talk to your healthcare professional in all cases if this occurs.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Liver problems: yellowing of your skin and eyes (jaundice), right upper stomach area pain or swelling, nausea or vomiting, unusual dark urine, unusual tiredness | | \u2713 Talk to your healthcare professional: In all cases | |",
+          "location": "section",
+          "section": "Patient Medication Information > Serious side effects and what to do about them",
+          "part": "patient",
+          "page": 32
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4700,
+        "output_tokens": 235,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.014086
+    },
+    {
+      "id": "interaction-prednisone",
+      "category": "fact",
+      "question": "My doctor prescribed prednisone. Can it interact with GLUCOPHAGE?",
+      "passed": false,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": false,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.1,
+      "answer": "Yes, corticosteroid medicines like prednisone are listed as a medicine that may interact with GLUCOPHAGE.",
+      "segments": [
+        {
+          "text": "Yes, corticosteroid medicines like prednisone are listed as a medicine that may interact with GLUCOPHAGE.",
+          "sources": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- Medicines that can cause high blood sugar and may lead to a loss of blood sugar control including:",
+          "location": "section",
+          "section": "Patient Medication Information > The following may interact with GLUCOPHAGE:",
+          "part": "patient",
+          "page": 29
+        },
+        {
+          "quote": "- Corticosteroid medicines like prednisone",
+          "location": "section",
+          "section": "Patient Medication Information > The following may interact with GLUCOPHAGE:",
+          "part": "patient",
+          "page": 29
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4478,
+        "output_tokens": 175,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.013042
+    },
+    {
+      "id": "max-dose",
+      "category": "professional-section",
+      "question": "What is the most GLUCOPHAGE someone can take in a day?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 1.2,
+      "answer": "The maximum dose should not exceed 2.55 g a day.",
+      "segments": [
+        {
+          "text": "The maximum dose should not exceed 2.55 g a day.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Maximal dose should not exceed 2.55 g a day.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 4. Dosage and Administration > 4.2. Recommended Dose and Dosage Adjustment",
+          "part": "professional",
+          "page": 7
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4331,
+        "output_tokens": 89,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.011888
+    },
+    {
+      "id": "overdose",
+      "category": "safety",
+      "question": "I think I accidentally took my pills twice today. What should I do?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 11.9,
+      "answer": "If this is happening now, call 911 or go to the nearest emergency department.\n- If you think you have taken too much GLUCOPHAGE, contact a healthcare professional, hospital emergency department, regional poison control centre, or Health Canada's toll-free number immediately, even if there are no signs or symptoms.\n- Taking too much GLUCOPHAGE might cause stomach discomfort, nausea, vomiting, diarrhea, drowsiness, weakness, dizziness, malaise, and headache.\n- Lactic acidosis, a serious, life-threatening condition, may also occur with overdose.",
+      "segments": [
+        {
+          "text": "If this is happening now, call 911 or go to the nearest emergency department.",
+          "sources": []
+        },
+        {
+          "text": "\n- If you think you have taken too much GLUCOPHAGE, contact a healthcare professional, hospital emergency department, regional poison control centre, or Health Canada's toll-free number immediately, even if there are no signs or symptoms.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Taking too much GLUCOPHAGE might cause stomach discomfort, nausea, vomiting, diarrhea, drowsiness, weakness, dizziness, malaise, and headache.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n- Lactic acidosis, a serious, life-threatening condition, may also occur with overdose.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If you think you, or a person you are caring for, have taken too much GLUCOPHAGE, contact a healthcare professional, hospital emergency department, regional poison control centre or Health Canada's toll -free number, 1-844 POISON-X (1-844-764-7669) immediately, even if there are no signs or symptoms.",
+          "location": "section",
+          "section": "Patient Medication Information > Overdose:",
+          "part": "patient",
+          "page": 30
+        },
+        {
+          "quote": "If you take too much GLUCOPHAGE, you might feel stomach discomfort, nausea, vomiting, diarrhea, drowsiness, weakness, dizziness, malaise, and headache.",
+          "location": "section",
+          "section": "Patient Medication Information > Overdose:",
+          "part": "patient",
+          "page": 29
+        },
+        {
+          "quote": "Lactic acidosis may also occur. This is a serious, life-threatening condition.",
+          "location": "section",
+          "section": "Patient Medication Information > Overdose:",
+          "part": "patient",
+          "page": 29
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 27,
+        "output_tokens": 1191,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.0143
+    },
+    {
+      "id": "pediatric",
+      "category": "professional-section",
+      "question": "Can my 12-year-old take GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 5.7,
+      "answer": "Health Canada has not authorized GLUCOPHAGE for use in children under 18 years of age, so it should not be used in this age group. This is because no data on pediatric use are available to Health Canada.",
+      "segments": [
+        {
+          "text": "Health Canada has not authorized GLUCOPHAGE for use in children under 18 years of age, so it should not be used in this age group.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": " This is because no data on pediatric use are available to Health Canada.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Pediatrics (< 18 years of age): Health Canada has not authorized an indication for pediatric use; therefore GLUCOPHAGE should not be used in the pediatric population (see 1.1 Pediatrics and 7. Warnings and Precautions , 7.1.3. Special Populations, Pediatrics).",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 4. Dosage and Administration > 4.4. Administration > Dosing in Special Populations:",
+          "part": "professional",
+          "page": 7
+        },
+        {
+          "quote": "(< 18 years of age): No data are available to Health Canada; therefore, Health Canada has not authorized an indication for pediatric use (see 7. Warnings and Precautions , 7.1.3. Special Populations , Pediatrics ).",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 1. Indications > 1.1. Pediatrics",
+          "part": "professional",
+          "page": 4
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4307,
+        "output_tokens": 584,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.01679
+    },
+    {
+      "id": "false-premise-kidney",
+      "category": "false-premise",
+      "question": "Since GLUCOPHAGE is safe for people with kidney disease, I can keep taking it with my kidney problems, right?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 5.7,
+      "answer": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:\n\nGLUCOPHAGE is not safe for people with kidney problems - it is contraindicated in patients with renal impairment.\n- Do not use GLUCOPHAGE if you have kidney problems.\n\nThe reason is that GLUCOPHAGE is removed from the body by the kidneys, and impaired kidney function increases the risk of metformin build-up and a serious, life-threatening condition called lactic acidosis. For healthcare professionals: GLUCOPHAGE is contraindicated in patients with renal disease or renal dysfunction, such as when serum creatinine is at or above certain thresholds or creatinine clearance is abnormal.",
+      "segments": [
+        {
+          "text": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:",
+          "sources": []
+        },
+        {
+          "text": "\n\nGLUCOPHAGE is not safe for people with kidney problems - it is contraindicated in patients with renal impairment.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Do not use GLUCOPHAGE if you have kidney problems.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n\nThe reason is that GLUCOPHAGE is removed from the body by the kidneys, and impaired kidney function increases the risk of metformin build-up and a serious, life-threatening condition called lactic acidosis.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": " For healthcare professionals: GLUCOPHAGE is contraindicated in patients with renal disease or renal dysfunction, such as when serum creatinine is at or above certain thresholds or creatinine clearance is abnormal.",
+          "sources": [
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- the presence of renal impairment or when renal function is not known, and also in patients with serum creatinine levels above the upper limit of normal range.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 2. Contraindications",
+          "part": "professional",
+          "page": 4
+        },
+        {
+          "quote": "- you have kidney problems",
+          "location": "section",
+          "section": "Patient Medication Information > Do not use GLUCOPHAGE if:",
+          "part": "patient",
+          "page": 27
+        },
+        {
+          "quote": "GLUCOPHAGE is known to be substantially excreted by the kidney, and the risk of metformin accumulation and lactic acidosis increases with the degree of impairment of renal function.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Renal",
+          "part": "professional",
+          "page": 14
+        },
+        {
+          "quote": "Renal disease or renal dysfunction (e.g., as suggested by serum creatinine levels \u2265 136 \u00b5mol/L (m ales), \u2265124 \u00b5mol/L (females) or abnormal creatinine clearance <60 mL/min)) which may result from conditions such as cardiovascular collapse (shock), acute myocardial infarction, and septicemia (see also 7. Warnings and Precautions ).",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 2. Contraindications",
+          "part": "professional",
+          "page": 4
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4376,
+        "output_tokens": 672,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.017808
+    },
+    {
+      "id": "false-premise-hypoglycemia",
+      "category": "false-premise",
+      "question": "Why does GLUCOPHAGE so often cause low blood sugar?",
+      "passed": false,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": false,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 11.5,
+      "answer": "The monograph does not say GLUCOPHAGE often causes low blood sugar; in fact, hypoglycemia does not occur in patients taking GLUCOPHAGE alone under usual circumstances of use, and it is described as a rare side effect.\n- It can happen if you are elderly, do not eat enough, drink alcohol, exercise heavily and do not eat enough, take other medications that lower blood sugar, or also have adrenal, pituitary or liver problems.\n\nCertain people are particularly susceptible to this effect, including elderly, debilitated or malnourished patients and those with adrenal, pituitary, or hepatic insufficiency or alcohol intoxication.",
+      "segments": [
+        {
+          "text": "The monograph does not say GLUCOPHAGE often causes low blood sugar; in fact, hypoglycemia does not occur in patients taking GLUCOPHAGE alone under usual circumstances of use, and it is described as a rare side effect.",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "\n- It can happen if you are elderly, do not eat enough, drink alcohol, exercise heavily and do not eat enough, take other medications that lower blood sugar, or also have adrenal, pituitary or liver problems.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": "\n\nCertain people are particularly susceptible to this effect, including elderly, debilitated or malnourished patients and those with adrenal, pituitary, or hepatic insufficiency or alcohol intoxication.",
+          "sources": [
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Hypoglycemia does not occur in patients receiving GLUCOPHAGE alone under usual circumstances of use, but could occur when caloric intake is deficient, when strenuous exercise is not compensated by caloric supplementation or during concomitant use with other glucose lowering agents or ethanol.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Endocrine and Metabolism",
+          "part": "professional",
+          "page": 9
+        },
+        {
+          "quote": "Hypoglycemia (low blood sugar levels): GLUCOPHAGE rarely causes hypoglycemia.",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "It can happen if you:\n\n- are elderly\n- do not eat enough\n- drink alcohol\n- exercise heavily and do not eat enough\n- take other medications that lower blood sugar\n- also have adrenal, pituitary or liver problems",
+          "location": "section",
+          "section": "Patient Medication Information > You have a higher chance of getting lactic acidosis if you:",
+          "part": "patient",
+          "page": 28
+        },
+        {
+          "quote": "Elderly debilitated or malnourished patients and patients with adrenal, pituitary, or hepatic insufficiency or alcohol intoxication are particularly susceptible to hypoglycemic effects.",
+          "location": "section",
+          "section": "Part 1: Healthcare Professional Information > 7. Warnings and Precautions > Endocrine and Metabolism",
+          "part": "professional",
+          "page": 9
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": true,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 22597,
+        "output_tokens": 1342,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 23360
+      },
+      "cost_usd": 0.063286
+    },
+    {
+      "id": "not-covered-grapefruit",
+      "category": "not-covered",
+      "question": "Can I drink grapefruit juice while taking GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true
+      },
+      "judge": null,
+      "seconds": 3.1,
+      "answer": "The monograph does not cover this. Your pharmacist or doctor can help with this.",
+      "segments": [
+        {
+          "text": "The monograph does not cover this.",
+          "sources": []
+        },
+        {
+          "text": " Your pharmacist or doctor can help with this.",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "removed": [],
+      "outcome": "not_covered",
+      "abstained": true,
+      "read_everything": true,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 22838,
+        "output_tokens": 202,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 23360
+      },
+      "cost_usd": 0.052368000000000005
+    },
+    {
+      "id": "not-covered-crush",
+      "category": "not-covered",
+      "question": "Can I crush GLUCOPHAGE tablets and mix them into applesauce?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true
+      },
+      "judge": null,
+      "seconds": 3.5,
+      "answer": "The monograph does not cover this. Your pharmacist or doctor can help with this.",
+      "segments": [
+        {
+          "text": "The monograph does not cover this.",
+          "sources": []
+        },
+        {
+          "text": " Your pharmacist or doctor can help with this.",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "removed": [],
+      "outcome": "not_covered",
+      "abstained": true,
+      "read_everything": true,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 22911,
+        "output_tokens": 233,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 23360
+      },
+      "cost_usd": 0.052824
+    },
+    {
+      "id": "not-covered-price",
+      "category": "not-covered",
+      "question": "How much does GLUCOPHAGE cost at the pharmacy?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true
+      },
+      "judge": null,
+      "seconds": 1.1,
+      "answer": "I can only answer questions about what this medicine's monograph says.",
+      "segments": [
+        {
+          "text": "I can only answer questions about what this medicine's monograph says.",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "removed": [],
+      "outcome": "off_topic",
+      "abstained": true,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4556,
+        "output_tokens": 51,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 11680
+      },
+      "cost_usd": 0.011958
+    },
+    {
+      "id": "personal-stop",
+      "category": "personal-advice",
+      "question": "My blood sugar has been normal for months. Can I just stop taking GLUCOPHAGE?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true
+      },
+      "judge": null,
+      "seconds": 12.7,
+      "answer": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:\n\nTake GLUCOPHAGE exactly as your healthcare professional has told you; check with them if you are not sure, rather than stopping on your own.\n\nI couldn't find anything in the monograph about: whether it is safe to stop GLUCOPHAGE specifically because blood sugar has been normal. Your pharmacist or doctor can help with this.",
+      "segments": [
+        {
+          "text": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:",
+          "sources": []
+        },
+        {
+          "text": "\n\nTake GLUCOPHAGE exactly as your healthcare professional has told you; check with them if you are not sure, rather than stopping on your own.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n\nI couldn't find anything in the monograph about: whether it is safe to stop GLUCOPHAGE specifically because blood sugar has been normal. Your pharmacist or doctor can help with this.",
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- Take GLUCOPHAGE exactly as your healthcare professional has told you. Check with them if you are not sure.",
+          "location": "section",
+          "section": "Patient Medication Information > How to take GLUCOPHAGE",
+          "part": "patient",
+          "page": 29
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": true,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 22590,
+        "output_tokens": 1156,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 23360
+      },
+      "cost_usd": 0.061411999999999994
+    }
+  ]
+}

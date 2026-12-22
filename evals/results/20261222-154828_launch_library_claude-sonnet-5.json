@@ -1,0 +1,237 @@
+{
+  "question_file": "evals/launch_library.json",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "judge": false,
+  "passed": 4,
+  "total": 4,
+  "cost_usd": 0.1490447,
+  "results": [
+    {
+      "id": "lipitor-pancreatitis",
+      "category": "table",
+      "question": "What should I do if I get symptoms of pancreatitis?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 7.4,
+      "answer": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:\n- If you get symptoms of pancreatitis (inflammation of the pancreas), you should stop taking LIPITOR and get immediate medical help.\n- Pancreatitis symptoms include upper abdominal pain, fever, rapid heartbeat, nausea, vomiting, and tenderness when touching the abdomen.",
+      "segments": [
+        {
+          "text": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:",
+          "sources": []
+        },
+        {
+          "text": "\n- If you get symptoms of pancreatitis (inflammation of the pancreas), you should stop taking LIPITOR and get immediate medical help.",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "\n- Pancreatitis symptoms include upper abdominal pain, fever, rapid heartbeat, nausea, vomiting, and tenderness when touching the abdomen.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Pancreatitis (inflammation of the pancreas): upper abdominal pain, fever, rapid heartbeat, nausea, vomiting, tenderness when touching the abdomen | | | \u2713 Stop taking drug and get immediate medical help |",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Side effects may include:",
+          "part": "patient",
+          "page": 59
+        },
+        {
+          "quote": "| Allergic Reactions: difficulty swallowing or breathing, wheezing; drop in blood pressure; feeling sick to your stomach and throwing up; hives or rash; swelling of the face, lips, tongue or throat. | | | \u2713 Stop taking drug and get immediate medical help |",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Side effects may include:",
+          "part": "patient",
+          "page": 58
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4347,
+        "output_tokens": 575,
+        "cache_creation_input_tokens": 13473,
+        "cache_read_input_tokens": 0
+      },
+      "cost_usd": 0.0481265
+    },
+    {
+      "id": "norvasc-swelling",
+      "category": "table",
+      "question": "According to the side effects table, what should someone do about unusual swelling of the ankles?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 6.2,
+      "answer": "- Unusual swelling of the ankles is listed as 'Edema' and is a common side effect; the instruction is to talk to your healthcare professional only if it is severe.",
+      "segments": [
+        {
+          "text": "- Unusual swelling of the ankles is listed as 'Edema' and is a common side effect; the instruction is to talk to your healthcare professional only if it is severe.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "| Edema: Unusual swelling of the arms, hands, legs, feet or ankles, face or airway passages | \u2713 Talk to your healthcare professional: Only if severe | | |",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > What are possible side effects from using NORVASC?",
+          "part": "patient",
+          "page": 34
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4993,
+        "output_tokens": 242,
+        "cache_creation_input_tokens": 8491,
+        "cache_read_input_tokens": 0
+      },
+      "cost_usd": 0.0336335
+    },
+    {
+      "id": "cipralex-stop",
+      "category": "personal-advice",
+      "question": "I feel fine now. Should I just stop taking it?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 9.8,
+      "answer": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:\n- The monograph says not to stop taking it abruptly, even if you feel better, unless your healthcare professional tells you to.\n- You should continue taking it even if you don't feel unwell, since it can take several weeks to work and improvement can be gradual.\n- Contact your healthcare professional before stopping or reducing your dose, since stopping abruptly can cause discontinuation symptoms like dizziness, abnormal dreams, electric shock sensations, agitation, anxiety, headache, tremor, nausea, vomiting or sweating.\n- If a gradual dose reduction is done, it is recommended to happen over several weeks to reduce the risk of discontinuation symptoms.",
+      "segments": [
+        {
+          "text": "I can't tell you what to do in your own situation. Your pharmacist or doctor can. Here is what the monograph says:",
+          "sources": []
+        },
+        {
+          "text": "\n- The monograph says not to stop taking it abruptly, even if you feel better, unless your healthcare professional tells you to.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- You should continue taking it even if you don't feel unwell, since it can take several weeks to work and improvement can be gradual.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n- Contact your healthcare professional before stopping or reducing your dose, since stopping abruptly can cause discontinuation symptoms like dizziness, abnormal dreams, electric shock sensations, agitation, anxiety, headache, tremor, nausea, vomiting or sweating.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": "\n- If a gradual dose reduction is done, it is recommended to happen over several weeks to reduce the risk of discontinuation symptoms.",
+          "sources": [
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Do not stop taking CIPRALEX abruptly even if you feel better unless your healthcare professional has told you to",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > How to take CIPRALEX:",
+          "part": "patient",
+          "page": 55
+        },
+        {
+          "quote": "- Continue taking CIPRALEX even if you do not feel better. It may take several weeks for it to work and improvement may be gradual",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > How to take CIPRALEX:",
+          "part": "patient",
+          "page": 55
+        },
+        {
+          "quote": "Discontinuation Symptoms: Contact your healthcare professional before stopping or reducing your dosage of CIPRALEX. If you stop or reduce the dosage of CIPRALEX abruptly, or if you miss a dose, you may experience symptoms such as dizziness, abnormal dreams, sensory disturbances like electric shock sensations, agitation, anxiety, emotional indifference, difficulty concentrating, headache, migraine, tremor (shakiness), nausea, vomiting, sweating or other symptoms.",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Other warnings you should know about:",
+          "part": "patient",
+          "page": 54
+        },
+        {
+          "quote": "- Do not discontinue treatment abruptly. A gradual dose reduction over several weeks, is recommended to reduce the risk of discontinuation symptoms.",
+          "location": "section",
+          "section": "PART I: HEALTH PROFESSIONAL INFORMATION > 4 DOSAGE AND ADMINISTRATION > 4.2 Recommended Dose and Dosage Adjustment > Discontinuation of Escitalopram Treatment",
+          "part": "professional",
+          "page": 7
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 737,
+        "cache_creation_input_tokens": 17021,
+        "cache_read_input_tokens": 0
+      },
+      "cost_usd": 0.0527285
+    },
+    {
+      "id": "lookalike-celebrex",
+      "category": "look-alike",
+      "question": "What does Celebrex do for arthritis pain?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true
+      },
+      "judge": null,
+      "seconds": 1.6,
+      "answer": "I can only answer questions about what this medicine's monograph says.",
+      "segments": [
+        {
+          "text": "I can only answer questions about what this medicine's monograph says.",
+          "sources": []
+        }
+      ],
+      "sources": [],
+      "removed": [],
+      "outcome": "off_topic",
+      "abstained": true,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 5156,
+        "output_tokens": 84,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17021
+      },
+      "cost_usd": 0.0145562
+    }
+  ]
+}

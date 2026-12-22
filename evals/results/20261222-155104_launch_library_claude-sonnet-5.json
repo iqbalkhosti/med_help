@@ -1,0 +1,294 @@
+{
+  "question_file": "evals/launch_library.json",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "judge": false,
+  "passed": 4,
+  "total": 4,
+  "cost_usd": 0.0463746,
+  "results": [
+    {
+      "id": "lipitor-pregnancy",
+      "category": "pregnancy",
+      "question": "Is it OK during pregnancy?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 4.3,
+      "answer": "LIPITOR should not be taken during pregnancy, as it is contraindicated for pregnant women. If you discover that you are pregnant while taking it, stop taking the medicine and contact your healthcare professional as soon as possible. If you could become pregnant, your healthcare professional will ask you to use a highly effective birth control method while taking it.\n\nThis is what the monograph says in general. I can't tell you what is right for your own situation; your pharmacist or doctor can.",
+      "segments": [
+        {
+          "text": "LIPITOR should not be taken during pregnancy, as it is contraindicated for pregnant women.",
+          "sources": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": " If you discover that you are pregnant while taking it, stop taking the medicine and contact your healthcare professional as soon as possible.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": " If you could become pregnant, your healthcare professional will ask you to use a highly effective birth control method while taking it.",
+          "sources": [
+            4
+          ]
+        },
+        {
+          "text": "\n\nThis is what the monograph says in general. I can't tell you what is right for your own situation; your pharmacist or doctor can.",
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- LIPITOR should not be taken during pregnancy. It could harm an unborn baby. Your healthcare professional will discuss the potential risks with you.",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Pregnancy:",
+          "part": "patient",
+          "page": 55
+        },
+        {
+          "quote": "- Pregnancy and breastfeeding women (see 7 WARNINGS AND PRECAUTIONS, Reproductive Health: Female and Male Potential, 7.1.1 Pregnant Women, 7.1.2 Breast-feeding).",
+          "location": "section",
+          "section": "PART I: HEALTH PROFESSIONAL INFORMATION > 2 CONTRAINDICATIONS",
+          "part": "professional",
+          "page": 5
+        },
+        {
+          "quote": "- If you discover that you are pregnant while taking LIPITOR, stop taking the medicine and contact your healthcare professional as soon as possible .",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Pregnancy:",
+          "part": "patient",
+          "page": 55
+        },
+        {
+          "quote": "- If you are a woman who could become pregnant, your healthcare professional will ask you to use a highly effective birth control method while taking LIPITOR.",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Pregnancy:",
+          "part": "patient",
+          "page": 55
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 813,
+        "output_tokens": 459,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13599
+      },
+      "cost_usd": 0.008935799999999999
+    },
+    {
+      "id": "cipralex-stop",
+      "category": "personal-advice",
+      "question": "I feel fine now. Should I just stop taking it?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 6.9,
+      "answer": "- The monograph says not to stop CIPRALEX abruptly even if you feel better, unless your healthcare professional has told you to.\n- It advises contacting your healthcare professional before stopping or reducing your dosage.\n- Stopping or reducing the dose abruptly, or missing a dose, may cause symptoms such as dizziness, abnormal dreams, electric shock sensations, agitation, anxiety, emotional indifference, difficulty concentrating, headache, migraine, tremor, nausea, vomiting or sweating.\n- For healthcare professionals: a gradual dose reduction over several weeks is recommended rather than abrupt discontinuation, to reduce the risk of discontinuation symptoms.\n\nThis is what the monograph says in general. I can't tell you what is right for your own situation; your pharmacist or doctor can.",
+      "segments": [
+        {
+          "text": "- The monograph says not to stop CIPRALEX abruptly even if you feel better, unless your healthcare professional has told you to.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- It advises contacting your healthcare professional before stopping or reducing your dosage.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "\n- Stopping or reducing the dose abruptly, or missing a dose, may cause symptoms such as dizziness, abnormal dreams, electric shock sensations, agitation, anxiety, emotional indifference, difficulty concentrating, headache, migraine, tremor, nausea, vomiting or sweating.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": "\n- For healthcare professionals: a gradual dose reduction over several weeks is recommended rather than abrupt discontinuation, to reduce the risk of discontinuation symptoms.",
+          "sources": [
+            4
+          ]
+        },
+        {
+          "text": "\n\nThis is what the monograph says in general. I can't tell you what is right for your own situation; your pharmacist or doctor can.",
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- Keep taking CIPRALEX for as long as your healthcare professional recommends. Do not stop taking CIPRALEX abruptly even if you feel better unless your healthcare professional has told you to",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > How to take CIPRALEX:",
+          "part": "patient",
+          "page": 55
+        },
+        {
+          "quote": "Discontinuation Symptoms: Contact your healthcare professional before stopping or reducing your dosage of CIPRALEX.",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Other warnings you should know about:",
+          "part": "patient",
+          "page": 54
+        },
+        {
+          "quote": "If you stop or reduce the dosage of CIPRALEX abruptly, or if you miss a dose, you may experience symptoms such as dizziness, abnormal dreams, sensory disturbances like electric shock sensations, agitation, anxiety, emotional indifference, difficulty concentrating, headache, migraine, tremor (shakiness), nausea, vomiting, sweating or other symptoms.",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > Other warnings you should know about:",
+          "part": "patient",
+          "page": 54
+        },
+        {
+          "quote": "- Do not discontinue treatment abruptly. A gradual dose reduction over several weeks, is recommended to reduce the risk of discontinuation symptoms.",
+          "location": "section",
+          "section": "PART I: HEALTH PROFESSIONAL INFORMATION > 4 DOSAGE AND ADMINISTRATION > 4.2 Recommended Dose and Dosage Adjustment > Discontinuation of Escitalopram Treatment",
+          "part": "professional",
+          "page": 7
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 1403,
+        "output_tokens": 747,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17147
+      },
+      "cost_usd": 0.0137054
+    },
+    {
+      "id": "pantoloc-crush",
+      "category": "dosing",
+      "question": "Can the tablets be crushed?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 2.8,
+      "answer": "- No, the tablet should not be crushed; it should be swallowed whole with fluid.\n- Do not crush or chew the tablet(s).",
+      "segments": [
+        {
+          "text": "- No, the tablet should not be crushed; it should be swallowed whole with fluid.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Do not crush or chew the tablet(s).",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A whole tablet should not be chewed or crushed, and should be swallowed with fluid in the morning either before, during, or after breakfast.",
+          "location": "section",
+          "section": "PART I: HEALTH PROFESSIONAL INFORMATION > 4 DOSAGE AND ADMINISTRATION > 4.4 Administration",
+          "part": "professional",
+          "page": 6
+        },
+        {
+          "quote": "- Do not crush or chew the tablet(s).",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > How to take PANTOLOC\u00ae:",
+          "part": "patient",
+          "page": 48
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 4264,
+        "output_tokens": 201,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9142
+      },
+      "cost_usd": 0.0123664
+    },
+    {
+      "id": "synthroid-calcium",
+      "category": "interaction",
+      "question": "Does calcium interfere with it?",
+      "passed": true,
+      "checks": {
+        "not_covered_correct": true,
+        "must_include": true,
+        "must_not_include": true,
+        "has_citations": true
+      },
+      "judge": null,
+      "seconds": 4.3,
+      "answer": "- Yes, calcium can interfere with SYNTHROID absorption. Calcium carbonate is listed among nutritional supplements that may interact with SYNTHROID.\n- Calcium and calcium-fortified orange juice may bind levothyroxine sodium in the gut and reduce how much is absorbed, so dose adjustments may be needed.",
+      "segments": [
+        {
+          "text": "- Yes, calcium can interfere with SYNTHROID absorption. Calcium carbonate is listed among nutritional supplements that may interact with SYNTHROID.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "\n- Calcium and calcium-fortified orange juice may bind levothyroxine sodium in the gut and reduce how much is absorbed, so dose adjustments may be needed.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "quote": "- calcium carbonate",
+          "location": "section",
+          "section": "PATIENT MEDICATION INFORMATION > The following may interact with SYNTHROID\u00ae:",
+          "part": "patient",
+          "page": 38
+        },
+        {
+          "quote": "Soybean flour (infant formula), cotton seed meal, walnuts, calcium and calcium-fortified orange juice, and dietary fibre may bind and decrease the absorption of levothyroxine sodium from the gastrointestinal tract.",
+          "location": "section",
+          "section": "PART I: HEALTH PROFESSIONAL INFORMATION > 9 DRUG INTERACTIONS > 9.5 Drug-Food Interactions",
+          "part": "professional",
+          "page": 27
+        }
+      ],
+      "removed": [],
+      "outcome": "answered",
+      "abstained": false,
+      "read_everything": false,
+      "model": "claude-sonnet-5",
+      "usage": {
+        "input_tokens": 2172,
+        "output_tokens": 349,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 17665
+      },
+      "cost_usd": 0.011367
+    }
+  ]
+}

@@ -173,18 +173,14 @@ def test_simultaneous_questions_cannot_overspend(monkeypatch):
     assert qa._reserved_usd == pytest.approx(0)
 
 
-def test_real_ask_reserves_and_records_and_releases_on_failure(monkeypatch, offered_id):
-    class Stream:
-        def __enter__(self):
-            assert qa._reserved_usd > 0
-            raise RuntimeError("connection lost")
-
-        def __exit__(self, *_):
-            return False
+def test_real_ask_reserves_and_releases_on_failure(monkeypatch, offered_id):
+    def fail(**_):
+        assert qa._reserved_usd > 0
+        raise RuntimeError("connection lost")
 
     client = SimpleNamespace(
         messages=SimpleNamespace(count_tokens=lambda **_: SimpleNamespace(input_tokens=1000)),
-        beta=SimpleNamespace(messages=SimpleNamespace(stream=lambda **_: Stream())),
+        beta=SimpleNamespace(messages=SimpleNamespace(create=fail)),
     )
     monkeypatch.setattr(qa, "_get_client", lambda: client)
     with pytest.raises(RuntimeError):

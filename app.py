@@ -146,10 +146,11 @@ def download(doc_id: int, kind: str):
     doc = database.get_document(doc_id)
     name = _slug(doc["brand_name"])
     if kind == "pdf":
-        pdf_path = Path(doc["pdf_path"])
-        if not pdf_path.exists():
+        pdf_path = database.pdf_file(doc)
+        if pdf_path is None:
             abort(404)
-        return send_file(pdf_path, as_attachment=True, download_name=f"{name}-monograph.pdf")
+        # ?view shows it in the browser, so that a source can link straight to its page (#page=12).
+        return send_file(pdf_path, as_attachment="view" not in request.args, download_name=f"{name}-monograph.pdf")
     if kind == "json":
         body = json.dumps(monograph.readable_json(json.loads(doc["json"])), indent=2, ensure_ascii=False)
         mimetype, extension = "application/json", "json"
