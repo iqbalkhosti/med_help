@@ -7,7 +7,7 @@
   <meta name="description" content="Look up what a Health Canada product monograph says, with the exact passage and page.">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body data-public="{{ 1 if public else 0 }}">
   <header class="site-header">
     <div>
       <h1>Drug Navigator</h1>
@@ -21,12 +21,23 @@
   <main class="layout">
     <aside class="sidebar">
       <section class="panel">
-        <h2>Your medicine</h2>
-        <label for="drug-select" class="visually-hidden">Choose a medicine</label>
-        <select id="drug-select" aria-describedby="drug-details"></select>
+        <h2>Choose a medicine</h2>
+        <form id="search-form" class="inline-form" role="search">
+          <label for="search-input" class="visually-hidden">Medicine name or DIN</label>
+          <input id="search-input" type="search" placeholder="Name or DIN" autocomplete="off" maxlength="80">
+          <button type="submit">Search</button>
+        </form>
+        <ul class="drug-list" id="drug-list" aria-label="Medicines you can ask about"></ul>
+        <p class="hint" id="search-status" aria-live="polite">Can't see yours? Type its name or DIN and press Search.</p>
+        <ul class="results" id="search-results" aria-label="Products found on Health Canada's database"></ul>
+        {% if not public %}<ul class="jobs" id="jobs" aria-live="polite"></ul>{% endif %}
+      </section>
+
+      <section class="panel" id="drug-panel">
+        <h2>About this medicine</h2>
         <dl id="drug-details" class="details"></dl>
         <div class="downloads" id="downloads">
-          <span>Download:</span>
+          <span>Download monograph:</span>
           <a id="dl-pdf" href="#" download>PDF</a>
           <a id="dl-json" href="#" download>JSON</a>
           <a id="dl-md" href="#" download>Markdown</a>
@@ -35,33 +46,13 @@
 
       {% if not public %}
       <section class="panel">
-        <h2>Add a monograph</h2>
-        <div class="tabs" role="tablist">
-          <button type="button" role="tab" class="tab active" data-tab="search" aria-selected="true">Search Health Canada</button>
-          <button type="button" role="tab" class="tab" data-tab="upload" aria-selected="false">Upload a PDF</button>
-        </div>
-
-        <div class="tab-panel" data-panel="search">
-          <form id="search-form" class="inline-form">
-            <label for="search-input" class="visually-hidden">Brand name or DIN</label>
-            <input id="search-input" type="search" placeholder="Brand name or DIN, e.g. Jardiance" autocomplete="off">
-            <button type="submit">Search</button>
-          </form>
-          <p class="hint" id="search-status"></p>
-          <ul class="results" id="search-results"></ul>
-        </div>
-
-        <div class="tab-panel" data-panel="upload" hidden>
-          <form id="upload-form">
-            <label for="upload-input" class="file-label">
-              <input id="upload-input" type="file" accept="application/pdf,.pdf">
-            </label>
-            <button type="submit">Upload and read</button>
-          </form>
-          <p class="hint">The PDF is read into JSON and Markdown and added to your library.</p>
-        </div>
-
-        <ul class="jobs" id="jobs" aria-live="polite"></ul>
+        <h2>Upload a monograph</h2>
+        <form id="upload-form">
+          <label for="upload-input" class="visually-hidden">PDF file</label>
+          <input id="upload-input" type="file" accept="application/pdf,.pdf">
+          <button type="submit">Upload and read</button>
+        </form>
+        <p class="hint">It is read, checked against the PDF, and added to the list above if it passes.</p>
       </section>
       {% endif %}
     </aside>

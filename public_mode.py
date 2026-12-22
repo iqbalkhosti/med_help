@@ -1,7 +1,7 @@
 """Settings and limits for running the app on the internet.
 
-With MEDHELP_PUBLIC=1 the app only answers questions about the launch library: importing, uploading
-and searching Health Canada are switched off, and questions are limited per visitor. Without it
+With MEDHELP_PUBLIC=1 the app only answers questions about the launch library. Visitors can look up
+other products and get their official PDF, but not import or upload, and questions are limited per visitor. Without it
 (the default, for your own computer) nothing is restricted.
 """
 import collections
@@ -26,7 +26,7 @@ QUESTIONS_PER_DAY = int(os.environ.get("MEDHELP_QUESTIONS_PER_DAY", "30"))
 CLIENT_IP_HEADER = os.environ.get("MEDHELP_CLIENT_IP_HEADER", "").strip()
 
 # Endpoints that change the library or start long jobs. In public mode they do not exist.
-PRIVATE_ENDPOINTS = {"search", "fetch_monograph", "upload_pdf", "job_status", "usage"}
+PRIVATE_ENDPOINTS = {"fetch_monograph", "upload_pdf", "job_status", "usage"}
 
 
 class VisitorLimit:
@@ -61,6 +61,8 @@ class VisitorLimit:
 
 
 visitor_limit = VisitorLimit(QUESTIONS_PER_HOUR, QUESTIONS_PER_DAY)
+# Searches cost nothing, but each one asks Health Canada's website, which shouldn't be flooded.
+search_limit = VisitorLimit(60, 300)
 
 
 def client_address(request) -> str:

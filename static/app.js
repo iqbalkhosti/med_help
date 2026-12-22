@@ -22,6 +22,8 @@ const SUGGESTIONS = [
 
 const SOURCE_LABELS = { health_canada: "Health Canada", local: "Local file", upload: "Uploaded PDF" };
 
+const PUBLIC = document.body.dataset.public === "1";
+
 const $ = (selector) => document.querySelector(selector);
 
 function escapeHtml(text) {
@@ -101,20 +103,10 @@ async function loadProviders() {
 
 async function loadDrugs(selectId) {
   state.drugs = await api("/api/drugs");
-  const select = $("#drug-select");
-  select.innerHTML = "";
+  renderDrugList();
   if (!state.drugs.length) {
-    select.innerHTML = '<option value="">No monographs yet: add one below</option>';
-    select.disabled = true;
     selectDrug(null);
     return;
-  }
-  select.disabled = false;
-  for (const drug of state.drugs) {
-    const option = document.createElement("option");
-    option.value = drug.id;
-    option.textContent = drug.ingredients ? `${drug.brand_name} (${drug.ingredients})` : drug.brand_name;
-    select.append(option);
   }
   if (!state.chats.length) restoreChats();
   if (selectId && state.drugs.some((d) => d.id === selectId)) {
@@ -122,6 +114,32 @@ async function loadDrugs(selectId) {
   } else {
     activateChat(state.activeId);
   }
+}
+
+// The list is always visible; typing in the search box narrows it at once.
+function renderDrugList() {
+  const list = $("#drug-list");
+  const typed = $("#search-input").value.trim().toLowerCase();
+  const digits = typed.replace(/^0+/, "");
+  const shown = state.drugs.filter((drug) => !typed
+    || [drug.brand_name, drug.ingredients, drug.proper_name].some((text) => text?.toLowerCase().includes(typed))
+    || (/^\d+$/.test(typed) && drug.din?.replace(/^0+/, "").startsWith(digits)));
+  list.innerHTML = "";
+  for (const drug of shown) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(drug.id === state.docId));
+    // 'atorvastatin (atorvastatin calcium)' -> 'atorvastatin'
+    const ingredient = (drug.ingredients ?? "").replace(/\s*\([^)]*\)/g, "");
+    button.innerHTML = `<span class="name">${escapeHtml(drug.brand_name)}</span><span class="meta">${escapeHtml(ingredient)}</span>`;
+    button.addEventListener("click", () => {
+      if (drug.id !== state.docId) selectDrug(drug.id);
+    });
+    item.append(button);
+    list.append(item);
+  }
+  list.hidden = !shown.length;
 }
 
 // Picking a medicine changes the open chat if it is still empty; otherwise it opens a new tab,
@@ -141,7 +159,9 @@ function showDrug(id) {
   state.docId = id;
   const drug = state.drugs.find((d) => d.id === id);
   if (id) remember("medhelp.docId", id);
-  if (drug) $("#drug-select").value = id;
+  document.querySelectorAll("#drug-list button").forEach((button) => button.setAttribute("aria-pressed", "false"));
+  renderDrugList();
+  $("#drug-panel").hidden = !drug;
 
   $("#chat-drug").textContent = drug ? drug.brand_name : "a medicine";
   $("#question").disabled = !drug;
@@ -152,6 +172,7 @@ function showDrug(id) {
   details.innerHTML = "";
   if (drug) {
     const rows = [
+      ["Name", drug.brand_name],
       ["Ingredient", drug.ingredients],
       // Title-page text is sometimes a long run-on line; only show it when it reads like a name.
       ["Common name", drug.proper_name && drug.proper_name.length <= 60 ? drug.proper_name : null],
@@ -540,63 +561,73 @@ async function search(event) {
   const status = $("#search-status");
   const list = $("#search-results");
   list.innerHTML = "";
-  if (!query) return;
+  if (query.length < 2) {
+    status.textContent = "Type a name or DIN first.";
+    return;
+  }
   status.textContent = "Searching Health Canada...";
+  let data;
   try {
-    const data = await api(`/api/search?q=${encodeURIComponent(query)}`);
-    if (!data.results.length) {
-      status.textContent = "No products found. Try the brand name printed on the box, or the 8-digit DIN.";
-      return;
-    }
-    status.textContent = data.total > data.results.length
-      ? `Showing ${data.results.length} of ${data.total} products. Add the brand name or DIN to narrow it down.`
-      : `${data.total} product${data.total === 1 ? "" : "s"} found.`;
-    for (const product of data.results) {
-      const item = document.createElement("li");
-      item.innerHTML = `
-        <div>
-          <div class="name">${escapeHtml(product.brand_name)}</div>
-          <div class="meta">DIN ${escapeHtml(product.din)} · ${escapeHtml(product.company)}</div>
-        </div>`;
-      const button = document.createElement("button");
-      button.type = "button";
-      if (product.in_library) {
-        button.textContent = "Open";
-        button.className = "secondary";
-        button.addEventListener("click", () => {
-          const drug = state.drugs.find((d) => d.din === product.din);
-          if (drug) { $("#drug-select").value = drug.id; selectDrug(drug.id); }
-        });
-      } else {
-        button.textContent = "Add";
-        button.addEventListener("click", async () => {
-          button.disabled = true;
-          button.textContent = "Adding...";
-          try {
-            const job = await api("/api/fetch", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ drug_code: product.drug_code, brand_name: product.brand_name, din: product.din }),
-            });
-            trackJob(job, (finished) => {
-              const added = finished.status === "done";
-              button.textContent = added ? "Added" : "Add";
-              button.className = added ? "secondary" : "";
-              button.disabled = added;
-            });
-          } catch (error) {
-            button.disabled = false;
-            button.textContent = "Add";
-            status.textContent = error.message;
-          }
-        });
-      }
-      item.append(button);
-      list.append(item);
-    }
+    data = await api(`/api/search?q=${encodeURIComponent(query)}`);
   } catch (error) {
     status.textContent = error.message;
+    return;
   }
+  if ($("#search-input").value.trim() !== query) return;  // something else was typed meanwhile
+  if (!data.results.length) {
+    status.textContent = "Nothing found. Try the brand name printed on the box, or the 8-digit DIN.";
+    return;
+  }
+  const count = data.total > data.results.length ? `First ${data.results.length} of ${data.total}` : `${data.total}`;
+  status.textContent = `${count} on Health Canada. `
+    + (PUBLIC ? `Get PDF opens the official monograph, if there is one. You can only ask questions about the ${state.drugs.length} medicines on this site's own list; clear the search box to see them.`
+      : "Get PDF opens the official monograph, if there is one. Add lets you ask questions about it.");
+  for (const product of data.results) {
+    const item = document.createElement("li");
+    item.innerHTML = `
+      <div>
+        <div class="name">${escapeHtml(product.brand_name)}</div>
+        <div class="meta">DIN ${escapeHtml(product.din)} · ${escapeHtml(product.company)}${product.marketed ? "" : " · no longer sold"}</div>
+      </div>
+      <div class="actions"><a href="/monograph/${Number(product.drug_code)}" target="_blank" rel="noopener">Get PDF</a></div>`;
+    const actions = item.querySelector(".actions");
+    if (product.doc_id) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Ask";
+      button.addEventListener("click", () => selectDrug(product.doc_id));
+      actions.append(button);
+    } else if (!PUBLIC) {
+      actions.append(addButton(product));
+    }
+    list.append(item);
+  }
+}
+
+function addButton(product) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Add";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Adding...";
+    const finish = (added) => {
+      button.textContent = added ? "Added" : "Add";
+      button.disabled = added;
+    };
+    try {
+      const job = await api("/api/fetch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ din: product.din }),
+      });
+      trackJob(job, (finished) => finish(finished.status === "done"));
+    } catch (error) {
+      finish(false);
+      $("#search-status").textContent = error.message;
+    }
+  });
+  return button;
 }
 
 async function upload(event) {
@@ -619,19 +650,13 @@ async function upload(event) {
 
 // ---------- wiring ----------
 
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => {
-      t.classList.toggle("active", t === tab);
-      t.setAttribute("aria-selected", String(t === tab));
-    });
-    document.querySelectorAll(".tab-panel").forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== tab.dataset.tab;
-    });
-  });
+$("#search-input").addEventListener("input", () => {
+  renderDrugList();
+  $("#search-results").innerHTML = "";
+  $("#search-status").textContent = $("#drug-list").hidden
+    ? "Not in the list above. Press Search to look on Health Canada."
+    : "Can't see yours? Type its name or DIN and press Search.";
 });
-
-$("#drug-select").addEventListener("change", (event) => selectDrug(Number(event.target.value)));
 $("#new-chat").addEventListener("click", () => openChat(state.docId));
 $("#ask-form").addEventListener("submit", (event) => { event.preventDefault(); ask($("#question").value); });
 $("#question").addEventListener("keydown", (event) => {
@@ -640,8 +665,8 @@ $("#question").addEventListener("keydown", (event) => {
     ask($("#question").value);
   }
 });
-// The "Add a monograph" panel is left out of the public site.
-$("#search-form")?.addEventListener("submit", search);
+$("#search-form").addEventListener("submit", search);
+// Uploading is left out of the public site.
 $("#upload-form")?.addEventListener("submit", upload);
 
 loadBudget();

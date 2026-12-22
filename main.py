@@ -1,4 +1,4 @@
-"""Med Help - parse drug product monographs into SQLite and answer questions about them.
+"""Drug Navigator - parse drug product monographs into SQLite and answer questions about them.
 
 Usage:
     python main.py parse <path/to/monograph.pdf>   Parse one PDF and store it
@@ -6,6 +6,7 @@ Usage:
     python main.py fetch <drug name or DIN>        Download a monograph from Health Canada, parse, store
     python main.py index                           (Re)build sections, names and duplicate flags
     python main.py build-library                   Import the fixed launch list from Health Canada and check it
+    python main.py add-to-site <DIN or name>       Add a product to the website's list
     python main.py list                            Show what is in the database
     python main.py ask "<question>" [--drug NAME]  Answer a question from a monograph, with citations
     python main.py usage                           Show API spending against your budget
@@ -99,6 +100,41 @@ def cmd_build_library(args) -> None:
         print(f"PROBLEM: {problem}")
 
 
+def cmd_add_to_site(args) -> None:
+    """Add a product to the list the website offers, if its monograph passes the extraction check."""
+    if not args.query.isdigit():
+        total, products = fetcher.find_products(args.query)
+        if not products:
+            sys.exit(f"Health Canada has no product called {args.query!r}.")
+        print(f"{total} product(s) match. Run this again with the DIN you want (strengths of a brand share one monograph):")
+        for p in products:
+            print(f"  {p['din']}  {p['brand_name']:<34} {p['company']}{'' if p['marketed'] else '  (no longer sold)'}")
+        return
+    import check_extraction
+
+    din = args.query.zfill(8)
+    if din in library.launch_dins():
+        sys.exit("That product is already on the website's list.")
+    try:
+        doc_id, product = library.import_from_health_canada(din, PROJECT_DIR, progress=print)
+    except LookupError as error:
+        sys.exit(str(error))
+    doc = database.get_document(doc_id)
+    if doc["din"] in library.launch_dins() and doc["din"] != din:
+        sys.exit(f"That product shares its monograph with {doc['brand_name']}, which is already on the list.")
+    report = check_extraction.check_document(doc)
+    check_extraction.save_report(doc, report)
+    if report["status"] == "FAIL":
+        sys.exit(f"{doc['brand_name']} did not pass the extraction check, so it was not added:\n  - " + "\n  - ".join(report["fail"]))
+    listing = json.loads(library.LAUNCH_FILE.read_text())
+    listing["products"].append({"group": "Added later", "din": din, "expect_brand": " ".join(product["brand_name"].split())})
+    library.LAUNCH_FILE.write_text(json.dumps(listing, indent=2, ensure_ascii=False) + "\n")
+    print(f"{doc['brand_name']} passed and is on the list, with {len(report['review'])} item(s) for you to check against the PDF:")
+    for item in report["review"]:
+        print(f"  - {item[:200]}")
+    print("To put it online, follow 'Every time' in DEPLOY.md.")
+
+
 def cmd_index(args) -> None:
     for doc in database.all_documents():
         print(f"Indexing {doc['filename']}...")
@@ -185,6 +221,10 @@ def main() -> None:
 
     p_build = subparsers.add_parser("build-library", help="import the fixed launch list from Health Canada")
     p_build.set_defaults(func=cmd_build_library)
+
+    p_add = subparsers.add_parser("add-to-site", help="add a product to the website's list, by DIN")
+    p_add.add_argument("query", help="the 8-digit DIN, or a name to look the DIN up")
+    p_add.set_defaults(func=cmd_add_to_site)
 
     p_index = subparsers.add_parser("index", help="rebuild sections, names and duplicate flags")
     p_index.add_argument("--offline", action="store_true", help="skip the Health Canada ingredient lookup")

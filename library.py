@@ -50,6 +50,11 @@ def offered() -> list:
     return database.library_summary(launch_dins())
 
 
+def usable() -> list:
+    """For your own computer: every stored monograph that passed the extraction check."""
+    return [row for row in database.library_summary() if row["gate_status"] in ("PASS", "REVIEW")]
+
+
 def import_from_health_canada(din: str, dest_dir: Path, progress=lambda message: None) -> tuple[int, dict]:
     """Look a product up by DIN on Health Canada's database, download its monograph, parse it if
     it is new or has changed, and record where it came from. Brand, company, status and date all

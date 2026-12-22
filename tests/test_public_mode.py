@@ -41,7 +41,7 @@ def offered_id():
 
 
 @pytest.mark.parametrize("method,path", [
-    ("get", "/api/search?q=lipitor"), ("post", "/api/fetch"), ("post", "/api/upload"),
+    ("post", "/api/fetch"), ("post", "/api/upload"),
     ("get", "/api/jobs/abc"), ("get", "/api/usage"),
 ])
 def test_library_changing_routes_do_not_exist_in_public(public, method, path):
@@ -52,12 +52,12 @@ def test_private_mode_keeps_those_routes(asked):
     client = web.app.test_client()
     assert client.get("/api/usage").status_code == 200
     assert client.get("/api/jobs/abc").get_json() == {"error": "Unknown job."}
-    assert "Add a monograph" in client.get("/").get_data(as_text=True)
+    assert "Upload a monograph" in client.get("/").get_data(as_text=True)
 
 
 def test_public_page_has_no_import_panel_or_spending(public):
     page = public.get("/").get_data(as_text=True)
-    assert "Add a monograph" not in page and 'id="budget"' not in page
+    assert "Upload a monograph" not in page and 'id="budget"' not in page
     assert 'id="ask-form"' in page
 
 

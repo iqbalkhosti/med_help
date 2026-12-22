@@ -14,7 +14,7 @@ from pathlib import Path
 
 import anthropic
 import requests
-from flask import Flask, Response, abort, jsonify, render_template, request, send_file
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file
 from werkzeug.utils import secure_filename
 
 import database
@@ -88,11 +88,34 @@ def public_restrictions():
     return None
 
 
+def _listed() -> list:
+    """The medicines to choose from: in public the launch library, on your own computer everything usable."""
+    return library.offered() if public_mode.ENABLED else library.usable()
+
+
 def _available(doc_id: int) -> bool:
-    """Whether a visitor may use this document. On your own computer, any stored one; in public, the launch library."""
-    if public_mode.ENABLED:
-        return any(row["id"] == doc_id for row in library.offered())
-    return database.get_document(doc_id) is not None
+    return any(row["id"] == doc_id for row in _listed())
+
+
+def _wait_message(wait: int, what: str):
+    minutes = max(1, round(wait / 60))
+    when = f"{minutes} minute{'s' if minutes != 1 else ''}" if minutes < 120 else f"{round(minutes / 60)} hours"
+    response, status = _error(f"You've reached the {what} limit for this demo. Try again in about {when}.", 429)
+    response.headers["Retry-After"] = str(wait)
+    return response, status
+
+
+def _add_result(doc_id: int) -> str:
+    """Run the extraction check on a newly added document and say what came of it."""
+    import check_extraction
+
+    doc = database.get_document(doc_id)
+    report = check_extraction.check_document(doc)
+    check_extraction.save_report(doc, report)
+    if report["status"] == "FAIL":
+        raise ValueError(f"{doc['brand_name']} was read, but its text did not pass the accuracy check, so you can't "
+                         f"ask questions about it: {report['fail'][0]}.")
+    return f"{doc['brand_name']} is ready. Choose it from the list."
 
 
 def _slug(text: str) -> str:
@@ -134,7 +157,7 @@ def security_headers(response):
 
 @app.get("/api/drugs")
 def list_drugs():
-    return jsonify([dict(row) for row in library.offered()])
+    return jsonify([dict(row) for row in _listed()])
 
 
 @app.get("/api/providers")
@@ -191,48 +214,62 @@ def download(doc_id: int, kind: str):
 
 @app.get("/api/search")
 def search():
-    query = request.args.get("q", "").strip()
+    """Any product in Health Canada's database, by name or DIN."""
+    query = " ".join(request.args.get("q", "").split())[:80]
     if len(query) < 2:
         return _error("Type at least 2 characters.")
+    if public_mode.ENABLED:
+        wait = public_mode.search_limit.try_question(public_mode.client_address(request))
+        if wait:
+            return _wait_message(wait, "search")
+    listed = _listed()
+    by_file = {row["filename"].lower(): row["id"] for row in listed}
     try:
-        products = fetcher.search_products(query)
+        total, products = fetcher.find_products(query)
+        for product in products:
+            # Every strength has its own DIN but shares one monograph. Only products from the same company
+            # with the same first name are worth the extra lookup.
+            product["doc_id"] = next((row["id"] for row in listed if row["din"] == product["din"]), None)
+            first = product["brand_name"].split()[0].lower()
+            if product["doc_id"] is None and any(
+                    row["company"] == product["company"] and row["brand_name"].lower().startswith(first) for row in listed):
+                link = fetcher.monograph_link(product["drug_code"])
+                product["doc_id"] = by_file.get(link.rsplit("/", 1)[1].lower()) if link else None
+    except (requests.RequestException, ValueError):
+        return _error("Couldn't reach Health Canada's database. Try again in a moment.", 502)
+    return jsonify({"total": total, "results": products})
+
+
+@app.get("/monograph/<int:drug_code>")
+def official_monograph(drug_code: int):
+    """Send the visitor to a product's official PDF on Health Canada's site."""
+    if public_mode.ENABLED:
+        wait = public_mode.search_limit.try_question(public_mode.client_address(request))
+        if wait:
+            return Response("Too many searches. Please try again later.", status=429, mimetype="text/plain")
+    try:
+        link = fetcher.monograph_link(drug_code)
     except requests.RequestException:
-        return _error("Couldn't reach Health Canada's Drug Product Database. Try again in a moment.", 502)
-    known_dins = {row["din"] for row in library.offered() if row["din"]}
-    results = [{
-        "drug_code": p["drug_code"],
-        "brand_name": p["brand_name"],
-        "din": p["drug_identification_number"],
-        "company": p["company_name"],
-        "in_library": p["drug_identification_number"] in known_dins,
-    } for p in products[:30]]
-    return jsonify({"total": len(products), "results": results})
+        return Response("Couldn't reach Health Canada's website. Please try again in a moment.", status=502, mimetype="text/plain")
+    if link is None:
+        return Response("Health Canada has no product monograph PDF for this product. "
+                        "Older and some over-the-counter products don't have one.", status=404, mimetype="text/plain")
+    return redirect(link)
 
 
 @app.post("/api/fetch")
 def fetch_monograph():
-    data = request.get_json(silent=True) or {}
-    try:
-        drug_code = int(data["drug_code"])
-    except (KeyError, TypeError, ValueError):
-        return _error("Missing product to fetch.")
-    brand_name = str(data.get("brand_name") or "").strip() or None
-    din = str(data.get("din") or "").strip() or None
+    """Add a product for asking questions. Only its DIN comes from the page; the rest is looked up."""
+    din = str((request.get_json(silent=True) or {}).get("din") or "").strip()
+    if not (din.isdigit() and len(din) <= 8):
+        return _error("That isn't a DIN.")
 
     def task(progress):
-        progress("Finding the monograph on Health Canada...")
-        pdf_path = fetcher.download_monograph(drug_code, PROJECT_DIR)
-        if pdf_path is None:
-            raise ValueError("Health Canada doesn't have a product monograph PDF for this product.")
-        existing = database.get_document_by_filename(pdf_path.name)
-        if existing:
-            doc_id = existing["duplicate_of"] or existing["id"]
-            return doc_id, f"{database.get_document(doc_id)['brand_name']} is already in your library."
-        progress("Reading the monograph (this can take a minute)...")
-        doc_id = library.ingest_pdf(pdf_path, source="health_canada", din=din, brand_name=brand_name)
-        return doc_id, f"Added {database.get_document(doc_id)['brand_name']}."
+        doc_id, _ = library.import_from_health_canada(din, PROJECT_DIR, progress)
+        progress("Checking the text against the PDF...")
+        return doc_id, _add_result(doc_id)
 
-    return jsonify(_start_job(f"Health Canada: {brand_name or drug_code}", task))
+    return jsonify(_start_job(f"DIN {din.zfill(8)}", task))
 
 
 @app.post("/api/upload")
@@ -255,10 +292,7 @@ def upload_pdf():
     def task(progress):
         progress("Reading the PDF (this can take a minute)...")
         doc_id = library.ingest_pdf(pdf_path, source="upload")
-        doc = database.get_document(doc_id)
-        if doc["filename"] != pdf_path.name:
-            return doc_id, f"This PDF is the same as {doc['brand_name']}, which is already in your library."
-        return doc_id, f"Added {doc['brand_name']}."
+        return doc_id, _add_result(doc_id)
 
     return jsonify(_start_job(f"Upload: {file.filename}", task))
 
@@ -303,11 +337,7 @@ def ask():
             return _error("That AI option isn't available here.")
         wait = public_mode.visitor_limit.try_question(public_mode.client_address(request))
         if wait:
-            minutes = max(1, round(wait / 60))
-            when = f"{minutes} minute{'s' if minutes != 1 else ''}" if minutes < 120 else f"{round(minutes / 60)} hours"
-            response, status = _error(f"You've reached the question limit for this demo. Try again in about {when}.", 429)
-            response.headers["Retry-After"] = str(wait)
-            return response, status
+            return _wait_message(wait, "question")
 
     try:
         result = qa.ask(doc_id, question, history=history, provider=provider)
