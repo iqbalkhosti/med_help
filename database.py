@@ -13,6 +13,9 @@ except ImportError:
     pass
 
 DB_PATH = Path(__file__).parent / "monographs.db"
+if not DB_PATH.exists():
+    # A fresh copy of the repository has no working database, only the launch library.
+    DB_PATH = Path(__file__).parent / "site_data" / "monographs.db"
 # The spending log can live in its own file. A host replaces the app's files at every deploy, so there
 # it must sit on a permanent disk, or the budget would start again from zero.
 USAGE_DB_PATH = Path(os.environ["MEDHELP_USAGE_DB"]) if os.environ.get("MEDHELP_USAGE_DB") else None

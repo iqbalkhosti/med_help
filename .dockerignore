@@ -1,0 +1,11 @@
+.git
+.env
+*.env
+__pycache__
+*.pyc
+/monographs.db
+release
+tests
+evals
+uploads
+.DS_Store

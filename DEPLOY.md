@@ -1,18 +1,19 @@
 # Putting Drug Navigator online (Fly.io)
 
-The site gets the free address `https://<app name>.fly.dev`, with HTTPS. Nothing is pushed to GitHub:
-the files go straight from this computer to Fly.io.
+The site gets the free address `https://<app name>.fly.dev`, with HTTPS. It can be deployed from this
+computer (below) or by Fly.io from the GitHub repository. For GitHub, run `python build_release.py`
+and commit `site_data/` whenever the monographs change.
 
 ## Once
 
 1. `brew install flyctl`
 2. `fly auth signup` (or `fly auth login`), and add a payment card on fly.io.
-3. Pick the app name. It must be unique on Fly.io: `fly apps create drug-navigator`.
+3. Pick the app name. It must be unique on Fly.io: `fly apps create med-help`.
    If you use another name, change `app = ` in `fly.toml` too.
 4. Give it the Anthropic key without showing it:
-   `grep '^ANTHROPIC_API_KEY=' .env | fly secrets import --app drug-navigator`
+   `grep '^ANTHROPIC_API_KEY=' .env | fly secrets import --app med-help`
 5. Create the permanent disk for the spending log:
-   `fly volumes create drugnav_data --region yyz --size 1 --app drug-navigator`
+   `fly volumes create drugnav_data --region yyz --size 1 --app med-help`
 
 ## Every time
 

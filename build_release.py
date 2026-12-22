@@ -57,4 +57,7 @@ def build(target: Path = RELEASE) -> list[str]:
 if __name__ == "__main__":
     names = build()
     size = sum(f.stat().st_size for f in RELEASE.rglob("*") if f.is_file()) / 1e6
+    # The same cleaned database goes in the repository, for deploys that build from GitHub.
+    (PROJECT / "site_data").mkdir(exist_ok=True)
+    shutil.copy(RELEASE / "monographs.db", PROJECT / "site_data" / "monographs.db")
     print(f"release/ is ready: {len(names)} monographs, {size:.0f} MB.\n  " + ", ".join(names))

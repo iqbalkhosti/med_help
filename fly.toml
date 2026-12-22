@@ -1,5 +1,5 @@
 # Fly.io settings for the live site. See DEPLOY.md.
-app = "drug-navigator"          # must be unique on Fly.io; this becomes https://<app>.fly.dev
+app = "med-help"                # the site's address is https://<app>.fly.dev
 primary_region = "yyz"          # Toronto
 
 [env]
