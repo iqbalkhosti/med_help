@@ -48,10 +48,12 @@ function recall(key) {
 // ---------- budget ----------
 
 function showBudget(spent, budget) {
+  if (!$("#budget") || spent === undefined) return;  // the public site doesn't show spending
   $("#budget").textContent = `Spent $${spent.toFixed(2)} of $${budget.toFixed(2)}`;
 }
 
 async function loadBudget() {
+  if (!$("#budget")) return;
   try {
     const usage = await api("/api/usage");
     showBudget(usage.spent_usd, usage.budget_usd);
@@ -78,6 +80,7 @@ async function loadProviders() {
   }
   const toggle = $("#provider-toggle");
   toggle.innerHTML = "";
+  toggle.hidden = state.providers.length < 2;  // nothing to choose between
   for (const provider of state.providers) {
     const button = document.createElement("button");
     button.type = "button";
@@ -427,8 +430,9 @@ function renderAnswer(result) {
   }
 
   const who = result.provider === "gemini" ? "Gemini" : "Claude";
-  const price = result.provider === "gemini" ? "free" : `$${result.cost_usd.toFixed(3)}`;
-  html += `<div class="answered-by">Answered by ${who} (${escapeHtml(result.model)}) · ${price}</div>`;
+  let price = "";
+  if (result.cost_usd !== undefined) price = result.provider === "gemini" ? " · free" : ` · $${result.cost_usd.toFixed(3)}`;
+  html += `<div class="answered-by">Answered by ${who} (${escapeHtml(result.model)})${price}</div>`;
   return html;
 }
 
@@ -615,8 +619,9 @@ $("#question").addEventListener("keydown", (event) => {
     ask($("#question").value);
   }
 });
-$("#search-form").addEventListener("submit", search);
-$("#upload-form").addEventListener("submit", upload);
+// The "Add a monograph" panel is left out of the public site.
+$("#search-form")?.addEventListener("submit", search);
+$("#upload-form")?.addEventListener("submit", upload);
 
 loadBudget();
 loadProviders();

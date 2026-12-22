@@ -195,6 +195,7 @@ a { color: var(--accent); }
 .chat-controls { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
 
 .provider-toggle { display: flex; gap: 0.2rem; background: var(--surface-2); padding: 0.2rem; border-radius: 10px; }
+.provider-toggle[hidden] { display: none; }
 .provider-toggle button {
   background: transparent; color: var(--muted); font-weight: 600;
   padding: 0.3rem 0.7rem; font-size: 0.82rem; border-radius: 8px;
@@ -297,7 +298,7 @@ sup.cite a {
   .sidebar { display: contents; }
   .sidebar .panel:first-child { order: 1; }
   .chat { order: 2; }
-  .sidebar .panel:last-child { order: 3; }
+  .sidebar .panel:last-child:not(:first-child) { order: 3; }
   .site-header { padding: 0.9rem 1rem; flex-wrap: wrap; }
   .chat { min-height: 70vh; }
   .messages { max-height: 65vh; }

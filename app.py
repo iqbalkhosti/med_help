@@ -22,12 +22,14 @@ import database
 import fetcher
 import library
 import monograph
+import public_mode
 import qa
 
 PROJECT_DIR = Path(__file__).parent
 UPLOAD_DIR = PROJECT_DIR / "uploads"
 MAX_HISTORY_TURNS = 6
 MAX_QUESTION_LENGTH = 1000
+MAX_HISTORY_ANSWER_LENGTH = 4000
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
@@ -76,6 +78,24 @@ def _error(message: str, status: int = 400):
     return jsonify({"error": message}), status
 
 
+@app.before_request
+def public_restrictions():
+    if not public_mode.ENABLED:
+        return None
+    if request.endpoint in public_mode.PRIVATE_ENDPOINTS:
+        abort(404)
+    if (request.content_length or 0) > 256 * 1024:
+        return _error("That request is too large.", 413)
+    return None
+
+
+def _available(doc_id: int) -> bool:
+    """Whether a visitor may use this document. On your own computer, any stored one; in public, the launch library."""
+    if public_mode.ENABLED:
+        return any(row["id"] == doc_id for row in library.offered())
+    return database.get_document(doc_id) is not None
+
+
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "monograph").lower()).strip("-") or "monograph"
 
@@ -84,7 +104,7 @@ def _slug(text: str) -> str:
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", public=public_mode.ENABLED)
 
 
 # ---------- library ----------
@@ -103,12 +123,15 @@ def providers():
     except ImportError:
         gemini_ready, gemini_model = False, None
     claude_ready = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
-    return jsonify([
+    options = [
         {"id": "gemini", "label": "Free · Gemini", "model": gemini_model, "available": gemini_ready,
          "missing": "Add GEMINI_API_KEY to .env to use Gemini."},
         {"id": "claude", "label": "Claude", "model": qa.DEFAULT_MODEL, "available": claude_ready,
          "missing": "Add ANTHROPIC_API_KEY to .env to use Claude."},
-    ])
+    ]
+    if public_mode.ENABLED:
+        options = [o for o in options if o["id"] in public_mode.PROVIDERS]
+    return jsonify(options)
 
 
 @app.get("/api/usage")
@@ -118,9 +141,9 @@ def usage():
 
 @app.get("/download/<int:doc_id>/<kind>")
 def download(doc_id: int, kind: str):
-    doc = database.get_document(doc_id)
-    if doc is None:
+    if not _available(doc_id):
         abort(404)
+    doc = database.get_document(doc_id)
     name = _slug(doc["brand_name"])
     if kind == "pdf":
         pdf_path = Path(doc["pdf_path"])
@@ -237,34 +260,58 @@ def ask():
         doc_id = int(data["doc_id"])
     except (KeyError, TypeError, ValueError):
         return _error("Choose a medicine first.")
-    if database.get_document(doc_id) is None:
+    if not _available(doc_id):
         return _error("That monograph isn't in the library any more.", 404)
 
     history = []
     for turn in (data.get("history") or [])[-MAX_HISTORY_TURNS:]:
         if isinstance(turn, dict) and turn.get("question") and turn.get("answer"):
-            history.append({"question": str(turn["question"]), "answer": str(turn["answer"])})
+            history.append({
+                "question": str(turn["question"])[:MAX_QUESTION_LENGTH],
+                "answer": str(turn["answer"])[:MAX_HISTORY_ANSWER_LENGTH],
+            })
 
     provider = data.get("provider", "claude")
     if provider not in ("claude", "gemini"):
         return _error("Unknown AI option.")
+    if public_mode.ENABLED:
+        if provider not in public_mode.PROVIDERS:
+            return _error("That AI option isn't available here.")
+        wait = public_mode.visitor_limit.try_question(public_mode.client_address(request))
+        if wait:
+            minutes = max(1, round(wait / 60))
+            when = f"{minutes} minute{'s' if minutes != 1 else ''}" if minutes < 120 else f"{round(minutes / 60)} hours"
+            response, status = _error(f"You've reached the question limit for this demo. Try again in about {when}.", 429)
+            response.headers["Retry-After"] = str(wait)
+            return response, status
 
     try:
         result = qa.ask(doc_id, question, history=history, provider=provider)
     except qa.BudgetExceeded as error:
+        if public_mode.ENABLED:
+            return _error("This demo has used up its budget for now. Please try again tomorrow.", 503)
         return _error(str(error), 402)
     except qa.ProviderError as error:
         return _error(str(error), 502)
     except anthropic.BadRequestError as error:
         if "usage limits" in error.message:
+            if public_mode.ENABLED:
+                return _error("This demo has used up its budget for now. Please try again later.", 503)
             return _error("The Anthropic account's spend limit has been reached.", 402)
+        if public_mode.ENABLED:
+            return _error("The AI service couldn't answer that. Try rephrasing the question.", 502)
         return _error(f"The AI service rejected the request: {error.message}", 502)
     except anthropic.AuthenticationError:
+        if public_mode.ENABLED:
+            return _error("The AI service isn't available right now. Please try again later.", 503)
         return _error("The Anthropic API key is missing or invalid. Check the .env file.", 500)
     except anthropic.APIConnectionError:
         return _error("Couldn't reach the AI service. Check the internet connection.", 502)
     except anthropic.APIStatusError as error:
         return _error(f"The AI service returned an error ({error.status_code}). Try again.", 502)
+    if public_mode.ENABLED:
+        for private in ("cost_usd", "total_spent_usd", "budget_usd", "usage"):
+            result.pop(private, None)
     return jsonify(result)
 
 

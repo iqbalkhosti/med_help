@@ -12,7 +12,7 @@
       <h1>Med Help</h1>
       <p class="tagline">Answers about your medicine, straight from its Health Canada product monograph.</p>
     </div>
-    <div class="budget" id="budget" title="API spending against the budget set in .env">Budget: loading...</div>
+    {% if not public %}<div class="budget" id="budget" title="API spending against the budget set in .env">Budget: loading...</div>{% endif %}
   </header>
 
   <main class="layout">
@@ -30,6 +30,7 @@
         </div>
       </section>
 
+      {% if not public %}
       <section class="panel">
         <h2>Add a monograph</h2>
         <div class="tabs" role="tablist">
@@ -59,6 +60,7 @@
 
         <ul class="jobs" id="jobs" aria-live="polite"></ul>
       </section>
+      {% endif %}
     </aside>
 
     <section class="chat" aria-label="Chat">

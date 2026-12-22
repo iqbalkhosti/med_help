@@ -7,8 +7,10 @@ Two ways to give Claude the monograph:
           as accurate as the Docling parse.
 """
 import base64
+import contextlib
 import os
 import re
+import threading
 from pathlib import Path
 
 import anthropic
@@ -25,6 +27,7 @@ except ImportError:
 
 DEFAULT_MODEL = os.environ.get("MEDHELP_MODEL", "claude-sonnet-5")
 BUDGET_USD = float(os.environ.get("MEDHELP_BUDGET_USD", "2.00"))
+DAILY_BUDGET_USD = float(os.environ.get("MEDHELP_DAILY_BUDGET_USD", "0"))  # 0 means no daily limit
 MAX_ANSWER_TOKENS = 8000
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 # Models that accept server-side fallbacks (another model answers if this one declines for safety reasons).
@@ -58,12 +61,39 @@ def fallback_options(model: str) -> dict:
     return {}
 
 
-def check_budget(model: str, input_tokens: int, max_output_tokens: int) -> None:
-    """Refuse a request whose worst-case cost (all input written to cache, full output) would pass the budget."""
+_budget_lock = threading.Lock()
+_reserved_usd = 0.0  # worst-case cost of requests that are being answered right now
+
+
+def _worst_case(model: str, input_tokens: int, max_output_tokens: int) -> float:
     price_in, price_out = _prices(model)
-    worst_case = (input_tokens * price_in * 1.25 + max_output_tokens * price_out) / 1_000_000
+    return (input_tokens * price_in * 1.25 + max_output_tokens * price_out) / 1_000_000
+
+
+@contextlib.contextmanager
+def reserve_budget(model: str, input_tokens: int, max_output_tokens: int):
+    """Check the budget and hold this request's worst-case cost until it is finished, so that several
+    people asking at the same moment cannot each be told there is money left for one more."""
+    global _reserved_usd
+    with _budget_lock:
+        check_budget(model, input_tokens, max_output_tokens)
+        held = _worst_case(model, input_tokens, max_output_tokens)
+        _reserved_usd += held
+    try:
+        yield
+    finally:
+        with _budget_lock:
+            _reserved_usd -= held
+
+
+def check_budget(model: str, input_tokens: int, max_output_tokens: int) -> None:
+    """Refuse a request whose worst-case cost (all input written to cache, full output) would pass the
+    total budget or today's limit."""
+    worst_case = _worst_case(model, input_tokens, max_output_tokens)
+    if DAILY_BUDGET_USD and database.spent_today() + _reserved_usd + worst_case > DAILY_BUDGET_USD:
+        raise BudgetExceeded(f"Today's limit of ${DAILY_BUDGET_USD:.2f} has been reached. Try again tomorrow.")
     spent = database.total_spent()
-    if spent + worst_case > BUDGET_USD:
+    if spent + _reserved_usd + worst_case > BUDGET_USD:
         raise BudgetExceeded(
             f"Budget reached: ${spent:.2f} of ${BUDGET_USD:.2f} spent, and this request could cost up to "
             f"${worst_case:.2f}. Raise MEDHELP_BUDGET_USD in .env if you want to spend more."
@@ -268,17 +298,16 @@ def ask(doc_id: int, question: str, source: str = "text", model: str | None = No
 
     client = _get_client()
     input_tokens = client.messages.count_tokens(model=model, system=system, messages=messages).input_tokens
-    check_budget(model, input_tokens, MAX_ANSWER_TOKENS)
-
-    with client.beta.messages.stream(
-        model=model,
-        max_tokens=MAX_ANSWER_TOKENS,
-        system=system,
-        messages=messages,
-        **fallback_options(model),
-    ) as stream:
-        response = stream.get_final_message()
-    cost = record_cost("ask", response.model, response.usage)
+    with reserve_budget(model, input_tokens, MAX_ANSWER_TOKENS):
+        with client.beta.messages.stream(
+            model=model,
+            max_tokens=MAX_ANSWER_TOKENS,
+            system=system,
+            messages=messages,
+            **fallback_options(model),
+        ) as stream:
+            response = stream.get_final_message()
+        cost = record_cost("ask", response.model, response.usage)
 
     result = {
         "document": {"id": doc["id"], "brand_name": doc["brand_name"], "filename": doc["filename"]},

@@ -1,9 +1,21 @@
 """SQLite storage for parsed drug product monographs."""
+import os
 import sqlite3
 from datetime import datetime
 from pathlib import Path
 
+# Settings in .env must be read before any module looks at them; every module imports this one first.
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(__file__).parent / ".env")
+except ImportError:
+    pass
+
 DB_PATH = Path(__file__).parent / "monographs.db"
+# The spending log can live in its own file. A host replaces the app's files at every deploy, so there
+# it must sit on a permanent disk, or the budget would start again from zero.
+USAGE_DB_PATH = Path(os.environ["MEDHELP_USAGE_DB"]) if os.environ.get("MEDHELP_USAGE_DB") else None
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -28,7 +40,9 @@ CREATE TABLE IF NOT EXISTS sections (
     content TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sections_document ON sections(document_id, position);
+"""
 
+USAGE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS api_usage (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     created_at TEXT NOT NULL,
@@ -41,6 +55,7 @@ CREATE TABLE IF NOT EXISTS api_usage (
     cost_usd REAL NOT NULL
 );
 """
+SCHEMA += USAGE_SCHEMA
 
 # Columns added after the first version of the table; applied with ALTER TABLE on older databases.
 DOCUMENT_COLUMNS = {
@@ -68,6 +83,16 @@ def get_connection() -> sqlite3.Connection:
     for column, sql_type in DOCUMENT_COLUMNS.items():
         if column not in existing:
             conn.execute(f"ALTER TABLE documents ADD COLUMN {column} {sql_type}")
+    return conn
+
+
+def get_usage_connection() -> sqlite3.Connection:
+    if USAGE_DB_PATH is None:
+        return get_connection()
+    USAGE_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(USAGE_DB_PATH, timeout=30)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(USAGE_SCHEMA)
     return conn
 
 
@@ -186,7 +211,7 @@ def all_documents(include_duplicates: bool = True) -> list[sqlite3.Row]:
 
 
 def record_usage(purpose: str, model: str, usage: dict, cost_usd: float) -> None:
-    with get_connection() as conn:
+    with get_usage_connection() as conn:
         conn.execute(
             """
             INSERT INTO api_usage (created_at, purpose, model, input_tokens, output_tokens,
@@ -207,12 +232,20 @@ def record_usage(purpose: str, model: str, usage: dict, cost_usd: float) -> None
 
 
 def total_spent() -> float:
-    with get_connection() as conn:
+    with get_usage_connection() as conn:
         return conn.execute("SELECT COALESCE(SUM(cost_usd), 0) FROM api_usage").fetchone()[0]
 
 
+def spent_today() -> float:
+    with get_usage_connection() as conn:
+        return conn.execute(
+            "SELECT COALESCE(SUM(cost_usd), 0) FROM api_usage WHERE created_at >= ?",
+            (datetime.now().date().isoformat(),),
+        ).fetchone()[0]
+
+
 def recent_usage(limit: int = 10) -> list[sqlite3.Row]:
-    with get_connection() as conn:
+    with get_usage_connection() as conn:
         return conn.execute("SELECT * FROM api_usage ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
 
 
