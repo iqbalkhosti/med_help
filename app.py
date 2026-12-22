@@ -1,9 +1,8 @@
-"""Med Help web app: chat about one drug's monograph, add monographs, download them.
+"""Drug Navigator web app: look up what a medicine's monograph says.
 
-Run:  python app.py   then open http://127.0.0.1:5000
-
-There are no accounts, so anyone who can reach the app can spend the API budget.
-It only listens on this computer (127.0.0.1); don't expose it to the internet as-is.
+On your computer:  python app.py   then open http://127.0.0.1:5000
+On the internet:   see DEPLOY.md. Public mode (public_mode.py) must be on there: without it, anyone
+                   could add monographs and spend the API budget.
 """
 import json
 import os
@@ -105,6 +104,30 @@ def _slug(text: str) -> str:
 @app.get("/")
 def index():
     return render_template("index.html", public=public_mode.ENABLED)
+
+
+@app.get("/about")
+def about():
+    return render_template("about.html", public=public_mode.ENABLED, drugs=library.offered())
+
+
+@app.get("/healthz")
+def healthz():
+    return ("ok", 200) if library.offered() else ("no monographs", 503)
+
+
+@app.after_request
+def security_headers(response):
+    if response.mimetype != "application/pdf":  # the browser's own PDF viewer needs none of this
+        response.headers.setdefault("Content-Security-Policy", (
+            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; "
+            "base-uri 'none'; form-action 'self'; frame-ancestors 'none'"))
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    if public_mode.ENABLED:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    return response
 
 
 # ---------- library ----------

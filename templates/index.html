@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Med Help</title>
+  <title>Drug Navigator</title>
+  <meta name="description" content="Look up what a Health Canada product monograph says, with the exact passage and page.">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="site-header">
     <div>
-      <h1>Med Help</h1>
-      <p class="tagline">Answers about your medicine, straight from its Health Canada product monograph.</p>
+      <h1>Drug Navigator</h1>
+      <p class="tagline">Look up what a medicine's Health Canada product monograph says, with the exact passage and page.</p>
     </div>
     {% if not public %}<div class="budget" id="budget" title="API spending against the budget set in .env">Budget: loading...</div>{% endif %}
   </header>
+
+  {% include "_notice.html" %}
 
   <main class="layout">
     <aside class="sidebar">
@@ -82,9 +85,8 @@
         <button type="submit" id="ask-button">Ask</button>
       </form>
       <p class="fineprint">
-        Answers use only the selected monograph and link to the text they came from.
-        This is general information, not medical advice: talk to your pharmacist or doctor about your own situation.
-        In an emergency, call 911.
+        AI can make mistakes. This is general information, not medical advice.
+        Please don't type your name or other personal details. <a href="{{ url_for('about') }}">About and limits</a>
       </p>
     </section>
   </main>

@@ -1,0 +1,35 @@
+# Fly.io settings for the live site. See DEPLOY.md.
+app = "drug-navigator"          # must be unique on Fly.io; this becomes https://<app>.fly.dev
+primary_region = "yyz"          # Toronto
+
+[env]
+  MEDHELP_PUBLIC = "1"
+  MEDHELP_PUBLIC_PROVIDERS = "claude"
+  MEDHELP_QUESTIONS_PER_HOUR = "10"
+  MEDHELP_QUESTIONS_PER_DAY = "30"
+  MEDHELP_DAILY_BUDGET_USD = "2.00"
+  MEDHELP_BUDGET_USD = "8.00"   # all the live site may ever spend; its log starts from zero
+  MEDHELP_USAGE_DB = "/data/usage.db"
+  MEDHELP_CLIENT_IP_HEADER = "Fly-Client-IP"
+
+[mounts]                        # permanent disk for the spending log
+  source = "drugnav_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"   # sleeps when nobody is visiting, which costs less
+  auto_start_machines = true
+  min_machines_running = 0      # set to 1 before a demo, so the first visitor doesn't wait
+
+  [[http_service.checks]]
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

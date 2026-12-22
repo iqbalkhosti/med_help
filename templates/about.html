@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About and limits - Drug Navigator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div><h1>About and limits</h1><p class="tagline"><a href="{{ url_for('index') }}">Back to Drug Navigator</a></p></div>
+  </header>
+  <main class="prose">
+    <h2>What this is</h2>
+    <p>Drug Navigator is a student portfolio project. It looks up what a medicine's Health Canada product monograph says
+    and shows the passage it found. It is free, and it is not a medical service.</p>
+
+    <h2>AI can make mistakes</h2>
+    <p>An AI system writes the answers. Software then checks that each quoted passage really is in the monograph and that the
+    numbers match it, and removes statements that fail. That check cannot catch everything: an answer can still misread a real
+    passage or leave something important out. No pharmacist, doctor or regulator has reviewed the answers, and the site has
+    not been clinically validated.</p>
+
+    <h2>Not medical advice</h2>
+    <ul>
+      <li>Do not start, stop or change a medicine because of something you read here.</li>
+      <li>Talk to a pharmacist, doctor or other healthcare professional about your own situation.</li>
+      <li>In an emergency, call 911 or go to the nearest emergency department. If someone may have taken too much medicine,
+      call the poison centre at 1-844-764-7669.</li>
+    </ul>
+    <p>The site is provided as is, without any guarantee that it is accurate, complete or up to date. You use it at your own risk.</p>
+
+    <h2>The monographs</h2>
+    <p>Only these English monographs are covered. Each describes one brand; another product with the same ingredient can differ.
+    Monographs change, so check Health Canada for the current version.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Product</th><th>Company</th><th>Monograph dated</th><th>Original</th></tr></thead>
+      <tbody>{% for drug in drugs %}
+        <tr><td>{{ drug.brand_name }}</td><td>{{ drug.company or "" }}</td><td>{{ drug.version_date or "unknown" }}</td>
+        <td>{% if drug.source_url %}<a href="{{ drug.source_url }}" rel="noopener">Health Canada PDF</a>{% endif %}</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+    <p>The monographs belong to the companies that wrote them and are published by Health Canada. This site is not affiliated
+    with, or endorsed by, Health Canada or any of these companies.</p>
+
+    <h2>Privacy</h2>
+    <ul>
+      <li>Your question, and the earlier ones in the same chat, are sent to an AI company to be answered{% if public %} (Anthropic, which makes Claude){% endif %}.
+      It handles them under its own terms.</li>
+      <li>This site does not save your questions or the answers. Your chats are kept only in your own browser; closing a chat removes it.</li>
+      <li>It counts questions per visitor to prevent abuse, using a scrambled form of your internet address that is kept in memory and never saved.</li>
+      <li>Please don't type names or other personal details.</li>
+    </ul>
+  </main>
+</body>
+</html>

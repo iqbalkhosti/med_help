@@ -304,3 +304,31 @@ sup.cite a {
   .messages { max-height: 65vh; }
   .chat-tabs { padding: 0.5rem 0.75rem 0; }
 }
+
+/* ---------- notice, provenance and the About page ---------- */
+
+.ai-notice {
+  display: flex; gap: 0.75rem; align-items: flex-start; flex-shrink: 0;
+  background: var(--warn-bg); color: var(--warn-text);
+  border-bottom: 2px solid var(--warn-border); padding: 0.75rem 1.5rem;
+}
+.ai-notice p { margin: 0; font-size: 0.95rem; max-width: 1100px; }
+.ai-notice strong { display: block; font-size: 1.1rem; line-height: 1.35; }
+.ai-notice a { color: inherit; font-weight: 600; }
+.ai-notice-icon { font-size: 1.6rem; line-height: 1.2; }
+.provenance { margin-top: 0.6rem; color: var(--muted); font-size: 0.82rem; }
+.fineprint a { color: inherit; }
+
+.page { height: auto; }
+.prose { max-width: 760px; margin: 0 auto; padding: 1.5rem; }
+.prose h2 { margin: 1.75rem 0 0.5rem; font-size: 1.2rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { line-height: 1.6; }
+.table-scroll { overflow-x: auto; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.prose th, .prose td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--border); }
+
+@media (max-width: 860px) {
+  .ai-notice { padding: 0.75rem 1rem; }
+  .prose { padding: 1rem; }
+}

@@ -156,8 +156,9 @@ function showDrug(id) {
       // Title-page text is sometimes a long run-on line; only show it when it reads like a name.
       ["Common name", drug.proper_name && drug.proper_name.length <= 60 ? drug.proper_name : null],
       ["DIN", drug.din],
+      ["Company", drug.company],
+      ["Dated", drug.version_date],
       ["Source", SOURCE_LABELS[drug.source] || drug.source],
-      ["File", drug.filename],
     ];
     for (const [label, value] of rows) {
       if (!value) continue;
@@ -384,6 +385,12 @@ function renderMarkdown(text) {
   return html;
 }
 
+// A table row arrives as '| Pancreatitis: ... | | | ✓ Stop taking drug |'; show its filled cells only.
+function readableQuote(quote) {
+  if (!quote.startsWith("|")) return quote.replace(/^[-•]\s+/, "");
+  return quote.split("|").map((cell) => cell.trim()).filter(Boolean).join("  →  ");
+}
+
 function renderAnswer(result) {
   const id = ++state.messageCount;
   // Put a numbered marker after each cited piece of text, before any trailing whitespace.
@@ -399,21 +406,33 @@ function renderAnswer(result) {
     (_, n) => `<sup class="cite"><a href="#src-${id}-${n}" title="Source ${n}">${n}</a></sup>`,
   );
 
+  const doc = result.document ?? {};
   if (result.sources.length) {
     const items = result.sources.map((source, index) => {
-      const where = source.location === "section"
-        ? source.section
-        : [source.location, source.section].filter(Boolean).join(" · ");
-      const quote = source.quote.length > 700 ? `${source.quote.slice(0, 700)}...` : source.quote;
+      const quote = readableQuote(source.quote);
+      const audience = { patient: "Patient leaflet", professional: "For healthcare professionals", scientific: "Scientific information" }[source.part];
+      const page = source.page
+        ? `<a href="/download/${Number(doc.id)}/pdf?view#page=${Number(source.page)}" target="_blank" rel="noopener">Open PDF at page ${Number(source.page)}</a>`
+        : "";
       return `<li id="src-${id}-${index + 1}">
-          <div class="where">${escapeHtml(where || "Monograph")}</div>
-          <blockquote>${escapeHtml(quote)}</blockquote>
+          <blockquote>${escapeHtml(quote.length > 700 ? `${quote.slice(0, 700)}...` : quote)}</blockquote>
+          <div class="where">${[audience, source.section?.split(" > ").slice(1).join(" > ")].filter(Boolean).map(escapeHtml).join(" · ")}${page && ` · ${page}`}</div>
         </li>`;
     }).join("");
-    html += `<details class="sources"><summary>Sources from the monograph (${result.sources.length})</summary><ol>${items}</ol></details>`;
+    html += `<details class="sources" open><summary>What the monograph says (${result.sources.length})</summary><ol>${items}</ol></details>`;
+  }
+  if (doc.version_date) {
+    const original = /^https:\/\/pdf\.hres\.ca\//.test(doc.source_url ?? "")
+      ? ` · <a href="${escapeHtml(doc.source_url)}" target="_blank" rel="noopener">Original on Health Canada</a>` : "";
+    html += `<div class="provenance">${escapeHtml(doc.brand_name)} monograph dated ${escapeHtml(doc.version_date)}${original}</div>`;
   }
 
-  if (result.uncited.length) {
+  if (result.removed?.length) {
+    const count = result.removed.length;
+    html += `<div class="uncited">${count} statement${count === 1 ? " was" : "s were"} left out because ${count === 1 ? "it" : "they"} couldn't be matched to the monograph.</div>`;
+  }
+  // Chats saved before answers were checked in code still carry these.
+  if (result.uncited?.length) {
     const count = result.uncited.length;
     html += `<details class="uncited">
         <summary>${count} statement${count === 1 ? "" : "s"} in this answer ${count === 1 ? "isn't" : "aren't"} linked to a quote from the monograph</summary>
@@ -432,7 +451,7 @@ function renderAnswer(result) {
   const who = result.provider === "gemini" ? "Gemini" : "Claude";
   let price = "";
   if (result.cost_usd !== undefined) price = result.provider === "gemini" ? " · free" : ` · $${result.cost_usd.toFixed(3)}`;
-  html += `<div class="answered-by">Answered by ${who} (${escapeHtml(result.model)})${price}</div>`;
+  html += `<div class="answered-by">Written by AI, which can make mistakes · ${who} (${escapeHtml(result.model)})${price}</div>`;
   return html;
 }
 
@@ -449,7 +468,7 @@ async function ask(question) {
   $("#question").value = "";
 
   addMessage(chat, "user", escapeHtml(question));
-  const pending = addMessage(chat, "assistant pending", "Reading the monograph...");
+  const pending = addMessage(chat, "assistant pending", "Looking it up in the monograph. This usually takes 3 to 10 seconds...");
   const entry = { question };
   chat.log.push(entry);
   renderTabs();
@@ -472,7 +491,9 @@ async function ask(question) {
   } finally {
     chat.busy = false;
     if (state.activeId === chat.id) $("#ask-button").disabled = !chat.docId;
-    chat.el.scrollTop = chat.el.scrollHeight;
+    // Start reading at the question, not at the end of a long answer.
+    const asked = pending.previousElementSibling ?? pending;
+    chat.el.scrollTop = asked.offsetTop - chat.el.offsetTop - 8;
     renderTabs();
     saveChats();
   }

@@ -5,3 +5,4 @@ __pycache__/
 monographs.db
 uploads/
 .DS_Store
+release/
